@@ -14,6 +14,7 @@ import type { AstroIntegration } from 'astro';
 import astrowind from './vendor/integration';
 import search from './src/integrations/search';
 import llms from './src/integrations/llms';
+import agentSkills from './src/integrations/agentSkills';
 
 import { readingTimeRemarkPlugin, responsiveTablesRehypePlugin, lazyImagesRehypePlugin } from './src/utils/frontmatter';
 
@@ -74,6 +75,7 @@ export default defineConfig({
     search(),
     // After astro-compress and astrowind, so it reads the final HTML.
     llms(),
+    agentSkills(),
   ],
 
   image: {
