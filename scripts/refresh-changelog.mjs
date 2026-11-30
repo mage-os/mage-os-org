@@ -139,15 +139,27 @@ function ghApi(arguments_) {
 
 // --- Text helpers ---------------------------------------------------------------------------------
 
+// Removes every match, again and again until nothing changes, so that no match is left over from the
+// text around a removed one, as in "<!<!---->--".
+function removeAll(text, pattern) {
+  let previous;
+  let result = text;
+  do {
+    previous = result;
+    result = result.replace(pattern, '');
+  } while (result !== previous);
+  return result;
+}
+
+const withoutComments = (text) => removeAll(text, /<!--[\s\S]*?-->/g);
+
 // Markdown to plain text. Inline code is set aside first, so "`<body>`" or "`<?php exit; ?>`" survive
-// the removal of HTML tags.
+// the removal of HTML tags. The page and the feeds escape the result, so this is no HTML sanitizer.
 function plainText(markdown) {
   const code = [];
-  return markdown
-    .replace(/`([^`]+)`/g, (_, content) => `\uE000${code.push(content) - 1}\uE001`)
-    .replace(/<!--[\s\S]*?-->/g, '')
+  const withoutCode = markdown.replace(/`([^`]+)`/g, (_, content) => `\uE000${code.push(content) - 1}\uE001`);
+  return removeAll(withoutComments(withoutCode), /<\/?[A-Za-z][\w-]*(\s[^<>]*)?\/?>/g)
     .replace(/!\[[^\]]*\]\([^)]*\)/g, '')
-    .replace(/<\/?[A-Za-z][\w-]*(\s[^<>]*)?\/?>/g, '')
     .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
     .replace(/\*\*/g, '')
     .replace(/(^|[\s(])\*(\S(?:[^*]*?\S)?)\*(?=[\s).,;:!?]|$)/g, '$1$2')
@@ -239,7 +251,7 @@ function blocksOf(markdown) {
     callout = null;
   };
 
-  for (const line of markdown.replace(/<!--[\s\S]*?-->/g, '').split('\n')) {
+  for (const line of withoutComments(markdown).split('\n')) {
     if (fence) {
       if (line.trim().startsWith(fence)) fence = null;
       continue;
@@ -712,7 +724,7 @@ function templateSection(body, name) {
 }
 
 function firstParagraph(body) {
-  for (const paragraph of body.replace(/<!--[\s\S]*?-->/g, '').split(/\n\s*\n/)) {
+  for (const paragraph of withoutComments(body).split(/\n\s*\n/)) {
     const text = paragraph.trim();
     if (!text || /^(#|\||```|- \[|\* \[|>)/.test(text) || text.length < 60 || text.endsWith(':')) continue;
     // Notes about the pull request itself rather than the change.
@@ -940,10 +952,21 @@ const json = `${JSON.stringify(output, null, 2).replace(
     return line.length <= PRINT_WIDTH ? line : list;
   }
 )}\n`;
+// The file as it is now, or null on the first run. Read rather than checked, so nothing can replace it
+// between a check and the write.
+function currentOutput() {
+  try {
+    return readFileSync(outputPath, 'utf8');
+  } catch (error) {
+    if (error.code === 'ENOENT') return null;
+    throw error;
+  }
+}
+
 const summary = output.releases.map((release) => `${release.title}: ${release.items.length}`).join(', ');
 if (dryRun) {
   console.log(`Dry run, not written. ${summary}`);
-} else if (existsSync(outputPath) && readFileSync(outputPath, 'utf8') === json) {
+} else if (currentOutput() === json) {
   console.log(`No changes. ${summary}`);
 } else {
   writeFileSync(outputPath, json);
