@@ -12,7 +12,7 @@ const metadata = {
 ---
 
 <Layout metadata={metadata}>
-  <!-- Links go up here: the directory loads more modules as visitors scroll, so little below it gets seen. -->
+  <!-- Links go up here: the module list below is long, so little after it gets seen. -->
   <PageHero
     tagline="Ecosystem"
     variant="default"
@@ -162,6 +162,8 @@ const metadata = {
         baseUrl: DIRECTORY_URL,
         // The directory follows the OS setting by default, but the site has its own theme toggle.
         colorScheme: document.documentElement.classList.contains('dark') ? 'dark' : 'light',
+        // Load more modules only on "Show more", so the footer below stays in reach.
+        autoLoad: false,
       });
     } catch (error) {
       console.error(error);
