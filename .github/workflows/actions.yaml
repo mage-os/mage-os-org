@@ -66,9 +66,17 @@ jobs:
       - name: Run all checks in parallel
         run: |
           npm run check:astro &
+          astro=$!
           npm run check:eslint &
+          eslint=$!
           npm run check:prettier &
-          wait
+          prettier=$!
+          # A bare `wait` always succeeds, so wait for each job and keep its exit code.
+          status=0
+          wait "$astro" || status=1
+          wait "$eslint" || status=1
+          wait "$prettier" || status=1
+          exit "$status"
 
   accessibility:
     runs-on: ubuntu-latest
