@@ -1,0 +1,56 @@
+name: Refresh Changelog
+
+# Keeps /product/changelog current by opening a pull request, so the site always
+# builds from reviewed data and never calls GitHub during a build.
+#
+# Setup, by a repository admin:
+#   1. Under Settings > Actions > General, enable "Allow GitHub Actions to create
+#      and approve pull requests".
+#   2. Optionally add a CHANGELOG_TOKEN secret that can write contents and pull
+#      requests. Pull requests opened with the default token do not start CI, so
+#      without this secret CI has to be started by hand on each one.
+
+on:
+  schedule:
+    # Daily at 05:30 UTC, ahead of the daily deploy at 12:00 UTC
+    - cron: '30 5 * * *'
+  workflow_dispatch: # Allow manual trigger
+
+permissions:
+  contents: read
+
+jobs:
+  refresh:
+    # Forks that enable Actions would otherwise run this schedule too.
+    if: github.repository == 'mage-os/mage-os-org'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v6
+      - name: Use Node.js 22
+        uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      # The script only needs Node built-ins and the preinstalled gh CLI.
+      - name: Refresh the changelog
+        run: npm run refresh:changelog
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      # Does nothing when the refresh changed no files, and updates the open pull
+      # request when there is one.
+      - name: Open or update the pull request
+        uses: peter-evans/create-pull-request@v8
+        with:
+          token: ${{ secrets.CHANGELOG_TOKEN || secrets.GITHUB_TOKEN }}
+          branch: automation/refresh-changelog
+          delete-branch: true
+          add-paths: src/data/changelog.json
+          commit-message: Refresh changelog
+          title: Refresh the Mage-OS changelog
+          body: |
+            The daily refresh found new or changed entries for /product/changelog in the mage-os/mageos-magento2 releases, the release posts or the merged pull requests.
+
+            Before merging, skim the new rows: a wrong type usually means a pull request needs a label, and an unclear title can be replaced with the "Release note" field in the pull request description. Run the workflow again after fixing either.

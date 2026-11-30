@@ -1,0 +1,439 @@
+---
+import { Icon } from 'astro-icon/components';
+import Layout from '~/layouts/PageLayout.astro';
+import PageHero from '~/components/widgets/PageHero.astro';
+import {
+  CHANGE_TYPES,
+  changeType,
+  changelogReleases,
+  formatChangelogDate,
+  primaryReferenceLink,
+  referenceLink,
+  sitePath,
+  type ChangeType,
+} from '~/utils/changelog';
+
+const releases = changelogReleases();
+const types = Object.keys(CHANGE_TYPES) as ChangeType[];
+const count = (type: ChangeType) =>
+  releases.reduce((total, release) => total + release.items.filter((item) => changeType(item) === type).length, 0);
+const counts = Object.fromEntries(types.map((type) => [type, count(type)])) as Record<ChangeType, number>;
+const filterTypes = types.filter((type) => type !== 'internal' && counts[type] > 0);
+const shownByDefault = types.reduce((total, type) => total + (type === 'internal' ? 0 : counts[type]), 0);
+
+const metadata = {
+  title: 'Changelog',
+  description:
+    'Every change in Mage-OS at a glance, one line each, newest release first: security fixes, upgrade actions, new features and bug fixes.',
+  openGraph: {
+    images: [{ url: '/og/page/changelog.png', width: 1200, height: 630 }],
+  },
+};
+---
+
+<Layout metadata={metadata}>
+  <PageHero tagline="Product" variant="default">
+    <Fragment slot="title">Changelog</Fragment>
+    <Fragment slot="subtitle">
+      Every change in Mage-OS, one line each, newest release first. Built automatically from the release notes and the
+      merged pull requests.
+    </Fragment>
+  </PageHero>
+
+  <section class="mx-auto max-w-4xl px-4 py-8 sm:px-6 lg:px-8" data-changelog>
+    <div
+      class="flex flex-wrap items-center gap-x-6 gap-y-3 border-b border-gray-200 pb-3 text-sm dark:border-slate-700"
+    >
+      <div class="flex flex-wrap gap-x-4 gap-y-1" role="toolbar" aria-label="Filter changes by type">
+        <button type="button" class="changelog-tab" data-filter-type="all" aria-pressed="true">
+          All <span class="changelog-count" data-count>{shownByDefault}</span>
+        </button>
+        {
+          filterTypes.map((type) => (
+            <button type="button" class="changelog-tab" data-filter-type={type} aria-pressed="false">
+              {CHANGE_TYPES[type].label}{' '}
+              <span class="changelog-count" data-count>
+                {counts[type]}
+              </span>
+            </button>
+          ))
+        }
+      </div>
+      <div class="flex w-full items-center gap-4 sm:ml-auto sm:w-auto">
+        {
+          counts.internal > 0 && (
+            <label class="flex cursor-pointer items-center gap-1.5 whitespace-nowrap text-gray-600 dark:text-slate-400">
+              <input
+                type="checkbox"
+                class="h-4 w-4 rounded border-gray-300 text-primary focus:ring-primary/40 dark:border-slate-600 dark:bg-slate-800"
+                data-filter-internal
+              />
+              Tests &amp; CI
+            </label>
+          )
+        }
+        <span class="relative block flex-1 sm:w-56 sm:flex-none">
+          <Icon
+            name="tabler:search"
+            class="pointer-events-none absolute left-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400"
+          />
+          <input
+            type="search"
+            placeholder="Filter: module, text, #PR"
+            aria-label="Filter changes"
+            class="w-full rounded-md border border-gray-300 bg-white py-1.5 pl-8 pr-2 text-sm text-gray-900 outline-none transition placeholder:text-gray-400 focus:border-primary focus:ring-2 focus:ring-primary/20 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100"
+            data-filter-search
+          />
+        </span>
+      </div>
+    </div>
+    <p class="mt-2 text-xs text-gray-500 dark:text-slate-400">
+      <span class="hidden sm:inline">
+        Keys: <kbd>j</kbd>/<kbd>k</kbd> move · <kbd>o</kbd> details · <kbd>/</kbd> filter ·
+      </span>
+      Subscribe: <a class="underline hover:text-primary" href="/product/changelog.xml">RSS</a> ·
+      <a class="underline hover:text-primary" href="/product/changelog.json">JSON</a>
+    </p>
+
+    {
+      releases.map((release, releaseIndex) => {
+        let rank = 0;
+        return (
+          <section class="pt-9" data-release aria-labelledby={`release-${releaseIndex}`}>
+            <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+              <h2 id={`release-${releaseIndex}`} class="font-heading text-xl font-bold tracking-tight">
+                {release.version === 'upcoming' ? 'Upcoming' : `Mage-OS ${release.title}`}
+              </h2>
+              <p class="changelog-meta text-sm">
+                {release.date && <time datetime={release.date}>{formatChangelogDate(release.date)}</time>}
+                {release.date && ' · '}
+                {release.kind}
+                {release.upstream && ` · ${release.upstream}`}
+                {release.notesUrl && (
+                  <>
+                    {' · '}
+                    <a href={sitePath(release.notesUrl)}>Release notes</a>
+                  </>
+                )}
+                {release.githubUrl && (
+                  <>
+                    {' · '}
+                    <a href={release.githubUrl}>{release.version === 'upcoming' ? 'Compare on GitHub' : 'GitHub'}</a>
+                  </>
+                )}
+              </p>
+            </div>
+            {release.tldr && (
+              <p class="mt-3 rounded-r-md border-l-4 border-primary bg-orange-50/70 px-3 py-2 text-[15px] leading-relaxed text-gray-800 dark:bg-slate-800 dark:text-slate-200">
+                <span class="font-semibold">TL;DR</span> {release.tldr}
+              </p>
+            )}
+            {release.notices.length > 0 && (
+              <ul class="mt-2 space-y-1">
+                {release.notices.map((notice) => (
+                  <li class="flex gap-2 text-sm font-medium text-amber-800 dark:text-amber-300">
+                    <Icon name="tabler:alert-triangle" class="mt-0.5 h-4 w-4 flex-none" />
+                    {notice}
+                  </li>
+                ))}
+              </ul>
+            )}
+            <ol class="mt-3">
+              {release.items.map((item, index) => {
+                const type = changeType(item);
+                const internal = type === 'internal';
+                if (!internal) rank += 1;
+                const detailsId = `change-${releaseIndex}-${index}`;
+                const reference = primaryReferenceLink(item);
+                const hasDetails = Boolean(item.detail || item.impact);
+                // The parts of the second line, joined with " · " below.
+                const meta = [
+                  item.ref && { text: item.ref, href: reference },
+                  item.author && { text: `by ${item.author}`, href: item.authorUrl },
+                  item.date && { text: formatChangelogDate(item.date), datetime: item.date },
+                  ...item.refs.map((other) => ({ text: other, href: referenceLink(other) })),
+                ].filter(Boolean) as { text: string; href?: string | null; datetime?: string }[];
+                return (
+                  <li class="changelog-row" data-row data-type={type} hidden={internal}>
+                    <span class="changelog-rank" aria-hidden="true" data-rank>
+                      {internal ? '' : `${rank}.`}
+                    </span>
+                    <div class="min-w-0">
+                      <div class="text-[15px] leading-snug">
+                        <span class="changelog-tag">{CHANGE_TYPES[type].tag}</span>
+                        <a class="changelog-title" href={sitePath(item.url)}>
+                          {item.title}
+                        </a>
+                        {item.module && <span class="changelog-module">({item.module})</span>}
+                      </div>
+                      <div class="changelog-meta mt-0.5 text-[13px]">
+                        {meta.map((part, partIndex) => (
+                          <>
+                            {partIndex > 0 && ' · '}
+                            {part.href ? (
+                              <a href={part.href}>{part.text}</a>
+                            ) : part.datetime ? (
+                              <time datetime={part.datetime}>{part.text}</time>
+                            ) : (
+                              part.text
+                            )}
+                          </>
+                        ))}
+                        {hasDetails && (
+                          <>
+                            {meta.length > 0 && ' · '}
+                            <button type="button" aria-expanded="false" aria-controls={detailsId} data-details-toggle>
+                              details
+                            </button>
+                          </>
+                        )}
+                      </div>
+                      {hasDetails && (
+                        <div id={detailsId} class="changelog-details" hidden data-details>
+                          {item.impact && (
+                            <p class="changelog-impact">
+                              <span>Upgrade impact:</span> {item.impact}
+                            </p>
+                          )}
+                          {item.detail && <p>{item.detail}</p>}
+                        </div>
+                      )}
+                    </div>
+                  </li>
+                );
+              })}
+            </ol>
+          </section>
+        );
+      })
+    }
+
+    <p class="py-12 text-center text-gray-500 dark:text-slate-400" hidden data-empty>Nothing matches this filter.</p>
+
+    <div class="mt-12 border-t border-gray-200 pt-4 text-sm text-gray-500 dark:border-slate-700 dark:text-slate-400">
+      <p>
+        This page is rebuilt every day from the <a
+          class="underline hover:text-primary"
+          href="https://github.com/mage-os/mageos-magento2/releases">GitHub releases</a
+        > of mage-os/mageos-magento2, the release posts on this site, and the pull requests merged since the latest release.
+        A pull request's labels set its type, and the <em>Release note</em> field in its description replaces its title.
+      </p>
+    </div>
+  </section>
+</Layout>
+
+<script>
+  type Entry = { row: HTMLElement; type: string; text: string };
+
+  const visibleRows = (page: HTMLElement) => [...page.querySelectorAll<HTMLElement>('[data-row]:not([hidden])')];
+
+  function toggleDetails(button: HTMLButtonElement) {
+    const details = document.getElementById(button.getAttribute('aria-controls') ?? '');
+    if (!details) return;
+    details.hidden = !details.hidden;
+    button.setAttribute('aria-expanded', String(!details.hidden));
+    button.textContent = details.hidden ? 'details' : 'hide';
+  }
+
+  function select(page: HTMLElement, row: HTMLElement | undefined) {
+    page.querySelector('[data-row][data-selected]')?.removeAttribute('data-selected');
+    if (!row) return;
+    row.setAttribute('data-selected', '');
+    row.scrollIntoView({ block: 'nearest' });
+  }
+
+  function initChangelog() {
+    const page = document.querySelector<HTMLElement>('[data-changelog]');
+    if (!page || page.dataset.changelogReady === 'true') return;
+    page.dataset.changelogReady = 'true';
+
+    const typeButtons = [...page.querySelectorAll<HTMLButtonElement>('[data-filter-type]')];
+    const internalToggle = page.querySelector<HTMLInputElement>('[data-filter-internal]');
+    const search = page.querySelector<HTMLInputElement>('[data-filter-search]');
+    const empty = page.querySelector<HTMLElement>('[data-empty]');
+    const sections = [...page.querySelectorAll<HTMLElement>('[data-release]')];
+    const entries = new Map<HTMLElement, Entry>();
+    for (const row of page.querySelectorAll<HTMLElement>('[data-row]')) {
+      entries.set(row, { row, type: row.dataset.type ?? '', text: (row.textContent ?? '').toLowerCase() });
+    }
+
+    const parameters = new URLSearchParams(window.location.search);
+    const state = {
+      type: typeButtons.some((button) => button.dataset.filterType === parameters.get('type'))
+        ? (parameters.get('type') as string)
+        : 'all',
+      internal: parameters.get('internal') === '1',
+      query: parameters.get('q') ?? '',
+    };
+    if (internalToggle) internalToggle.checked = state.internal;
+    if (search) search.value = state.query;
+
+    const matches = (entry: Entry, type: string, words: string[]) =>
+      (state.internal || entry.type !== 'internal') &&
+      (type === 'all' || entry.type === type) &&
+      words.every((word) => entry.text.includes(word));
+
+    const apply = () => {
+      const words = state.query.toLowerCase().split(/\s+/).filter(Boolean);
+      for (const button of typeButtons) {
+        const type = button.dataset.filterType ?? 'all';
+        let total = 0;
+        for (const entry of entries.values()) if (matches(entry, type, words)) total += 1;
+        button.setAttribute('aria-pressed', String(type === state.type));
+        button.hidden = type !== 'all' && type !== state.type && total === 0;
+        const counter = button.querySelector('[data-count]');
+        if (counter) counter.textContent = String(total);
+      }
+      let shown = 0;
+      for (const section of sections) {
+        let rank = 0;
+        for (const row of section.querySelectorAll<HTMLElement>('[data-row]')) {
+          const entry = entries.get(row);
+          const visible = entry ? matches(entry, state.type, words) : false;
+          row.hidden = !visible;
+          if (visible) rank += 1;
+          const rankElement = row.querySelector('[data-rank]');
+          if (rankElement) rankElement.textContent = visible ? `${rank}.` : '';
+        }
+        section.hidden = rank === 0;
+        shown += rank;
+      }
+      if (empty) empty.hidden = shown > 0;
+      select(page, undefined);
+
+      const url = new URL(window.location.href);
+      for (const [key, value] of [
+        ['type', state.type === 'all' ? '' : state.type],
+        ['internal', state.internal ? '1' : ''],
+        ['q', state.query],
+      ]) {
+        if (value) url.searchParams.set(key, value);
+        else url.searchParams.delete(key);
+      }
+      window.history.replaceState(window.history.state, '', url);
+    };
+
+    for (const button of typeButtons) {
+      button.addEventListener('click', () => {
+        state.type = button.dataset.filterType ?? 'all';
+        apply();
+      });
+    }
+    internalToggle?.addEventListener('change', () => {
+      state.internal = internalToggle.checked;
+      apply();
+    });
+    search?.addEventListener('input', () => {
+      state.query = search.value.trim();
+      apply();
+    });
+    for (const button of page.querySelectorAll<HTMLButtonElement>('[data-details-toggle]')) {
+      button.addEventListener('click', () => toggleDetails(button));
+    }
+    if (state.type !== 'all' || state.internal || state.query) apply();
+  }
+
+  // One listener for the whole visit; it only acts while the changelog page is shown.
+  document.addEventListener('keydown', (event) => {
+    const page = document.querySelector<HTMLElement>('[data-changelog]');
+    if (!page || event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) return;
+    const target = event.target as HTMLElement | null;
+    if (target?.closest('input, textarea, select, [contenteditable="true"]')) {
+      if (event.key === 'Escape') target.blur();
+      return;
+    }
+    if (target?.closest('button, a') && event.key === 'Enter') return;
+    const rows = visibleRows(page);
+    const current = rows.findIndex((row) => row.hasAttribute('data-selected'));
+    if (event.key === '/') {
+      event.preventDefault();
+      page.querySelector<HTMLInputElement>('[data-filter-search]')?.focus();
+    } else if (event.key === 'j') {
+      select(page, rows[Math.min(current + 1, rows.length - 1)]);
+    } else if (event.key === 'k') {
+      select(page, rows[Math.max(current - 1, 0)]);
+    } else if ((event.key === 'o' || event.key === 'Enter') && current >= 0) {
+      const toggle = rows[current].querySelector<HTMLButtonElement>('[data-details-toggle]');
+      if (toggle) toggleDetails(toggle);
+    }
+  });
+
+  document.addEventListener('astro:page-load', initChangelog);
+  initChangelog();
+</script>
+
+<!-- Global, so the many rows carry short class names and no scoping attributes. -->
+<style is:global>
+  [data-changelog] [data-row][hidden],
+  [data-changelog] [data-release][hidden],
+  [data-changelog] [data-details][hidden],
+  [data-changelog] [data-filter-type][hidden],
+  [data-changelog] [data-empty][hidden] {
+    display: none;
+  }
+
+  .changelog-tab {
+    @apply border-b-2 border-transparent py-0.5 text-gray-600 transition hover:text-gray-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary aria-pressed:border-primary aria-pressed:font-semibold aria-pressed:text-gray-900 dark:text-slate-400 dark:hover:text-slate-100 dark:aria-pressed:text-slate-100;
+  }
+  .changelog-count {
+    @apply ml-0.5 font-normal text-gray-400 dark:text-slate-500;
+  }
+  .changelog-row {
+    @apply grid grid-cols-[1.75rem_1fr] gap-x-2 [overflow-wrap:anywhere] rounded-md px-1 py-1.5 data-[selected]:bg-gray-100 sm:grid-cols-[2.25rem_1fr] dark:data-[selected]:bg-slate-800;
+  }
+  .changelog-rank {
+    @apply pt-px text-right text-sm tabular-nums text-gray-400 dark:text-slate-500;
+  }
+  .changelog-tag {
+    @apply mr-1.5 align-[1px] text-[10.5px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400;
+  }
+  [data-type='breaking'] > div > div > .changelog-tag {
+    @apply text-red-700 dark:text-red-400;
+  }
+  [data-type='security'] > div > div > .changelog-tag {
+    @apply text-violet-700 dark:text-violet-400;
+  }
+  [data-type='action'] > div > div > .changelog-tag {
+    @apply text-orange-700 dark:text-orange-400;
+  }
+  [data-type='feature'] > div > div > .changelog-tag {
+    @apply text-green-700 dark:text-green-400;
+  }
+  [data-type='change'] > div > div > .changelog-tag {
+    @apply text-sky-700 dark:text-sky-400;
+  }
+  [data-type='perf'] > div > div > .changelog-tag {
+    @apply text-teal-700 dark:text-teal-400;
+  }
+  [data-type='deps'] > div > div > .changelog-tag {
+    @apply text-yellow-700 dark:text-yellow-400;
+  }
+  [data-type='internal'] > div > div > .changelog-tag {
+    @apply text-gray-500 dark:text-slate-500;
+  }
+  .changelog-title {
+    @apply font-medium text-gray-900 visited:text-gray-600 hover:underline dark:text-slate-100 dark:visited:text-slate-400;
+  }
+  .changelog-module {
+    @apply ml-1 text-[13px] text-gray-500 dark:text-slate-400;
+  }
+  .changelog-meta {
+    @apply text-gray-500 dark:text-slate-400;
+  }
+  .changelog-meta a,
+  .changelog-meta button {
+    @apply hover:text-gray-900 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-primary dark:hover:text-slate-200;
+  }
+  .changelog-details {
+    @apply mt-1.5 max-w-prose space-y-1.5 text-sm leading-relaxed text-gray-700 dark:text-slate-300;
+  }
+  .changelog-impact {
+    @apply border-l-2 border-red-600 pl-2 dark:border-red-400;
+  }
+  .changelog-impact > span {
+    @apply font-semibold text-red-700 dark:text-red-400;
+  }
+  [data-changelog] kbd {
+    @apply rounded border border-b-2 border-gray-300 px-1 font-mono text-[11px] dark:border-slate-600;
+  }
+</style>
