@@ -9,6 +9,11 @@ name: Refresh Changelog
 #   2. Optionally add a CHANGELOG_TOKEN secret that can write contents and pull
 #      requests. Pull requests opened with the default token do not start CI, so
 #      without this secret CI has to be started by hand on each one.
+#   3. Optionally merge the pull requests by itself: enable "Allow auto-merge"
+#      under Settings > General, add the CHANGELOG_TOKEN secret from step 2 (the
+#      required checks only run with it) and set the repository variable
+#      CHANGELOG_AUTO_MERGE to true. The pull request then merges once the
+#      required checks pass. Leave the variable unset to merge by hand.
 
 on:
   schedule:
@@ -42,6 +47,7 @@ jobs:
       # Does nothing when the refresh changed no files, and updates the open pull
       # request when there is one.
       - name: Open or update the pull request
+        id: pr
         uses: peter-evans/create-pull-request@v8
         with:
           token: ${{ secrets.CHANGELOG_TOKEN || secrets.GITHUB_TOKEN }}
@@ -54,3 +60,10 @@ jobs:
             The daily refresh found new or changed entries for /product/changelog in the mage-os/mageos-magento2 releases, the release posts or the merged pull requests.
 
             Before merging, skim the new rows: a wrong type usually means a pull request needs a label, and an unclear title can be replaced with the "Release note" field in the pull request description. Run the workflow again after fixing either.
+      # Opt-in, see step 3 above. Auto-merge waits for the required checks.
+      - name: Merge once the checks pass
+        if: vars.CHANGELOG_AUTO_MERGE == 'true' && steps.pr.outputs.pull-request-number != '' && steps.pr.outputs.pull-request-operation != 'closed'
+        run: gh pr merge "$PR_NUMBER" --auto --squash
+        env:
+          GH_TOKEN: ${{ secrets.CHANGELOG_TOKEN || secrets.GITHUB_TOKEN }}
+          PR_NUMBER: ${{ steps.pr.outputs.pull-request-number }}

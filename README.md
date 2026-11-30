@@ -218,7 +218,7 @@ The `/product/changelog` page lists every change in the latest eight Mage-OS rel
 
 A run takes about 20 seconds and leaves the file untouched when nothing changed. Pass `-- --dry-run` to print the counts without writing.
 
-`.github/workflows/refresh-changelog.yaml` runs the refresh daily at 05:30 UTC and opens a pull request when the data changes. It needs the same repository setting as the Lab catalogue workflow, and a `CHANGELOG_TOKEN` secret if CI should run on its pull requests.
+`.github/workflows/refresh-changelog.yaml` runs the refresh daily at 05:30 UTC and opens a pull request when the data changes. It needs the same repository setting as the Lab catalogue workflow, and a `CHANGELOG_TOKEN` secret if CI should run on its pull requests. To merge them without a maintainer, also enable **Allow auto-merge** under **Settings** → **General** and set the repository variable `CHANGELOG_AUTO_MERGE` to `true`; each pull request then merges by itself once the required checks pass.
 
 ## Configuration
 
