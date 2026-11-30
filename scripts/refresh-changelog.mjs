@@ -840,9 +840,10 @@ const releases = ghApi([`repos/${REPOSITORY}/releases?per_page=30`])
   .map(({ release, body, post, date }) => {
     const notesUrl = body.match(/https:\/\/mage-os\.org\/releases\/[\w-]+/)?.[0] ?? post?.url ?? null;
     const notes = parseMarkdown(body, { mode: 'notes', url: release.html_url, source: 'release-notes' });
-    const handWritten = /^#{2,4}\s+(?!what's changed|new contributors)/im.test(body);
+    // Hand-written notes replace the release post. Generated notes give no rows of their own, even when a
+    // .github/release.yml sorts them under headings such as "Security".
     const postRows =
-      post && !handWritten
+      post && notes.rows.length === 0
         ? parseMarkdown(post.body, { mode: 'post', url: notesUrl ?? post.url, source: 'post' }).rows
         : [];
     const listed = [];
