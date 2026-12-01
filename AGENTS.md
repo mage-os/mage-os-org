@@ -21,9 +21,9 @@ Use Node.js 22 (what CI runs) and npm.
 | `npm run dev` | Dev server at http://localhost:4321 |
 | `npm run build` | Production build into `dist/` |
 | `npm run preview` | Serve the production build |
-| `npm run check` | Type check (`astro check`), ESLint and Prettier. **Run before every commit**; CI runs the same checks |
+| `npm run check` | Type check (`astro check`), ESLint, Prettier and the unit tests. **Run before every commit**; CI runs the same checks |
 | `npm run fix` | Apply ESLint fixes and Prettier formatting |
-| `node --test tests/*.test.mjs` | Unit tests (Node test runner) |
+| `npm test` | Unit tests in `tests/` (Node test runner) |
 | `npm run test:a11y` | Build, then run pa11y accessibility checks |
 
 If `npm ci` fails while installing `sharp` because a system-wide libvips is present, rerun it with `SHARP_IGNORE_GLOBAL_LIBVIPS=1`.
