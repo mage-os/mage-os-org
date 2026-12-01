@@ -52,8 +52,6 @@ Mage-OS 4.1.0 is built on the same **Magento Open Source 2.4.9** base as 4.0.0, 
 - **Gift cards and other linked products are no longer reported as not salable.** The stock indexer now uses grouped links only when finding sibling products. ([mageos-inventory#20](https://github.com/mage-os/mageos-inventory/pull/20)) by [@shaughnlgh](https://github.com/shaughnlgh)
 - **The minimal edition can complete checkout again.** `mage-os/product-minimal-edition` did not require `laminas/laminas-view`, which `laminas/laminas-i18n` only suggests, so `Magento\Framework\Translate\AbstractAdapter` could not load its parent class and quote address validation returned HTTP 500 with `Class "Laminas\View\Helper\AbstractHelper" not found`. Reported against 4.0.0 by [@vseager](https://github.com/vseager). ([generate-mirror-repo-js#388](https://github.com/mage-os/generate-mirror-repo-js/pull/388)) by [@rhoerr](https://github.com/rhoerr)
 
-`composer/composer` moves to 2.11.2.
-
 ### Bundled add-on updates
 
 - **`mage-os/module-rma` 2.5.1 → 2.6.1.** Carries the attachment fix above. It also adds extension points: an `rma_email_send_before` event for customising RMA emails, RMA creation exposed as a service contract through `RmaManagementInterface`, extension points on the create-request forms, and store view values for `is_active` and `sort_order` on the lookups.
