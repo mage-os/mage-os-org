@@ -1,3 +1,2 @@
-# Copilot instructions
-
-The instructions for this repository live in `AGENTS.md` at the repository root and are shared by every coding agent. Read it before you change or review code, and follow it. It covers setup and commands, the project structure, coding and content conventions, and the pull request workflow.
+<!-- Shared agent instructions live in AGENTS.md; edit that file. -->
+Read `AGENTS.md` in the repository root and follow it.

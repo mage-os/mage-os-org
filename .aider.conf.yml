@@ -1,3 +1,2 @@
-# Aider doesn't read AGENTS.md on its own, so load it as read-only context.
-# All agent instructions for this repository live in AGENTS.md.
+# Shared agent instructions live in AGENTS.md; edit that file.
 read: AGENTS.md
