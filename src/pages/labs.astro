@@ -10,6 +10,9 @@ const metadata = {
   title: 'Mage-OS Lab - the eCommerce innovation hub',
   description:
     'Find Mage-OS Lab projects and graduated modules with plain-language descriptions, installation guidance, compatibility details, and project activity.',
+  openGraph: {
+    images: [{ url: '/og/page/labs.png', width: 1200, height: 630 }],
+  },
 };
 
 type Project = ((typeof catalogue.modules)[number] | (typeof catalogue.graduatedModules)[number]) & {
