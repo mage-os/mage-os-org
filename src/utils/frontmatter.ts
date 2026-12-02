@@ -3,6 +3,8 @@ import { toString } from 'mdast-util-to-string';
 import { visit } from 'unist-util-visit';
 import type { RehypePlugin, RemarkPlugin } from '@astrojs/markdown-remark';
 
+import { withTrailingSlash } from './trailingSlash';
+
 export const readingTimeRemarkPlugin: RemarkPlugin = () => {
   return function (tree, file) {
     const textOnPage = toString(tree);
@@ -44,6 +46,17 @@ export const lazyImagesRehypePlugin: RehypePlugin = () => {
     visit(tree, 'element', function (node) {
       if (node.tagName === 'img') {
         node.properties.loading = 'lazy';
+      }
+    });
+  };
+};
+
+/** Ends links to the site's own pages in a slash, so links in posts and Markdown pages don't redirect. */
+export const trailingSlashLinksRehypePlugin: RehypePlugin = () => {
+  return function (tree) {
+    visit(tree, 'element', function (node) {
+      if (node.tagName === 'a' && typeof node.properties?.href === 'string') {
+        node.properties.href = withTrailingSlash(node.properties.href);
       }
     });
   };

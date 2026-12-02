@@ -307,9 +307,9 @@ import AccordionFAQ from '~/components/ui/AccordionFAQ.astro';
 ```astro
 import Button from '~/components/ui/Button.astro';
 
-<Button variant="primary" text="Get Started" href="/get-started" />
+<Button variant="primary" text="Get Started" href="/get-started/" />
 <Button variant="secondary" text="Learn More" icon="tabler:arrow-right" />
-<Button variant="link" text="View Documentation" href="/docs" />
+<Button variant="link" text="View Documentation" href="/docs/" />
 ```
 
 ---
@@ -834,6 +834,18 @@ When component props accept HTML strings, use Fragment:
 <Fragment set:html={htmlContent} />
 ```
 
+### Internal Links End in a Slash
+
+Pages are built as folders (`about/index.html`), so Cloudflare Pages serves them at `/about/` and redirects `/about` there. Link to the final URL, so visitors and search engines don't go through a redirect:
+
+- In `.astro` and `.ts` files, write `href="/get-started/installation/"`, or use `getPermalink('/get-started/installation')`, which adds the slash (`site.trailingSlash: true` in `src/config.yaml`).
+- Put a query or anchor after the slash: `/labs/?category=Payment` or `` `${getPermalink('/community')}#get-involved` ``. `getPermalink('/community#get-involved')` would put the slash after the anchor.
+- Links in Markdown posts and MDX pages get the slash when the site is built (`trailingSlashLinksRehypePlugin` in `src/utils/frontmatter.ts`), so authors can write `/faq`.
+- Files keep their names: `/rss.xml`, `/og/page/home.png`.
+- New redirects in `public/_redirects` point at the URL with the slash.
+
+`npm test` fails when a page link in `src/` lacks the slash.
+
 ---
 
 ## Site Search
@@ -883,8 +895,9 @@ All color combinations must maintain sufficient contrast in both modes.
 5. [ ] Use Callout instead of blockquote for notices
 6. [ ] Use CodeBlock for code snippets
 7. [ ] Include dark mode variants for all custom styles
-8. [ ] Run `npm run check` before committing
-9. [ ] Test in both light and dark modes
+8. [ ] End internal links in a slash (see [Internal Links End in a Slash](#internal-links-end-in-a-slash))
+9. [ ] Run `npm run check` before committing
+10. [ ] Test in both light and dark modes
 
 ---
 

@@ -37,7 +37,7 @@ const labCategoryIcons: Record<string, string> = {
 const labCategories = [...new Set(activeLabProjects.map((project) => project.category))].sort().map((category) => ({
   name: category,
   count: activeLabProjects.filter((project) => project.category === category).length,
-  href: `/labs?category=${encodeURIComponent(category)}#browse-labs`,
+  href: `/labs/?category=${encodeURIComponent(category)}#browse-labs`,
 }));
 
 const metadata = {
@@ -63,10 +63,10 @@ const metadata = {
       {
         variant: 'primary',
         text: 'Get Mage-OS',
-        href: '/get-started/quick-start',
+        href: '/get-started/quick-start/',
         icon: 'tabler:download',
       },
-      { text: 'View Features', href: '/product/features', icon: 'tabler:list-check' },
+      { text: 'View Features', href: '/product/features/', icon: 'tabler:list-check' },
     ]}
   >
     <Fragment slot="bg">
@@ -100,7 +100,7 @@ const metadata = {
       open source, backed by a global network of developers and agencies ready to help.
       <span class="block mt-3 text-sm">
         New to e-commerce platforms?
-        <a href="/product/is-it-right-for-you" class="text-primary hover:underline font-medium"
+        <a href="/product/is-it-right-for-you/" class="text-primary hover:underline font-medium"
           >See if Mage-OS is right for you</a
         >
       </span>
@@ -195,7 +195,7 @@ const metadata = {
         </p>
         <div class="mt-7">
           <a
-            href="/labs"
+            href="/labs/"
             class="inline-flex items-center gap-2 rounded-lg bg-primary px-5 py-3 font-bold text-white shadow-lg transition hover:bg-orange-600 focus:outline-none focus:ring-2 focus:ring-orange-300 focus:ring-offset-2 focus:ring-offset-slate-950"
           >
             Browse modules <Icon name="tabler:arrow-right" class="h-4 w-4" />
@@ -253,7 +253,7 @@ const metadata = {
         icon: 'tabler:refresh',
         callToAction: {
           text: 'Migration Guide',
-          href: '/get-started/migration-guide',
+          href: '/get-started/migration-guide/',
         },
       },
       {
@@ -281,7 +281,7 @@ const metadata = {
         icon: 'tabler:users',
         callToAction: {
           text: 'About the Association',
-          href: '/about',
+          href: '/about/',
         },
       },
     ]}
@@ -350,13 +350,13 @@ const metadata = {
         icon: 'tabler:calculator',
         callToAction: {
           text: 'View Cost Guide',
-          href: '/get-started/cost-guide',
+          href: '/get-started/cost-guide/',
         },
       },
     ]}
     callToAction={{
       text: 'Browse Partners',
-      href: '/community/partners',
+      href: '/community/partners/',
     }}
   >
     <Fragment slot="bg">
@@ -381,7 +381,7 @@ const metadata = {
         icon: 'tabler:code',
         callToAction: {
           text: 'Contributing Guide',
-          href: '/community/contributing',
+          href: '/community/contributing/',
         },
       },
       {
@@ -391,7 +391,7 @@ const metadata = {
         icon: 'tabler:brand-discord',
         callToAction: {
           text: 'Join Server',
-          href: '/discord-channel',
+          href: '/discord-channel/',
         },
       },
       {
@@ -410,7 +410,7 @@ const metadata = {
         icon: 'tabler:calendar-event',
         callToAction: {
           text: 'View Events',
-          href: '/events',
+          href: '/events/',
         },
       },
     ]}
@@ -423,12 +423,12 @@ const metadata = {
       {
         variant: 'primary',
         text: 'Get Started',
-        href: '/get-started/quick-start',
+        href: '/get-started/quick-start/',
         icon: 'tabler:download',
       },
       {
         text: 'Join the Community',
-        href: '/community',
+        href: '/community/',
       },
     ]}
   >
