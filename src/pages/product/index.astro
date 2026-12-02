@@ -9,6 +9,10 @@ import CallToAction from '~/components/widgets/CallToAction.astro';
 import Steps from '~/components/widgets/Steps.astro';
 import Testimonials from '~/components/widgets/Testimonials.astro';
 import FAQs from '~/components/widgets/FAQs.astro';
+import StructuredData from '~/components/common/StructuredData.astro';
+
+import { getCanonical, getPermalink } from '~/utils/permalinks';
+import { getLatestSpecs } from '~/utils/systemSpecs';
 
 const metadata = {
   title: 'Mage-OS Distribution | Community-Driven Magento Alternative',
@@ -18,9 +22,22 @@ const metadata = {
     images: [{ url: '/og/page/product.png', width: 1200, height: 630 }],
   },
 };
+
+// The current release and its Magento base come from the same feed as the releases page.
+const { mageosVersion, magentoBase } = await getLatestSpecs();
+const softwareData = {
+  description: metadata.description,
+  url: String(getCanonical(getPermalink('/product'))),
+  softwareVersion: mageosVersion,
+  downloadUrl: String(getCanonical(getPermalink('/get-started/installation'))),
+  releaseNotes: String(getCanonical(getPermalink('/product/releases'))),
+  isBasedOn: { '@type': 'SoftwareApplication', name: 'Magento Open Source', softwareVersion: magentoBase },
+};
 ---
 
 <Layout metadata={metadata}>
+  <StructuredData type="SoftwareApplication" data={softwareData} />
+
   <!-- Hero Widget ******************* -->
 
   <Hero
