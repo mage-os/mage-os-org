@@ -20,8 +20,48 @@ const { page, category } = Astro.props as Props;
 
 const currentPage = page.currentPage ?? 1;
 
+// What search results show for each category. The title template in src/config.yaml adds " | Mage-OS".
+// Keep descriptions under 145 characters, so later pages can add their page number within 160.
+const categoryMeta: Record<string, { title: string; description: string }> = {
+  releases: {
+    title: 'Release Announcements',
+    description:
+      'All Mage-OS release announcements, from feature releases to security patches: what changed, the Magento version each builds on, and how to upgrade.',
+  },
+  updates: {
+    title: 'Monthly Updates and News',
+    description:
+      'Monthly updates and news from the Mage-OS community: what shipped, what is in progress, upcoming events, and how the Mage-OS Association grows.',
+  },
+  events: {
+    title: 'Event Recaps and Announcements',
+    description:
+      'Recaps and announcements of Mage-OS meetups, hackathons and conferences such as Meet Magento, and where to meet the Mage-OS community next.',
+  },
+  'case-studies': {
+    title: 'Merchant and Agency Case Studies',
+    description:
+      'How merchants and agencies run their stores on Mage-OS and Magento Open Source: real projects, the decisions behind them, and the results.',
+  },
+  'ecommerce-insights': {
+    title: 'eCommerce Insights and Benchmarks',
+    description:
+      'Benchmarks, deployment practices and community discussions for merchants and developers running Magento Open Source and Mage-OS stores.',
+  },
+  initiatives: {
+    title: 'Community Initiatives',
+    description:
+      'Projects the Mage-OS community drives to move Magento Open Source forward, from new modules such as RMA and WidgetKit to the documentation.',
+  },
+};
+const { title, description } = categoryMeta[category.slug] ?? {
+  title: category.title,
+  description: `Posts in ${category.title} on the Mage-OS blog: news, releases, events and insights from the Mage-OS community.`,
+};
+
 const metadata = {
-  title: `Category '${category.title}' ${currentPage > 1 ? ` — Page ${currentPage}` : ''}`,
+  title: currentPage > 1 ? `${title} — Page ${currentPage}` : title,
+  description: currentPage > 1 ? `${description} Page ${currentPage} of ${page.lastPage}.` : description,
   robots: {
     index: blogCategoryRobots?.index,
     follow: blogCategoryRobots?.follow,

@@ -37,8 +37,12 @@ const sortedCategories = Object.entries(postsByCategory).sort(([slugA], [slugB])
   return orderA - orderB;
 });
 
+const description =
+  'News from the Mage-OS project: release announcements, monthly community updates, event recaps, case studies and ecommerce insights.';
+
 const metadata = {
-  title: `Blog${currentPage > 1 ? ` — Page ${currentPage}` : ''}`,
+  title: currentPage > 1 ? `Blog — Page ${currentPage}` : 'Blog: News, Releases and Community Updates',
+  description: currentPage > 1 ? `${description} Page ${currentPage} of ${page.lastPage}.` : description,
   robots: {
     index: blogListRobots?.index && currentPage === 1,
     follow: blogListRobots?.follow,
