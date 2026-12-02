@@ -18,9 +18,9 @@ metadata:
   openGraph:
     site_name: Mage-OS
     images:
-      - url: '~/assets/images/default.png'
+      - url: '/og/page/home.png'
         width: 1200
-        height: 628
+        height: 630
     type: website
   twitter:
     handle: '@mage_os'
