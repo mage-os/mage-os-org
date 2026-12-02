@@ -1,21 +1,21 @@
 ---
 name: mage-os
-description: Install, upgrade or migrate to Mage-OS, the community-driven distribution of Magento Open Source. Use when creating a new Mage-OS store, switching an existing Magento Open Source 2.4 project to Mage-OS, upgrading a Mage-OS project to a newer release (for example 3.x to 4.0), or when you need Mage-OS system requirements, Composer package names or repository URLs.
-compatibility: Needs a shell with PHP 8.3+, Composer 2.10.2+ and access to https://repo.mage-os.org/. Store commands run through the project's bin/magento CLI.
+description: Install, upgrade or migrate to Mage-OS, the community-driven distribution of Magento Open Source. Use when creating a new Mage-OS store, switching an existing Magento Open Source 2.4 project to Mage-OS, upgrading a Mage-OS project to a newer release, or when you need Mage-OS system requirements, Composer package names or repository URLs.
+compatibility: Needs a shell with PHP {{php.minimum}}+, Composer {{composer.minimum}}+ and access to https://repo.mage-os.org/. Store commands run through the project's bin/magento CLI.
 metadata:
-  mage-os-version: '4.0.0'
+  mage-os-version: '{{mageosVersion}}'
   source: https://mage-os.org/get-started
 ---
 
 # Mage-OS
 
-Mage-OS is a community-driven distribution of Magento Open Source, maintained by the not-for-profit Mage-OS Association. Mage-OS 4.0 is built on Magento Open Source 2.4.9.
+Mage-OS is a community-driven distribution of Magento Open Source, maintained by the not-for-profit Mage-OS Association. The current release is Mage-OS {{mageosVersion}}, built on Magento Open Source {{magentoBase}}.
 
 - Composer packages come from **https://repo.mage-os.org/** and use the `mage-os/` vendor (`mage-os/product-community-edition`, `mage-os/module-catalog`, …).
 - PHP namespaces and module names stay `Magento\…` / `Magento_…`, and the codebase structure matches Magento Open Source. Magento extensions, themes (Luma, Hyvä and others) and customizations work with little or no change.
 - `bin/magento` is the CLI. Run every command below from the project root.
 
-Before pinning versions, check the current release on https://mage-os.org/product/releases.
+This skill is rebuilt with every site deployment. If it may have been installed a while ago, check the current release on https://mage-os.org/product/releases before pinning versions.
 
 ## Rules
 
@@ -24,18 +24,18 @@ Before pinning versions, check the current release on https://mage-os.org/produc
 - Never edit `vendor/`. Extend through modules: plugins, observers, preferences, layout XML and declarative schema (`db_schema.xml`).
 - Ask before running destructive commands (dropping databases, `rm -rf`, `composer remove`) on an existing store.
 
-## System requirements (Mage-OS 4.0)
+## System requirements (Mage-OS {{mageosVersion}})
 
 | Component | Minimum | Recommended |
 | --- | --- | --- |
-| PHP | 8.3 | 8.5 |
-| Composer | 2.10.2 | 2.10.2+ |
-| MySQL / MariaDB / Percona | 8.4 / 11.4 / 8.4 | 8.4 / 12.3 / 8.4 |
-| OpenSearch (or Elasticsearch 8.x) | 2 | 3 |
-| Redis / Valkey | 7.2 / 7.0 | Valkey 8.0 |
-| RabbitMQ (optional) | 4.0 | 4.1 |
-| Varnish (production) | 7.x | 7.7 |
-| Web server | Apache 2.4 or nginx 1.26 | nginx 1.28 |
+| PHP | {{php.minimum}} | {{php.recommended}} |
+| Composer | {{composer.minimum}} | {{composer.recommended}} |
+| MySQL / MariaDB | {{mysql.minimum}} / {{mariadb.minimum}} | {{mysql.recommended}} / {{mariadb.recommended}} |
+| OpenSearch (or Elasticsearch 8.x) | {{opensearch.minimum}} | {{opensearch.recommended}} |
+| Redis / Valkey | {{redis.minimum}} / {{valkey.minimum}} | Valkey {{valkey.recommended}} |
+| RabbitMQ (optional) | {{rabbitmq.minimum}} | {{rabbitmq.recommended}} |
+| Varnish (production) | {{varnish.minimum}} | {{varnish.recommended}} |
+| Web server | Apache {{apache.minimum}} or nginx {{nginx.minimum}} | nginx {{nginx.recommended}} |
 
 Production requires Linux. macOS 14+ and Windows 10/11 (WSL2) are for local development only; Docker-based tools such as DDEV, Warden or docker-magento are recommended there.
 
@@ -57,7 +57,7 @@ It asks for the project name, environment, admin credentials, and shows the `set
 
 ### Anywhere else: Composer
 
-1. Create the project (use `.` for the current directory, or pin a version with `mage-os/project-community-edition:4.0.0`):
+1. Create the project (use `.` for the current directory, or pin a version with `mage-os/project-community-edition:{{mageosVersion}}`):
 
    ```bash
    composer create-project --repository-url=https://repo.mage-os.org/ mage-os/project-community-edition <install-directory>
@@ -148,8 +148,10 @@ Full guide: https://mage-os.org/get-started/migration-guide
 
 ## Upgrade Mage-OS
 
+The project's `composer.json` pins exact versions of Mage-OS and its Composer plugins; `composer require-commerce` moves them all to the new release. The latest release is {{mageosVersion}}:
+
 ```bash
-composer require mage-os/product-community-edition=^4.0 --no-update
+composer require-commerce mage-os/product-community-edition={{mageosVersion}} --no-update
 composer update
 bin/magento setup:upgrade
 bin/magento setup:di:compile
@@ -159,7 +161,7 @@ bin/magento cache:flush
 
 Read the release notes of every version you skip: https://mage-os.org/product/releases
 
-Upgrading to 4.0 in particular:
+When the upgrade crosses from 3.x to 4.x:
 
 - If the root `composer.json` requires `mage-os/module-meta-robots-tag` or `mage-os/module-hreflang` directly, remove them first (`composer remove mage-os/module-meta-robots-tag mage-os/module-hreflang --no-update`). `mage-os/module-seo` replaces both and imports their settings.
 - Recompile after upgrading: the compiled DI format changed, and extensions that read compiled configuration directly may need attention.

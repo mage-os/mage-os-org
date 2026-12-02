@@ -1,8 +1,10 @@
 /**
  * Publishes agent skills for AI coding agents.
  *
- * Skills live in public/.well-known/agent-skills/<name>/SKILL.md (https://agentskills.io/specification).
- * After the build, this integration validates each one and writes the discovery index
+ * Skills are templates in src/skills/<name>/SKILL.md (https://agentskills.io/specification). The
+ * endpoint src/pages/.well-known/agent-skills/[skill]/SKILL.md.ts fills in the current Mage-OS
+ * version and system requirements, so a release never leaves a skill out of date.
+ * After the build, this integration validates each published skill and writes the discovery index
  * /.well-known/agent-skills/index.json (Agent Skills Discovery RFC v0.2.0,
  * https://github.com/cloudflare/agent-skills-discovery-rfc) with the SHA-256 digest of every
  * published SKILL.md. Agents can then install a skill with `npx skills add https://mage-os.org`.
@@ -22,6 +24,22 @@ export const INDEX_SCHEMA = 'https://schemas.agentskills.io/discovery/0.2.0/sche
 /** Front matter keys every Agent Skills client accepts; claude.ai rejects skills with other keys. */
 const ALLOWED_KEYS = new Set(['name', 'description', 'license', 'compatibility', 'metadata', 'allowed-tools']);
 const NAME_PATTERN = /^[a-z0-9]+(-[a-z0-9]+)*$/;
+
+/**
+ * Fills the {{placeholders}} of a skill template. A placeholder is a dotted path into `values`
+ * ({{mageosVersion}}, {{php.minimum}}); one without a value fails the build.
+ */
+export function renderSkill(template: string, values: object): string {
+  return template.replace(/\{\{\s*([\w.]+)\s*\}\}/g, (_match, key: string) => {
+    const value = key
+      .split('.')
+      .reduce<unknown>((scope, part) => (scope as Record<string, unknown> | undefined)?.[part], values);
+    if ((typeof value !== 'string' && typeof value !== 'number') || value === '') {
+      throw new Error(`Skill placeholder {{${key}}} has no value`);
+    }
+    return String(value);
+  });
+}
 
 export interface SkillIndexEntry {
   name: string;
