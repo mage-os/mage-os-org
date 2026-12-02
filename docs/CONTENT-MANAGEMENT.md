@@ -251,7 +251,7 @@ const metadata = {
     title="Main Heading"
     subtitle="Supporting text"
     actions={[
-      { variant: 'primary', text: 'CTA Text', href: '/path', icon: 'tabler:icon-name' },
+      { variant: 'primary', text: 'CTA Text', href: '/path/', icon: 'tabler:icon-name' },
     ]}
   />
 
@@ -457,7 +457,7 @@ export const footerData = {
 
 1. Open `astro/src/navigation.ts`
 2. Add to appropriate section in `headerData.links` or `footerData.links`
-3. Use `getPermalink('/path')` for internal links
+3. Use `getPermalink('/path')` for internal links. It adds the trailing slash, so put an anchor after it: `` `${getPermalink('/community')}#get-involved` ``
 
 ---
 
@@ -651,7 +651,7 @@ Before publishing new content:
 - [ ] Date format is correct (`YYYY-MM-DDTHH:MM:SS.000Z`)
 - [ ] `draft: false` is set (or omitted)
 - [ ] Images have alt text
-- [ ] Internal links use `getPermalink()` or relative paths
+- [ ] Internal links use `getPermalink()` or end in a slash (`/get-started/`). Markdown links get the slash when the site is built
 - [ ] External links have `target="_blank"` and `rel="noopener noreferrer"`
 - [ ] Content follows tone guidelines (professional, approachable)
 - [ ] No broken links

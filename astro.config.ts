@@ -14,7 +14,12 @@ import type { AstroIntegration } from 'astro';
 import astrowind from './vendor/integration';
 import search from './src/integrations/search';
 
-import { readingTimeRemarkPlugin, responsiveTablesRehypePlugin, lazyImagesRehypePlugin } from './src/utils/frontmatter';
+import {
+  readingTimeRemarkPlugin,
+  responsiveTablesRehypePlugin,
+  lazyImagesRehypePlugin,
+  trailingSlashLinksRehypePlugin,
+} from './src/utils/frontmatter';
 
 // Alpine.js removed - not used in this project
 
@@ -83,7 +88,7 @@ export default defineConfig({
 
   markdown: {
     remarkPlugins: [readingTimeRemarkPlugin],
-    rehypePlugins: [responsiveTablesRehypePlugin, lazyImagesRehypePlugin],
+    rehypePlugins: [responsiveTablesRehypePlugin, lazyImagesRehypePlugin, trailingSlashLinksRehypePlugin],
     shikiConfig: {
       themes: {
         light: 'one-light',

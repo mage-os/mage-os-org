@@ -2,7 +2,7 @@ site:
   name: Mage-OS
   site: 'https://mage-os.org'
   base: '/'
-  trailingSlash: false
+  trailingSlash: true
 
   googleSiteVerificationId: w3Xdove8EmhIE6ztjTPRQXerkowZ8_rOs8jcnsJvx0c
 

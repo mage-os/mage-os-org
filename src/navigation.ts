@@ -39,7 +39,7 @@ export const headerData = {
       text: 'Community',
       href: getPermalink('/community'),
       links: [
-        { text: 'Get Involved', href: getPermalink('/community#get-involved') },
+        { text: 'Get Involved', href: `${getPermalink('/community')}#get-involved` },
         { text: 'Partners', href: getPermalink('/community/partners') },
         { text: 'Events', href: getPermalink('/events') },
         { text: 'Public Chatroom', href: getPermalink('/discord-channel') },

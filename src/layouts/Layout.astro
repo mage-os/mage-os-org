@@ -57,7 +57,8 @@ const { language, textDirection } = I18N;
             where: {
               and: [
                 { href_matches: '/*' },
-                { not: { href_matches: '/discord-channel' } },
+                // URL pattern: with or without the trailing slash.
+                { not: { href_matches: '/discord-channel{/}?' } },
                 { not: { selector_matches: '[target=_blank]' } },
                 { not: { selector_matches: '[download]' } },
               ],

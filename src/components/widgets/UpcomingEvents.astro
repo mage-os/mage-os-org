@@ -18,7 +18,7 @@ const {
   title = 'Upcoming Events',
   subtitle = await Astro.slots.render('subtitle'),
   linkText = 'View all events',
-  linkUrl = '/events',
+  linkUrl = '/events/',
   daysAhead,
   count,
 
@@ -97,7 +97,7 @@ function formatDateRange(startDate: Date, endDate?: Date) {
       <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {upcomingEvents.map((event) => (
           <a
-            href={event.data.url || '/events'}
+            href={event.data.url || '/events/'}
             target={event.data.url ? '_blank' : undefined}
             rel={event.data.url ? 'noopener noreferrer' : undefined}
             class="group flex gap-4 p-4 bg-white dark:bg-slate-800 rounded-lg border border-gray-200 dark:border-slate-700 hover:border-primary dark:hover:border-indigo-400 hover:shadow-md transition-all"
