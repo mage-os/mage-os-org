@@ -8,9 +8,12 @@ import Note from '~/components/widgets/Note.astro';
 import CallToAction from '~/components/widgets/CallToAction.astro';
 
 const metadata = {
-  title: 'Swag Store | Mage-OS',
+  title: 'Swag Store',
   description:
     'Shop official Mage-OS merchandise including polo shirts, hoodies, caps, and accessories. Show your support for open-source commerce.',
+  openGraph: {
+    images: [{ url: '/og/page/apparel.png', width: 1200, height: 630 }],
+  },
 };
 
 const storeUrl = 'https://mage-os.myspreadshop.com';
@@ -28,7 +31,7 @@ const storeUrl = 'https://mage-os.myspreadshop.com';
         target: '_blank',
         icon: 'tabler:shopping-bag',
       },
-      { text: 'Become a Brand Ambassador', href: '/about/brand-ambassadors' },
+      { text: 'Become a Brand Ambassador', href: '/about/brand-ambassadors/' },
     ]}
   >
     <Fragment slot="title">
@@ -158,7 +161,7 @@ const storeUrl = 'https://mage-os.myspreadshop.com';
       },
       {
         text: 'Become a Brand Ambassador',
-        href: '/about/brand-ambassadors',
+        href: '/about/brand-ambassadors/',
         icon: 'tabler:award',
       },
     ]}

@@ -7,10 +7,11 @@
  * <StructuredData type="Organization" />
  * <StructuredData type="Event" data={{ name: "...", startDate: "..." }} />
  * <StructuredData type="Article" data={{ headline: "...", author: "..." }} />
+ * <StructuredData type="SoftwareApplication" data={{ softwareVersion: "..." }} />
  */
 
 export interface Props {
-  type: 'Organization' | 'WebSite' | 'Event' | 'Article' | 'BreadcrumbList';
+  type: 'Organization' | 'WebSite' | 'Event' | 'Article' | 'BreadcrumbList' | 'SoftwareApplication';
   data?: Record<string, unknown>;
 }
 
@@ -81,6 +82,27 @@ switch (type) {
     structuredData = {
       '@context': 'https://schema.org',
       '@type': 'BreadcrumbList',
+      ...data,
+    };
+    break;
+
+  // The Mage-OS Distribution itself: free, open source, and installed on Linux servers.
+  case 'SoftwareApplication':
+    structuredData = {
+      '@context': 'https://schema.org',
+      '@type': 'SoftwareApplication',
+      name: 'Mage-OS',
+      alternateName: 'Mage-OS Distribution',
+      applicationCategory: 'BusinessApplication',
+      applicationSubCategory: 'Ecommerce platform',
+      operatingSystem: 'Linux',
+      offers: {
+        '@type': 'Offer',
+        price: '0',
+        priceCurrency: 'USD',
+      },
+      license: ['https://opensource.org/license/osl-3-0', 'https://opensource.org/license/afl-3-0'],
+      publisher: baseOrganization,
       ...data,
     };
     break;

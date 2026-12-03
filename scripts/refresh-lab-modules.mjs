@@ -50,6 +50,12 @@ const excludedRepositories = new Set([
 // community module that has graduated from the Lab.
 const excludedGraduatedRepositories = new Set(['module-demo-package']);
 
+// Install steps for a Lab module that is on neither Packagist nor
+// repo.mage-os.org: Composer needs its GitHub repository as a source first.
+const installFromGitHub = (repository) =>
+  `composer config repositories.${repository.replace(/^module-/, 'mageos-')} vcs https://github.com/${ORGANISATION}/${repository}\n` +
+  `composer require mage-os/${repository}`;
+
 const curation = {
   'module-admin-activity-log': {
     title: 'Admin Activity Log',
@@ -257,6 +263,18 @@ const curation = {
     install:
       'bash <(curl -s https://raw.githubusercontent.com/mage-os/migrate-m2-to-mageos/refs/heads/main/migrate-to-mage-os.sh)',
   },
+  'module-abandoned-cart': {
+    title: 'Abandoned Cart Reminder',
+    category: 'Content & merchandising',
+    kind: 'Commerce module',
+    summary:
+      'Emails customers and guests up to three reminders about the carts they left, with optional coupons and a results report.',
+    howToUse:
+      'Enable it per website under Stores → Configuration → Sales → Abandoned Cart and set the delay and template of each reminder, then follow the results under Reports → Marketing → Abandoned Cart Reminders.',
+    requirements: 'PHP 8.3–8.5; Mage-OS 3.6 or 4.x, or Magento Open Source 2.4.9',
+    install: installFromGitHub('module-abandoned-cart'),
+    note: 'Off by default, and it only emails newsletter subscribers unless set otherwise. On the Luma checkout, guests are reminded only after the shipping step; Hyvä Checkout has not been verified.',
+  },
   'module-accessibility-audit': {
     title: 'Accessibility Audit',
     category: 'Developer tools',
@@ -393,6 +411,17 @@ const curation = {
     status: 'Incubating',
     note: 'The repository does not yet contain an implementation or installation documentation.',
   },
+  'module-b2b': {
+    title: 'B2B',
+    category: 'Storefront',
+    kind: 'Commerce concept',
+    summary: 'A reserved Lab project for B2B commerce features in Mage-OS and Magento.',
+    howToUse: 'Not installable yet; follow the repository as the initial scope is defined.',
+    requirements: 'Not yet documented',
+    install: 'Not installable yet',
+    status: 'Incubating',
+    note: 'The repository was created recently and is still empty.',
+  },
   'module-blog': {
     title: 'Blog',
     category: 'Content & merchandising',
@@ -449,6 +478,30 @@ const curation = {
     howToUse:
       'Configure the payment routes used by the storefront and set failure limits, then monitor blocked requests before tightening enforcement.',
     requirements: 'Mage-OS or Magento 2; Magewire or headless checkout',
+  },
+  'module-content-schedule': {
+    title: 'Content Schedule',
+    category: 'Content & merchandising',
+    kind: 'Admin module',
+    summary:
+      'Publishes and unpublishes CMS pages and blocks at set dates and times, with a list of upcoming changes and a log.',
+    howToUse:
+      'Set Publish at or Unpublish at on a CMS page or block, or on many at once from the grid. Cron applies the dates every minute, and Content → Elements → Scheduled Content lists what is coming up.',
+    requirements: 'PHP 8.3–8.5; Mage-OS 3.6 or 4.x, or Magento Open Source 2.4.9; cron',
+    install: installFromGitHub('module-content-schedule'),
+    note: 'It schedules whether a page or block is enabled, not changes to its content. Content Versions does that.',
+  },
+  'module-content-versions': {
+    title: 'Content Versions',
+    category: 'Content & merchandising',
+    kind: 'Admin module',
+    summary:
+      'Schedules temporary or permanent versions of CMS pages and blocks, with a storefront preview and revisions to restore.',
+    howToUse:
+      'Add an update under Planned Versions on a CMS page or block, with its dates and content, and preview it on the storefront. Cron applies it, and Content → Elements → Planned Content Versions lists every update.',
+    requirements: 'PHP 8.3–8.5; Mage-OS 3.6 or 4.x, or Magento Open Source 2.4.9; cron',
+    install: installFromGitHub('module-content-versions'),
+    note: 'Each update changes a single page or block; there are no campaigns that group several.',
   },
   'module-customer-two-factor-auth': {
     title: 'Customer Two-Factor Authentication',
@@ -509,6 +562,18 @@ const curation = {
       'Create FAQs under Marketing → SEO → FAQ Manager, then place them with the SEO FAQ List widget or the Page Builder FAQ content type.',
     requirements: 'PHP 8.3–8.5; Magento 2.4.7+ or Mage-OS; SEO ^2.0; optional Page Builder',
   },
+  'module-gift-card': {
+    title: 'Gift Card',
+    category: 'Storefront',
+    kind: 'Commerce module',
+    summary:
+      'Sells gift cards as products, emails them to recipients on a chosen date, and lets customers redeem them in the cart.',
+    howToUse:
+      'Flag a virtual or configurable product as a gift card and set its amounts, then manage cards, balances and expiry under Sales → Operations → Gift Cards.',
+    requirements: 'PHP 8.3–8.5; Mage-OS 3.6 or 4.x, or Magento Open Source 2.4.9',
+    install: installFromGitHub('module-gift-card'),
+    note: 'The multi-address checkout ignores gift cards. Hyvä Checkout support is written from its layouts but has not been run.',
+  },
   'module-google-tracking': {
     title: 'Google Tracking',
     category: 'SEO & discovery',
@@ -549,6 +614,18 @@ const curation = {
     install: 'Not installable yet',
     status: 'Incubating',
     note: 'The repository does not yet contain an implementation.',
+  },
+  'module-loyalty': {
+    title: 'Loyalty Points',
+    category: 'Storefront',
+    kind: 'Commerce module',
+    summary:
+      'Customers earn points on invoiced orders and spend them in the cart, at rates set per website and customer group.',
+    howToUse:
+      'Set the earning and spending rates under Stores → Configuration → Customers → Loyalty Points. Customers see their balance in their account, and admins adjust balances under Customers → Loyalty Points.',
+    requirements: 'PHP 8.3–8.5; Mage-OS 3.6 or 4.x, or Magento Open Source 2.4.9',
+    install: installFromGitHub('module-loyalty'),
+    note: 'For logged-in customers only, and the multi-address checkout ignores points. A refund can leave a negative balance when the points it takes back were already spent.',
   },
   'module-maxmind-geoip-redirect': {
     title: 'MaxMind GeoIP Redirect',
@@ -661,6 +738,18 @@ const curation = {
     summary: 'Provides an admin viewer for the JSON profiling reports created by the Mage-OS Profiler module.',
     howToUse: 'Install it with Mage-OS Profiler, generate JSON reports, then compare them in the admin viewer.',
     requirements: 'Mage-OS Profiler; Mage-OS or Magento 2',
+  },
+  'module-quick-order': {
+    title: 'Quick Order',
+    category: 'Storefront',
+    kind: 'Commerce module',
+    summary:
+      'Adds a /quickorder page that fills the cart from a list of SKUs: typed, pasted, uploaded as CSV or taken from a past order.',
+    howToUse:
+      'Choose the customer groups that may use it under Stores → Configuration → Sales → Quick Order, then link to /quickorder from a CMS block or the navigation.',
+    requirements: 'PHP 8.3–8.5; Mage-OS 3.6 or 4.x, or Magento Open Source 2.4.9',
+    install: installFromGitHub('module-quick-order'),
+    note: 'Visitors who are not logged in are sent to the login page unless their group is allowed. Bundles are ordered from their product page, and Hyvä themes need a Tailwind rebuild after installing.',
   },
   'module-require-js-optimizer': {
     title: 'RequireJS Optimizer',

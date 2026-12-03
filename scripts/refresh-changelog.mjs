@@ -624,7 +624,7 @@ function releasePost(version) {
   return {
     fields,
     body: frontMatter ? source.slice(frontMatter[0].length) : source,
-    url: `${SITE_URL}/${(fields.category ?? 'releases').toLowerCase()}/${slug}`,
+    url: `${SITE_URL}/${(fields.category ?? 'releases').toLowerCase()}/${slug}/`,
   };
 }
 
@@ -850,7 +850,7 @@ const releases = ghApi([`repos/${REPOSITORY}/releases?per_page=30`])
   .sort((a, b) => b.date.localeCompare(a.date) || compareVersions(b.release.tag_name, a.release.tag_name))
   .slice(0, RELEASES_SHOWN)
   .map(({ release, body, post, date }) => {
-    const notesUrl = body.match(/https:\/\/mage-os\.org\/releases\/[\w-]+/)?.[0] ?? post?.url ?? null;
+    const notesUrl = body.match(/https:\/\/mage-os\.org\/releases\/[\w-]+/)?.[0].concat('/') ?? post?.url ?? null;
     const notes = parseMarkdown(body, { mode: 'notes', url: release.html_url, source: 'release-notes' });
     // Hand-written notes replace the release post. Generated notes give no rows of their own, even when a
     // .github/release.yml sorts them under headings such as "Security".

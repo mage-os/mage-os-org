@@ -27,7 +27,7 @@ const membersByTier = groupMembersByTier(members);
 const communityStats = await getCommunityStats();
 
 const metadata = {
-  title: 'Partners & Members | Mage-OS',
+  title: 'Partners & Members',
   description:
     'Meet the companies and individuals supporting Mage-OS. Our partners and members make open-source commerce possible through their contributions.',
   openGraph: {
@@ -44,10 +44,10 @@ const metadata = {
       {
         variant: 'primary',
         text: 'Support Mage-OS',
-        href: '/community#partner-tiers',
+        href: '/community/#partner-tiers',
         icon: 'tabler:heart',
       },
-      { text: 'Join the Community', href: '/community' },
+      { text: 'Join the Community', href: '/community/' },
     ]}
   >
     <Fragment slot="title">
@@ -257,8 +257,8 @@ const metadata = {
         </p>
         <h2 class="text-3xl md:text-4xl font-bold tracking-tight mb-4">Professional Members</h2>
         <p class="text-xl text-muted max-w-3xl mx-auto">
-          These Magento professionals invest in the future of the platform. Professional members contribute 100/year and
-          receive enhanced visibility and governance influence.
+          These Magento professionals invest in the future of the platform. Professional members contribute €100/year
+          and receive enhanced visibility and governance influence.
         </p>
       </div>
 
@@ -316,7 +316,7 @@ const metadata = {
         </p>
         <h2 class="text-3xl md:text-4xl font-bold tracking-tight mb-4">Community Members</h2>
         <p class="text-xl text-muted max-w-3xl mx-auto">
-          Our community members contribute 10/year to support the project and gain voting rights in our democratic
+          Our community members contribute €10/year to support the project and gain voting rights in our democratic
           governance. Every contribution matters.
         </p>
       </div>
@@ -414,17 +414,17 @@ const metadata = {
       {
         variant: 'primary',
         text: 'Support Mage-OS',
-        href: '/community#partner-tiers',
+        href: '/community/#partner-tiers',
         icon: 'tabler:heart',
       },
       {
         text: 'Join the Community',
-        href: '/community',
+        href: '/community/',
         icon: 'tabler:users',
       },
       {
         text: 'Contact Us',
-        href: '/contact',
+        href: '/contact/',
       },
     ]}
   >

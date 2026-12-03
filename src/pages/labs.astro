@@ -10,6 +10,9 @@ const metadata = {
   title: 'Mage-OS Lab - the eCommerce innovation hub',
   description:
     'Find Mage-OS Lab projects and graduated modules with plain-language descriptions, installation guidance, compatibility details, and project activity.',
+  openGraph: {
+    images: [{ url: '/og/page/labs.png', width: 1200, height: 630 }],
+  },
 };
 
 type Project = ((typeof catalogue.modules)[number] | (typeof catalogue.graduatedModules)[number]) & {
@@ -349,7 +352,7 @@ const formatDate = (value: string) =>
             code. Keep pull requests focused and explain how you tested the change.
           </p>
           <a
-            href="/community/contributing"
+            href="/community/contributing/"
             class="mt-5 inline-flex items-center gap-2 font-bold text-orange-700 hover:text-orange-800 hover:underline focus:outline-none focus:ring-2 focus:ring-orange-500/40"
           >
             Read the contribution guide <Icon name="tabler:arrow-right" class="h-4 w-4" />
@@ -387,7 +390,7 @@ const formatDate = (value: string) =>
             solution before the code is written.
           </p>
           <a
-            href="/discord-channel"
+            href="/discord-channel/"
             class="mt-5 inline-flex items-center gap-2 font-bold text-orange-700 hover:text-orange-800 hover:underline focus:outline-none focus:ring-2 focus:ring-orange-500/40"
           >
             Talk to the community <Icon name="tabler:arrow-right" class="h-4 w-4" />

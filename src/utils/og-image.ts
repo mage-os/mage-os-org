@@ -282,4 +282,81 @@ export const staticPagesMeta: Record<string, { title: string; description: strin
     title: 'Legal Imprint',
     description: 'Legal information about the Mage-OS Association.',
   },
+  'quick-start': {
+    title: 'Quick Start Guide',
+    description: 'Launch your first Mage-OS store in under 30 minutes with this step-by-step guide.',
+  },
+  installation: {
+    title: 'Installation Guide',
+    description: 'Install Mage-OS with Composer, Docker, in the cloud, or manually.',
+  },
+  'system-requirements': {
+    title: 'System Requirements',
+    description: 'The PHP, database, search, cache, and web server versions Mage-OS needs.',
+  },
+  'migration-guide': {
+    title: 'Migrate from Magento to Mage-OS',
+    description: 'Move your Magento Open Source store to Mage-OS with minimal downtime and full compatibility.',
+  },
+  'cost-guide': {
+    title: 'Total Cost of Ownership Guide',
+    description: 'What it really costs to run a Mage-OS store: hosting, development, maintenance, and support.',
+  },
+  'is-it-right-for-you': {
+    title: 'Is Mage-OS Right for You?',
+    description:
+      'A decision guide for merchants, developers, and agencies evaluating Mage-OS for their needs and budget.',
+  },
+  roadmap: {
+    title: 'Mage-OS Roadmap',
+    description: "What's coming next for Mage-OS: upcoming features and community priorities.",
+  },
+  minimal: {
+    title: 'Mage-OS Minimal Distribution',
+    description:
+      'Start lean with only the essential modules for a working store, then add what you need with Composer.',
+  },
+  extensions: {
+    title: 'Extension Directory',
+    description: 'Modules for Mage-OS and Magento 2, each installed and compiled against real Magento releases.',
+  },
+  labs: {
+    title: 'Mage-OS Lab',
+    description:
+      'Lab projects and graduated modules with plain-language descriptions, installation guidance, and compatibility.',
+  },
+  'media-kit': {
+    title: 'Media Kit',
+    description: 'Brand assets, key facts, and boilerplate text for journalists and content creators covering Mage-OS.',
+  },
+  leadership: {
+    title: 'Leadership Team',
+    description:
+      'The Board of Directors and Business Control Committee who guide Mage-OS through democratic governance.',
+  },
+  contributors: {
+    title: 'Contributors',
+    description: 'The people and companies who build Mage-OS, and how to join them.',
+  },
+  'brand-ambassadors': {
+    title: 'Brand Ambassador Program',
+    description: 'Represent the Mage-OS community at conferences and events and help advance open-source commerce.',
+  },
+  statutes: {
+    title: 'Association Statutes',
+    description: 'The bylaws that define how the Mage-OS Association is structured and operates.',
+  },
+  contributing: {
+    title: 'Contributing to Mage-OS',
+    description: 'Submit code, documentation, and bug reports, and join the community that develops Mage-OS.',
+  },
+  apparel: {
+    title: 'Mage-OS Swag Store',
+    description: 'Official Mage-OS merchandise: polo shirts, hoodies, caps, and accessories.',
+  },
+  'discord-channel': {
+    title: 'Join Us on Discord',
+    description:
+      'Connect with Mage-OS developers, merchants, and contributors in an open, positive, and inclusive space.',
+  },
 };

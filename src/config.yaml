@@ -2,7 +2,7 @@ site:
   name: Mage-OS
   site: 'https://mage-os.org'
   base: '/'
-  trailingSlash: false
+  trailingSlash: true
 
   googleSiteVerificationId: w3Xdove8EmhIE6ztjTPRQXerkowZ8_rOs8jcnsJvx0c
 
@@ -11,16 +11,16 @@ metadata:
   title:
     default: Mage-OS | Community-Driven Open Source Commerce
     template: '%s | Mage-OS'
-  description: 'Mage-OS is a community-owned, open-source ecommerce platform built on Magento Open Source. Experience innovation, independence, and enterprise-grade performance.'
+  description: 'Mage-OS is a community-driven, open-source ecommerce platform based on Magento Open Source, built and maintained by its community and the Mage-OS Association.'
   robots:
     index: true
     follow: true
   openGraph:
     site_name: Mage-OS
     images:
-      - url: '~/assets/images/default.png'
+      - url: '/og/page/home.png'
         width: 1200
-        height: 628
+        height: 630
     type: website
   twitter:
     handle: '@mage_os'

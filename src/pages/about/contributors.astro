@@ -10,6 +10,9 @@ const metadata = {
   title: 'Contributors',
   description:
     'Meet the people and companies who contribute to Mage-OS. Learn how to join our global community of developers, writers, and advocates.',
+  openGraph: {
+    images: [{ url: '/og/page/contributors.png', width: 1200, height: 630 }],
+  },
 };
 
 const countryNames: Record<string, string> = {
@@ -593,7 +596,7 @@ const contributionSteps = [
     title="Ready to Join Us?"
     subtitle="Whether you have 5 minutes or 5 hours, every contribution helps move Mage-OS forward. Start today!"
     actions={[
-      { text: 'Join Discord', href: '/discord-channel', icon: 'tabler:brand-discord' },
+      { text: 'Join Discord', href: '/discord-channel/', icon: 'tabler:brand-discord' },
       {
         text: 'Explore GitHub',
         href: 'https://github.com/mage-os',

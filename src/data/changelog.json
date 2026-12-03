@@ -300,7 +300,7 @@
       "date": "2026-10-30",
       "kind": "Feature release",
       "upstream": "Magento Open Source 2.4.9",
-      "notesUrl": "https://mage-os.org/releases/2026-10-30-mage-os-4-0-0-release",
+      "notesUrl": "https://mage-os.org/releases/2026-10-30-mage-os-4-0-0-release/",
       "githubUrl": "https://github.com/mage-os/mageos-magento2/releases/tag/4.0.0",
       "tldr": "One of our most significant feature releases, going deeper into AI: an admin AI assistant, AI discoverability, built-in SEO and structured data, passwordless passkey login, native product feeds, and a substantial overhaul of Multi-Source Inventory.",
       "notices": [],
@@ -308,7 +308,7 @@
         {
           "type": "action",
           "title": "Two inventory paths change even with the flag off",
-          "url": "https://mage-os.org/releases/2026-10-30-mage-os-4-0-0-release#multi-source-inventory",
+          "url": "https://mage-os.org/releases/2026-10-30-mage-os-4-0-0-release/#multi-source-inventory",
           "ref": null,
           "module": null,
           "author": null,
@@ -322,7 +322,7 @@
         {
           "type": "action",
           "title": "Remove module-meta-robots-tag and module-hreflang from your root composer.json",
-          "url": "https://mage-os.org/releases/2026-10-30-mage-os-4-0-0-release#upgrade-notes",
+          "url": "https://mage-os.org/releases/2026-10-30-mage-os-4-0-0-release/#upgrade-notes",
           "ref": null,
           "module": null,
           "author": null,
@@ -336,7 +336,7 @@
         {
           "type": "action",
           "title": "Fill in Organisation details",
-          "url": "https://mage-os.org/releases/2026-10-30-mage-os-4-0-0-release#upgrade-notes",
+          "url": "https://mage-os.org/releases/2026-10-30-mage-os-4-0-0-release/#upgrade-notes",
           "ref": null,
           "module": null,
           "author": null,
@@ -350,7 +350,7 @@
         {
           "type": "action",
           "title": "Run your queue consumers",
-          "url": "https://mage-os.org/releases/2026-10-30-mage-os-4-0-0-release#upgrade-notes",
+          "url": "https://mage-os.org/releases/2026-10-30-mage-os-4-0-0-release/#upgrade-notes",
           "ref": null,
           "module": null,
           "author": null,
@@ -364,7 +364,7 @@
         {
           "type": "action",
           "title": "Off by default: passkey login, the AEO documents and AI-crawler rules, Stock Visualizer, source-level reservations, and Mago",
-          "url": "https://mage-os.org/releases/2026-10-30-mage-os-4-0-0-release#upgrade-notes",
+          "url": "https://mage-os.org/releases/2026-10-30-mage-os-4-0-0-release/#upgrade-notes",
           "ref": null,
           "module": null,
           "author": null,
@@ -378,7 +378,7 @@
         {
           "type": "action",
           "title": "On by default, admin only: ScopeHint popovers and config paths, and the Extension Directory page with its dashboard tip panel",
-          "url": "https://mage-os.org/releases/2026-10-30-mage-os-4-0-0-release#upgrade-notes",
+          "url": "https://mage-os.org/releases/2026-10-30-mage-os-4-0-0-release/#upgrade-notes",
           "ref": null,
           "module": null,
           "author": null,
@@ -392,7 +392,7 @@
         {
           "type": "action",
           "title": "Data leaving the store: Mago sends prompts to the AI provider you configure",
-          "url": "https://mage-os.org/releases/2026-10-30-mage-os-4-0-0-release#upgrade-notes",
+          "url": "https://mage-os.org/releases/2026-10-30-mage-os-4-0-0-release/#upgrade-notes",
           "ref": null,
           "module": null,
           "author": null,
@@ -406,7 +406,7 @@
         {
           "type": "action",
           "title": "Recompile after upgrading",
-          "url": "https://mage-os.org/releases/2026-10-30-mage-os-4-0-0-release#upgrade-notes",
+          "url": "https://mage-os.org/releases/2026-10-30-mage-os-4-0-0-release/#upgrade-notes",
           "ref": null,
           "module": null,
           "author": null,
@@ -420,7 +420,7 @@
         {
           "type": "feature",
           "title": "Mago, an AI assistant in your admin",
-          "url": "https://mage-os.org/releases/2026-10-30-mage-os-4-0-0-release#mago-an-ai-assistant-in-your-admin",
+          "url": "https://mage-os.org/releases/2026-10-30-mage-os-4-0-0-release/#mago-an-ai-assistant-in-your-admin",
           "ref": null,
           "module": null,
           "author": null,
@@ -434,7 +434,7 @@
         {
           "type": "feature",
           "title": "SEO, AI discoverability and FAQs",
-          "url": "https://mage-os.org/releases/2026-10-30-mage-os-4-0-0-release#seo-ai-discoverability-and-faqs",
+          "url": "https://mage-os.org/releases/2026-10-30-mage-os-4-0-0-release/#seo-ai-discoverability-and-faqs",
           "ref": null,
           "module": null,
           "author": null,
@@ -448,7 +448,7 @@
         {
           "type": "feature",
           "title": "Passwordless login",
-          "url": "https://mage-os.org/releases/2026-10-30-mage-os-4-0-0-release#passwordless-login",
+          "url": "https://mage-os.org/releases/2026-10-30-mage-os-4-0-0-release/#passwordless-login",
           "ref": null,
           "module": null,
           "author": null,
@@ -462,7 +462,7 @@
         {
           "type": "feature",
           "title": "Product feeds",
-          "url": "https://mage-os.org/releases/2026-10-30-mage-os-4-0-0-release#product-feeds",
+          "url": "https://mage-os.org/releases/2026-10-30-mage-os-4-0-0-release/#product-feeds",
           "ref": null,
           "module": null,
           "author": null,
@@ -476,7 +476,7 @@
         {
           "type": "feature",
           "title": "Admin tooling",
-          "url": "https://mage-os.org/releases/2026-10-30-mage-os-4-0-0-release#admin-tooling",
+          "url": "https://mage-os.org/releases/2026-10-30-mage-os-4-0-0-release/#admin-tooling",
           "ref": null,
           "module": null,
           "author": null,
@@ -490,7 +490,7 @@
         {
           "type": "feature",
           "title": "Multi-Source Inventory",
-          "url": "https://mage-os.org/releases/2026-10-30-mage-os-4-0-0-release#multi-source-inventory",
+          "url": "https://mage-os.org/releases/2026-10-30-mage-os-4-0-0-release/#multi-source-inventory",
           "ref": null,
           "module": null,
           "author": null,
@@ -873,7 +873,7 @@
       "date": "2026-10-14",
       "kind": "Security release",
       "upstream": "Magento Open Source 2.4.9",
-      "notesUrl": "https://mage-os.org/releases/2026-10-14-mage-os-3-6-0-release",
+      "notesUrl": "https://mage-os.org/releases/2026-10-14-mage-os-3-6-0-release/",
       "githubUrl": "https://github.com/mage-os/mageos-magento2/releases/tag/3.6.0",
       "tldr": "Mage-OS 3.6.0 is a security release. It ports Adobe's October isolated patch 249-2026-10-001-CE (APSB26-153), whose headline issue is CVE-2026-103849 — an unauthenticated template injection in the email template engine that reaches remote code execution, scored CVSS 10.0.",
       "notices": [
@@ -1309,7 +1309,7 @@
       "date": "2026-09-08",
       "kind": "Emergency security release",
       "upstream": "Magento Open Source 2.4.9",
-      "notesUrl": "https://mage-os.org/releases/2026-09-08-mage-os-3-5-0-release",
+      "notesUrl": "https://mage-os.org/releases/2026-09-08-mage-os-3-5-0-release/",
       "githubUrl": "https://github.com/mage-os/mageos-magento2/releases/tag/3.5.0",
       "tldr": "Mage-OS 3.5.0 is an emergency security release. It ports Adobe's VULN-39341 hotfix for StyleSmuggler (CVE-2026-75650, CVSS 10.0, APSB26-146) — an unauthenticated remote code execution flaw that has been exploited in the wild since 4 September 2026 — along with a layer of defense-in-depth hardening around the same…",
       "notices": ["Every Mage-OS 3.x installation should upgrade immediately."],
@@ -1728,7 +1728,7 @@
       "date": "2026-08-11",
       "kind": "Security release",
       "upstream": "Magento Open Source 2.4.9",
-      "notesUrl": "https://mage-os.org/releases/2026-08-11-mage-os-3-4-0-release",
+      "notesUrl": "https://mage-os.org/releases/2026-08-11-mage-os-3-4-0-release/",
       "githubUrl": "https://github.com/mage-os/mageos-magento2/releases/tag/3.4.0",
       "tldr": "Mage-OS 3.4.0 is a security release. It ports Adobe's isolated security patch 249-2026-08-001-CE (APSB26-92), and includes one fix for a crash on the admin new-product page.",
       "notices": [
@@ -1841,7 +1841,7 @@
       "date": "2026-08-05",
       "kind": "Security release",
       "upstream": "Magento Open Source 2.4.9",
-      "notesUrl": "https://mage-os.org/releases/2026-08-05-mage-os-3-3-0-release",
+      "notesUrl": "https://mage-os.org/releases/2026-08-05-mage-os-3-3-0-release/",
       "githubUrl": "https://github.com/mage-os/mageos-magento2/releases/tag/3.3.0",
       "tldr": "Mage-OS 3.3.0 is a security release. It fixes a critical vulnerability in the bundled PageBuilder template import/export module, and ships a substantial round of PHP 8.5 compatibility work, Redis cache correctness fixes, and dependency-injection fixes.",
       "notices": [
@@ -2150,7 +2150,7 @@
       "date": "2026-07-14",
       "kind": "Security release",
       "upstream": "Magento Open Source 2.4.9",
-      "notesUrl": "https://mage-os.org/releases/2026-07-14-mage-os-3-2-0-release",
+      "notesUrl": "https://mage-os.org/releases/2026-07-14-mage-os-3-2-0-release/",
       "githubUrl": "https://github.com/mage-os/mageos-magento2/releases/tag/3.2.0",
       "tldr": "Mage-OS 3.2.0 is a security release. It applies Adobe's isolated security patch 249-2026-07-001 and fixes a lower-severity issue in the interactive installer, alongside a small set of bug fixes and add-on updates.",
       "notices": [
@@ -2390,7 +2390,7 @@
       "date": "2026-06-18",
       "kind": "Maintenance release",
       "upstream": "Magento Open Source 2.4.9",
-      "notesUrl": "https://mage-os.org/releases/2026-06-18-mage-os-3-1-0-release",
+      "notesUrl": "https://mage-os.org/releases/2026-06-18-mage-os-3-1-0-release/",
       "githubUrl": "https://github.com/mage-os/mageos-magento2/releases/tag/3.1.0",
       "tldr": "Mage-OS 3.1.0 is a maintenance release built on the same Magento Open Source 2.4.9 base as 3.0.0, with a fix to the Composer root-update plugin and a batch of core stability improvements. There are no dependency additions or removals and no change to PHP support, so it is a low-risk, drop-in upgrade from 3.0.0.",
       "notices": [],
@@ -2501,7 +2501,7 @@
       "date": "2026-05-18",
       "kind": "Major release",
       "upstream": null,
-      "notesUrl": "https://mage-os.org/releases/2026-05-18-mage-os-3-0-0-release",
+      "notesUrl": "https://mage-os.org/releases/2026-05-18-mage-os-3-0-0-release/",
       "githubUrl": "https://github.com/mage-os/mageos-magento2/releases/tag/3.0.0",
       "tldr": "Featuring better performance, an interactive installer, RMAs, Admin Activity Log, and better dev tooling, along with PHP 8.5 support and a new Minimal Distribution.",
       "notices": [],
@@ -2579,7 +2579,7 @@
         {
           "type": "action",
           "title": "PHP 8.3 minimum",
-          "url": "https://mage-os.org/releases/2026-05-18-mage-os-3-0-0-release#compatibility--upgrade-notes",
+          "url": "https://mage-os.org/releases/2026-05-18-mage-os-3-0-0-release/#compatibility--upgrade-notes",
           "ref": null,
           "module": null,
           "author": null,
@@ -2593,7 +2593,7 @@
         {
           "type": "action",
           "title": "Symfony 6 → 7",
-          "url": "https://mage-os.org/releases/2026-05-18-mage-os-3-0-0-release#compatibility--upgrade-notes",
+          "url": "https://mage-os.org/releases/2026-05-18-mage-os-3-0-0-release/#compatibility--upgrade-notes",
           "ref": null,
           "module": null,
           "author": null,
@@ -2607,7 +2607,7 @@
         {
           "type": "action",
           "title": "Adobe analytics removal",
-          "url": "https://mage-os.org/releases/2026-05-18-mage-os-3-0-0-release#compatibility--upgrade-notes",
+          "url": "https://mage-os.org/releases/2026-05-18-mage-os-3-0-0-release/#compatibility--upgrade-notes",
           "ref": null,
           "module": null,
           "author": null,
@@ -2621,7 +2621,7 @@
         {
           "type": "action",
           "title": "ext-ftp dropped",
-          "url": "https://mage-os.org/releases/2026-05-18-mage-os-3-0-0-release#compatibility--upgrade-notes",
+          "url": "https://mage-os.org/releases/2026-05-18-mage-os-3-0-0-release/#compatibility--upgrade-notes",
           "ref": null,
           "module": null,
           "author": null,
@@ -2635,7 +2635,7 @@
         {
           "type": "action",
           "title": "Magento_Backup module removed",
-          "url": "https://mage-os.org/releases/2026-05-18-mage-os-3-0-0-release#compatibility--upgrade-notes",
+          "url": "https://mage-os.org/releases/2026-05-18-mage-os-3-0-0-release/#compatibility--upgrade-notes",
           "ref": null,
           "module": "Backup",
           "author": null,
@@ -2649,7 +2649,7 @@
         {
           "type": "feature",
           "title": "Interactive installer: bin/magento install",
-          "url": "https://mage-os.org/releases/2026-05-18-mage-os-3-0-0-release#interactive-installer-binmagento-install",
+          "url": "https://mage-os.org/releases/2026-05-18-mage-os-3-0-0-release/#interactive-installer-binmagento-install",
           "ref": "#191",
           "module": "Setup",
           "author": "DavidLambauer",
@@ -2663,7 +2663,7 @@
         {
           "type": "feature",
           "title": "PHP 8.5 ready, 8.4 improved",
-          "url": "https://mage-os.org/releases/2026-05-18-mage-os-3-0-0-release#php-85-ready-84-improved",
+          "url": "https://mage-os.org/releases/2026-05-18-mage-os-3-0-0-release/#php-85-ready-84-improved",
           "ref": null,
           "module": null,
           "author": null,
@@ -2677,7 +2677,7 @@
         {
           "type": "feature",
           "title": "RMAs",
-          "url": "https://mage-os.org/releases/2026-05-18-mage-os-3-0-0-release#rmas",
+          "url": "https://mage-os.org/releases/2026-05-18-mage-os-3-0-0-release/#rmas",
           "ref": null,
           "module": null,
           "author": null,
@@ -2691,7 +2691,7 @@
         {
           "type": "feature",
           "title": "Admin Activity Log",
-          "url": "https://mage-os.org/releases/2026-05-18-mage-os-3-0-0-release#admin-activity-log",
+          "url": "https://mage-os.org/releases/2026-05-18-mage-os-3-0-0-release/#admin-activity-log",
           "ref": null,
           "module": null,
           "author": null,
@@ -2705,7 +2705,7 @@
         {
           "type": "feature",
           "title": "\"Update available\" indicator in the admin footer",
-          "url": "https://mage-os.org/releases/2026-05-18-mage-os-3-0-0-release#update-available-indicator-in-the-admin-footer",
+          "url": "https://mage-os.org/releases/2026-05-18-mage-os-3-0-0-release/#update-available-indicator-in-the-admin-footer",
           "ref": null,
           "module": null,
           "author": null,
@@ -2719,7 +2719,7 @@
         {
           "type": "feature",
           "title": "Minimal Distribution",
-          "url": "https://mage-os.org/releases/2026-05-18-mage-os-3-0-0-release#minimal-distribution",
+          "url": "https://mage-os.org/releases/2026-05-18-mage-os-3-0-0-release/#minimal-distribution",
           "ref": null,
           "module": null,
           "author": null,
@@ -2733,7 +2733,7 @@
         {
           "type": "feature",
           "title": "n98-magerun2",
-          "url": "https://mage-os.org/releases/2026-05-18-mage-os-3-0-0-release#n98-magerun2",
+          "url": "https://mage-os.org/releases/2026-05-18-mage-os-3-0-0-release/#n98-magerun2",
           "ref": null,
           "module": null,
           "author": null,
@@ -2747,7 +2747,7 @@
         {
           "type": "feature",
           "title": "Ignition for Magento",
-          "url": "https://mage-os.org/releases/2026-05-18-mage-os-3-0-0-release#ignition-for-magento",
+          "url": "https://mage-os.org/releases/2026-05-18-mage-os-3-0-0-release/#ignition-for-magento",
           "ref": null,
           "module": null,
           "author": null,
@@ -2761,7 +2761,7 @@
         {
           "type": "feature",
           "title": "Varnish Extended",
-          "url": "https://mage-os.org/releases/2026-05-18-mage-os-3-0-0-release#varnish-extended",
+          "url": "https://mage-os.org/releases/2026-05-18-mage-os-3-0-0-release/#varnish-extended",
           "ref": null,
           "module": null,
           "author": null,
@@ -2775,7 +2775,7 @@
         {
           "type": "feature",
           "title": "Custom Admin Logo",
-          "url": "https://mage-os.org/releases/2026-05-18-mage-os-3-0-0-release#custom-admin-logo",
+          "url": "https://mage-os.org/releases/2026-05-18-mage-os-3-0-0-release/#custom-admin-logo",
           "ref": null,
           "module": null,
           "author": null,
@@ -2873,7 +2873,7 @@
         {
           "type": "deps",
           "title": "Page Builder Widget 1.4.1 → 1.5.0",
-          "url": "https://mage-os.org/releases/2026-05-18-mage-os-3-0-0-release#add-on-module-updates",
+          "url": "https://mage-os.org/releases/2026-05-18-mage-os-3-0-0-release/#add-on-module-updates",
           "ref": null,
           "module": null,
           "author": "dadolun95",
@@ -2887,7 +2887,7 @@
         {
           "type": "deps",
           "title": "Page Builder Template Import/Export 1.8.0 → 1.8.1",
-          "url": "https://mage-os.org/releases/2026-05-18-mage-os-3-0-0-release#add-on-module-updates",
+          "url": "https://mage-os.org/releases/2026-05-18-mage-os-3-0-0-release/#add-on-module-updates",
           "ref": null,
           "module": null,
           "author": "rhoerr",
