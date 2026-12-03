@@ -508,6 +508,10 @@ components:
   # ... other components
 ```
 
+### Migration Script Requirements
+
+The migration script ([mage-os-lab/migrate-m2-to-mageos](https://github.com/mage-os-lab/migrate-m2-to-mageos)) accepts one Magento version, patch releases included. The release feed doesn't carry that version, so the Migration Guide, the FAQ and the releases page read it from `migrationScriptMagentoVersion` in `src/utils/migrationScript.ts`. When the script changes `REQUIRED_MAGENTO_VERSION`, update the constant.
+
 ### Adding a New Event
 
 1. Create: `astro/src/data/events/YYYY-MM-DD-event-slug.md`

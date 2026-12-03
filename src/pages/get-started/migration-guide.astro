@@ -10,6 +10,7 @@ import ChecklistItem from '~/components/ui/ChecklistItem.astro';
 import { Icon } from 'astro-icon/components';
 import CodeBlock from '~/components/ui/CodeBlock.astro';
 import { getLatestSpecs } from '~/utils/systemSpecs';
+import { migrationScriptMagentoVersion } from '~/utils/migrationScript';
 
 const specs = await getLatestSpecs();
 
@@ -132,7 +133,9 @@ const metadata = {
             >)</ChecklistItem
           >
           <ChecklistItem>Sufficient disk space (at least 2x current installation size)</ChecklistItem>
-          <ChecklistItem>Current Magento version is 2.4.6 or later</ChecklistItem>
+          <ChecklistItem
+            >Current Magento version is {migrationScriptMagentoVersion} (including patch versions)</ChecklistItem
+          >
         </div>
       </div>
 
@@ -231,7 +234,7 @@ bash <(curl -s https://raw.githubusercontent.com/mage-os-lab/migrate-m2-to-mageo
 
       <Callout type="warning" title="Script Requirements">
         <ul class="text-sm mt-1 space-y-1 list-disc list-inside">
-          <li>Magento 2.4.8 or later (including patch versions)</li>
+          <li>Magento {migrationScriptMagentoVersion} (including patch versions)</li>
           <li>Developer mode enabled</li>
           <li>Local or staging environment only — <strong>do not run on production</strong></li>
         </ul>
@@ -284,7 +287,7 @@ bin/magento cache:flush`}
         code={`# Check version
 bin/magento --version
 
-# Should output: Mage-OS 2.x.x`}
+# Should report Mage-OS and the installed version`}
         lang="bash"
       />
     </div>
