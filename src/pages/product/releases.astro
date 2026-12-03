@@ -9,7 +9,7 @@ import { Icon } from 'astro-icon/components';
 import CodeBlock from '~/components/ui/CodeBlock.astro';
 import Callout from '~/components/ui/Callout.astro';
 import { getLatestSpecs } from '~/utils/systemSpecs';
-import { migrationScriptMagentoVersion } from '~/utils/migrationScript';
+import { migrationScriptCommand, migrationScriptMagentoVersion } from '~/utils/migrationScript';
 
 const releasePosts = await findReleasePosts();
 const latestRelease = releasePosts.length > 0 ? releasePosts[0] : null;
@@ -77,10 +77,7 @@ const metadata = {
       <p>
         Switch your existing Magento {migrationScriptMagentoVersion} store to Mage-OS with our automated migration script:
       </p>
-      <CodeBlock
-        code="bash <(curl -s https://raw.githubusercontent.com/mage-os-lab/migrate-m2-to-mageos/refs/heads/main/migrate-to-mage-os.sh)"
-        lang="bash"
-      />
+      <CodeBlock code={migrationScriptCommand} lang="bash" />
       <Callout type="warning" title="Important">
         Run in developer mode on a local or staging environment only. See the{' '}
         <a href="/get-started/migration-guide/" class="underline">Migration Guide</a> for full requirements and manual migration

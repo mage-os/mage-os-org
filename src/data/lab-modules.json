@@ -3744,6 +3744,7 @@
       "howToUse": "Back up and test on staging, review the migration script, then run the command documented in the repository.",
       "install": "bash <(curl -s https://raw.githubusercontent.com/mage-os/migrate-m2-to-mageos/refs/heads/main/migrate-to-mage-os.sh)",
       "requirements": "Magento Open Source 2.4.9; developer mode; local or staging environment; shell access",
+      "requiredMagentoVersion": "2.4.9",
       "compatibility": "Check the package constraints and README against your store version before installing.",
       "caveat": null,
       "package": "migrate-m2-to-mageos",

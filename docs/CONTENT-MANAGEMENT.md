@@ -510,7 +510,9 @@ components:
 
 ### Migration Script Requirements
 
-The migration script ([mage-os-lab/migrate-m2-to-mageos](https://github.com/mage-os-lab/migrate-m2-to-mageos)) accepts one Magento version, patch releases included. The release feed doesn't carry that version, so the Migration Guide, the FAQ and the releases page read it from `migrationScriptMagentoVersion` in `src/utils/migrationScript.ts`. When the script changes `REQUIRED_MAGENTO_VERSION`, update the constant.
+The migration script ([mage-os/migrate-m2-to-mageos](https://github.com/mage-os/migrate-m2-to-mageos)) accepts one Magento version, patch releases included: `REQUIRED_MAGENTO_VERSION` in `migrate-to-mage-os.sh`. The weekly Lab catalogue refresh (`scripts/refresh-lab-modules.mjs`) reads it into the script's entry in `src/data/lab-modules.json`, so a new version shows up in the refresh pull request. The Migration Guide, the FAQ and the releases page take the version, the command and the repository link from that entry through `src/utils/migrationScript.ts`.
+
+To pick up a change before the next Monday, run the "Refresh Lab Catalogue" workflow by hand. The refresh fails if it can't read the version, for example after the script renames the variable. Then update `readRequiredMagentoVersion()` in the refresh script.
 
 ### Adding a New Event
 
