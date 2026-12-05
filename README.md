@@ -206,6 +206,20 @@ After a refresh:
 
 `.github/workflows/refresh-lab-catalogue.yaml` runs the refresh every Monday at 06:00 UTC and opens a pull request when the data changes. A repository admin needs to enable "Allow GitHub Actions to create and approve pull requests" under **Settings** → **Actions** → **General**. Pull requests opened with the default token do not start CI, so add a `LAB_CATALOGUE_TOKEN` secret if CI should run on them.
 
+### Changelog Data
+
+The `/product/changelog` page lists every change in the latest eight Mage-OS releases, one line each, plus the pull requests merged into [mage-os/mageos-magento2](https://github.com/mage-os/mageos-magento2) since the latest release. It also serves the same data as an RSS feed (`/product/changelog.xml`) and as JSON (`/product/changelog.json`). The data lives in `src/data/changelog.json`, and the build never calls GitHub.
+
+`npm run refresh:changelog` rebuilds the file with the signed-in GitHub CLI, from three sources:
+
+- The GitHub release notes. Hand-written notes give one row per `**Lead.** Details` bullet or paragraph, per security advisory heading, and per subsection that only has prose under it. The first paragraph is the release's TL;DR, unless the notes contain a `TL;DR:` line.
+- The release posts in `src/data/post`, for releases whose GitHub notes are only the generated "What's Changed" list: one row per feature heading, plus the upgrade notes, add-on updates and warning callouts. The post's excerpt is the TL;DR.
+- The merged pull requests. Labels set the type of a change (`breaking`, `security`, `upgrade-action`, `enhancement`, `performance`, `dependencies`, `bug`, and `tests`, `ci` or `documentation` for internal changes), and `skip-changelog` hides one. A "Release note" section in the description replaces the title, and an "Upgrade impact" section is shown with the change. Without a label, the script guesses only the harmless types; a change is never marked breaking or security unless a label, a release-notes heading or the title says so.
+
+A run takes about 20 seconds and leaves the file untouched when nothing changed. Pass `-- --dry-run` to print the counts without writing.
+
+`.github/workflows/refresh-changelog.yaml` runs the refresh daily at 05:30 UTC and opens a pull request when the data changes. It needs the same repository setting as the Lab catalogue workflow, and a `CHANGELOG_TOKEN` secret if CI should run on its pull requests. To merge them without a maintainer, also enable **Allow auto-merge** under **Settings** → **General** and set the repository variable `CHANGELOG_AUTO_MERGE` to `true`; each pull request then merges by itself once the required checks pass.
+
 ## Configuration
 
 ### Site Configuration
