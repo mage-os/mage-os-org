@@ -22,7 +22,8 @@ const responsibilities = [
   },
   {
     title: 'Approve when it is ready',
-    description: 'Your approval is what unblocks a PR. Approve once you are confident the change is sound.',
+    description:
+      'Approve only when you understand the change and can stand behind it. Review with whatever tools you want, but the responsibility stays yours: if you cannot explain what the change does, do not approve it.',
     icon: 'tabler:circle-check',
   },
   {
@@ -81,9 +82,8 @@ const optional = [
         but all of them. Repositories that are still in the Mage-OS Lab organization are not covered.
       </p>
       <p>
-        The distribution itself is not part of this role. A change to the distribution can affect every shop running
-        Mage-OS, while a module change is contained, so reviewing it takes a different skill set. Distribution pull
-        requests stay with the distribution team.
+        The distribution itself stays with the distribution team. Most of these modules ship with it at a pinned
+        version, so a module change only reaches shops after the distribution team reviews it and bumps the version.
       </p>
     </div>
 
@@ -137,22 +137,28 @@ const optional = [
         lists all pull requests that are waiting for a review. That is the place to start when you have time to review.
       </p>
       <p>
-        Module Maintainers have their own channel on the <a href="/discord-channel">Mage-OS Discord</a>. Need a review
-        on your module? Post the pull request there, and another Module Maintainer can pick it up.
+        All maintainers share one channel on the <a href="/discord-channel">Mage-OS Discord</a>. Need a review on your
+        module? Post the pull request there.
       </p>
 
       <h2 class="flex items-center gap-3">
         <Icon name="tabler:user-check" class="w-8 h-8 text-icon" />
         Who can become a Module Maintainer
       </h2>
+      <p>Module Maintainers are invited by Mage-OS staff.</p>
       <p>
-        If you maintain a module that moved from Mage-OS Lab into the Mage-OS organization, you are a Module Maintainer.
-        You are added to the Module Maintainers team on GitHub, which gives you review and merge rights on all of these
-        modules.
+        When staff move a module from Mage-OS Lab into the Mage-OS organization, they also decide whether its author
+        joins the Module Maintainers team. Having a repository in Mage-OS Lab or a pile of merged pull requests doesn't
+        qualify you.
       </p>
+
+      <h2 class="flex items-center gap-3">
+        <Icon name="tabler:user-x" class="w-8 h-8 text-icon" />
+        When the role ends
+      </h2>
       <p>
-        Beyond that, Module Maintainers are invited: staff decides per person, based on their contributions to the
-        modules and the community. It is not open to every contributor as a blanket rule.
+        Six months without a review means you're removed from the team. Getting back in is easy, but inactive accounts
+        with merge rights are a security risk. Two staff members can also remove someone right away.
       </p>
     </div>
 
@@ -166,7 +172,8 @@ const optional = [
         >. It helps maintainers understand the code better.
       </p>
       <p class="mt-2">
-        Want to become a maintainer yourself? Reach out to the team on{' '}
+        Want to become a maintainer? Staff invite people they know from the community. The best way in is to stay
+        involved, here and on{' '}
         <a href="/discord-channel" class="font-medium underline">Discord</a>.
       </p>
     </Callout>
