@@ -23,7 +23,7 @@ const responsibilities = [
   {
     title: 'Approve when it is ready',
     description:
-      'Your approval is what unblocks a PR. It says: "I read every changed line myself and can explain what it does." An AI summary is not a review.',
+      'Approve only when you understand the change and can stand behind it. Review with whatever tools you want, but the responsibility stays yours: if you cannot explain what the change does, do not approve it.',
     icon: 'tabler:circle-check',
   },
   {
@@ -82,9 +82,8 @@ const optional = [
         but all of them. Repositories that are still in the Mage-OS Lab organization are not covered.
       </p>
       <p>
-        The distribution itself is not part of this role. Distribution pull requests stay with the distribution team.
-        Most of these modules do ship with the distribution at a pinned version, but a module change only reaches
-        distribution users after the distribution team reviews the diff and bumps that pinned version.
+        The distribution itself stays with the distribution team. Most of these modules ship with it at a pinned
+        version, so a module change only reaches shops after the distribution team reviews it and bumps the version.
       </p>
     </div>
 
@@ -138,23 +137,19 @@ const optional = [
         lists all pull requests that are waiting for a review. That is the place to start when you have time to review.
       </p>
       <p>
-        All maintainers share a channel on the <a href="/discord-channel">Mage-OS Discord</a>. Need a review on your
-        module? Post the pull request there, and another maintainer can pick it up.
+        All maintainers share one channel on the <a href="/discord-channel">Mage-OS Discord</a>. Need a review on your
+        module? Post the pull request there.
       </p>
 
       <h2 class="flex items-center gap-3">
         <Icon name="tabler:user-check" class="w-8 h-8 text-icon" />
         Who can become a Module Maintainer
       </h2>
+      <p>Module Maintainers are invited by Mage-OS staff.</p>
       <p>
-        There is one automatic route: your module is moved from Mage-OS Lab into the Mage-OS organization. That move is
-        a decision Mage-OS staff makes per module. It is not something an author can request or trigger. In practice,
-        these authors are already actively involved in the community and known to staff. When your module moves, you are
-        added to the Module Maintainers team on GitHub, which gives you review and merge rights on all of these modules.
-      </p>
-      <p>
-        Having a repository in Mage-OS Lab does not make you a Module Maintainer. Neither does any number of merged pull
-        requests. Everyone else joins by personal invite from staff, and only that way.
+        When staff move a module from Mage-OS Lab into the Mage-OS organization, they also decide whether its author
+        joins the Module Maintainers team. Having a repository in Mage-OS Lab or a pile of merged pull requests doesn't
+        qualify you.
       </p>
 
       <h2 class="flex items-center gap-3">
@@ -162,10 +157,9 @@ const optional = [
         When the role ends
       </h2>
       <p>
-        If you have not reviewed anything for 6 months, you are removed from the team. That is not a judgment: adding
-        you back is easy, and dormant accounts with merge rights are a takeover risk.
+        Six months without a review means you're removed from the team. Getting back in is easy, but inactive accounts
+        with merge rights are a security risk. Two staff members can also remove someone right away.
       </p>
-      <p>Two staff members can also remove someone from the team immediately.</p>
     </div>
 
     <Callout type="info" title="Not a Module Maintainer?">
@@ -178,8 +172,8 @@ const optional = [
         >. It helps maintainers understand the code better.
       </p>
       <p class="mt-2">
-        Want to become a maintainer yourself? The role is by invite only, so the way in is staying involved: review,
-        contribute, and join the conversation on{' '}
+        Want to become a maintainer? Staff invite people they know from the community. The best way in is to stay
+        involved, here and on{' '}
         <a href="/discord-channel" class="font-medium underline">Discord</a>.
       </p>
     </Callout>
