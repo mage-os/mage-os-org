@@ -6,7 +6,13 @@ import Callout from '~/components/ui/Callout.astro';
 import ItemGrid from '~/components/ui/ItemGrid.astro';
 import CallToAction from '~/components/widgets/CallToAction.astro';
 import { Icon } from 'astro-icon/components';
-import { migrationScriptMagentoVersion } from '~/utils/migrationScript';
+import { migrationScriptCommand, migrationScriptMagentoVersion } from '~/utils/migrationScript';
+
+// FAQ answers are HTML, so the command's `<(` has to be escaped.
+const migrationScriptCommandHtml = migrationScriptCommand
+  .replaceAll('&', '&amp;')
+  .replaceAll('<', '&lt;')
+  .replaceAll('>', '&gt;');
 
 const metadata = {
   title: 'Frequently Asked Questions',
@@ -514,7 +520,7 @@ const usageFAQ = [
   {
     question: "Can I switch to Mage-OS if I'm already running Magento?",
     answer: `<p class="mb-4"><strong>Yes!</strong> For Magento ${migrationScriptMagentoVersion} stores, use our automated migration script:</p>
-<pre class="bg-gray-900 text-gray-100 p-3 rounded text-sm overflow-x-auto mb-4"><code>bash &lt;(curl -s https://raw.githubusercontent.com/mage-os-lab/migrate-m2-to-mageos/refs/heads/main/migrate-to-mage-os.sh)</code></pre>
+<pre class="bg-gray-900 text-gray-100 p-3 rounded text-sm overflow-x-auto mb-4"><code>${migrationScriptCommandHtml}</code></pre>
 <p>Run in developer mode on a local or staging environment. See our <a href="/get-started/migration-guide/" class="text-primary hover:underline">Migration Guide</a> for full requirements and manual migration steps.</p>`,
   },
   {

@@ -10,7 +10,11 @@ import ChecklistItem from '~/components/ui/ChecklistItem.astro';
 import { Icon } from 'astro-icon/components';
 import CodeBlock from '~/components/ui/CodeBlock.astro';
 import { getLatestSpecs } from '~/utils/systemSpecs';
-import { migrationScriptMagentoVersion } from '~/utils/migrationScript';
+import {
+  migrationScriptCommand,
+  migrationScriptMagentoVersion,
+  migrationScriptRepositoryUrl,
+} from '~/utils/migrationScript';
 
 const specs = await getLatestSpecs();
 
@@ -228,7 +232,7 @@ tar -czvf magento-backup.tar.gz /path/to/magento`}
 
       <CodeBlock
         code={`cd /path/to/your/magento
-bash <(curl -s https://raw.githubusercontent.com/mage-os-lab/migrate-m2-to-mageos/refs/heads/main/migrate-to-mage-os.sh)`}
+${migrationScriptCommand}`}
         lang="bash"
       />
 
@@ -239,11 +243,7 @@ bash <(curl -s https://raw.githubusercontent.com/mage-os-lab/migrate-m2-to-mageo
           <li>Local or staging environment only — <strong>do not run on production</strong></li>
         </ul>
         <p class="mt-2 text-sm">
-          <a
-            href="https://github.com/mage-os-lab/migrate-m2-to-mageos"
-            target="_blank"
-            class="text-primary hover:underline"
-          >
+          <a href={migrationScriptRepositoryUrl} target="_blank" class="text-primary hover:underline">
             View script documentation on GitHub →
           </a>
         </p>
