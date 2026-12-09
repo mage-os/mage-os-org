@@ -13,6 +13,8 @@ import type { AstroIntegration } from 'astro';
 
 import astrowind from './vendor/integration';
 import search from './src/integrations/search';
+import llms from './src/integrations/llms';
+import agentSkills from './src/integrations/agentSkills';
 
 import {
   readingTimeRemarkPlugin,
@@ -76,6 +78,9 @@ export default defineConfig({
     }),
     // Indexes the final HTML, so it runs after astro-compress.
     search(),
+    // After astro-compress and astrowind, so it reads the final HTML.
+    llms(),
+    agentSkills(),
   ],
 
   image: {
