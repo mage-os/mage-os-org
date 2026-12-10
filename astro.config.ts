@@ -38,7 +38,11 @@ export default defineConfig({
     tailwind({
       applyBaseStyles: false,
     }),
-    sitemap(),
+    sitemap({
+      // Noindex pages stay out of the sitemap: blog list pages after the first (src/pages/[...blog]/[...page].astro)
+      // and tag pages (`apps.blog.tag.robots` in src/config.yaml). Change this filter with their robots settings.
+      filter: (page) => !/^\/(blog\/\d+|tag)\//.test(new URL(page).pathname),
+    }),
     mdx(),
     icon({
       include: {
