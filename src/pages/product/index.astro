@@ -14,17 +14,17 @@ import StructuredData from '~/components/common/StructuredData.astro';
 import { getCanonical, getPermalink } from '~/utils/permalinks';
 import { getLatestSpecs } from '~/utils/systemSpecs';
 
+// The current release and its Magento base come from the same feed as the releases page.
+const { mageosVersion, magentoBase } = await getLatestSpecs();
+
 const metadata = {
   title: 'Mage-OS Distribution | Community-Driven Magento Alternative',
-  description:
-    'Mage-OS Distribution is a community-driven open-source ecommerce platform built on Magento Open Source 2.4.9. Experience enhanced performance, faster security patches, and innovation without vendor lock-in.',
+  description: `Mage-OS Distribution is a community-driven open source ecommerce platform built on Magento Open Source ${magentoBase}, with faster security patches and no lock-in.`,
+  ignoreTitleTemplate: true,
   openGraph: {
     images: [{ url: '/og/page/product.png', width: 1200, height: 630 }],
   },
 };
-
-// The current release and its Magento base come from the same feed as the releases page.
-const { mageosVersion, magentoBase } = await getLatestSpecs();
 const softwareData = {
   description: metadata.description,
   url: String(getCanonical(getPermalink('/product'))),
