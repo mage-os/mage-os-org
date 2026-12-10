@@ -19,8 +19,10 @@ import {
 const specs = await getLatestSpecs();
 
 const metadata = {
-  title: 'Migration Guide',
-  description: 'Seamlessly migrate from Magento Open Source to Mage-OS with minimal downtime and full compatibility.',
+  title: 'Migrate from Magento to Mage-OS: Step-by-Step Guide',
+  description:
+    'Migrate from Magento Open Source to Mage-OS: the pre-migration checklist, the four migration steps, extension compatibility and how to roll back if needed.',
+  ignoreTitleTemplate: true,
   openGraph: {
     images: [{ url: '/og/page/migration-guide.png', width: 1200, height: 630 }],
   },
@@ -29,7 +31,7 @@ const metadata = {
 
 <Layout metadata={metadata}>
   <PageHero tagline="Get Started" variant="default">
-    <Fragment slot="title">Migration Guide</Fragment>
+    <Fragment slot="title">Migrate from Magento to Mage-OS</Fragment>
     <Fragment slot="subtitle">
       Migrating from Magento Open Source to Mage-OS is straightforward and typically takes <strong
         >under 30 minutes</strong
