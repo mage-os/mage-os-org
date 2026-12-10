@@ -1,10 +1,10 @@
 ---
-title: "Mage-OS July Update"
+title: "Mage-OS July 2026 Update"
 publishDate: "2026-08-01T00:00:00.000Z"
 category: "Updates"
 author: "mage-os-team"
 draft: false
-excerpt: "July was a busy month for Mage-OS, with the release of Mage-OS 3.2.0, continued progress on SEO and AI tooling, new community modules, FrankenPHP Worker Mode testing, and improvements across the wider Mage-OS ecosystem."
+excerpt: "July brought Mage-OS 3.2.0, progress on SEO and AI tooling, new community modules, FrankenPHP Worker Mode testing and improvements across the Mage-OS ecosystem."
 image: "~/assets/images/blog/2026/mageos_blog_july-update.jpg"
 ---
 

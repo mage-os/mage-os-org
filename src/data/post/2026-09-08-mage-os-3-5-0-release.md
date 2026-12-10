@@ -1,6 +1,6 @@
 ---
 title: Mage-OS 3.5.0 – Emergency Security Release
-excerpt: Ports Adobe's hotfix for StyleSmuggler (CVE-2026-75650, CVSS 10.0), an unauthenticated RCE exploited in the wild since 4 September. Upgrade immediately — and read the remediation steps, because patching alone is not enough.
+excerpt: Ports Adobe's StyleSmuggler hotfix (CVE-2026-75650, CVSS 10.0), an unauthenticated RCE exploited since September 4. Upgrade and follow the remediation steps.
 publishDate: 2026-09-08T20:00:00
 draft: false
 category: Releases

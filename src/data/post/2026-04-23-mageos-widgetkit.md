@@ -4,7 +4,7 @@ publishDate: "2026-04-23T00:00:00.000Z"
 category: "Initiatives"
 author: "davide-lunardon"
 draft: false
-excerpt: "Mage-OS WidgetKit delivers a more refined and reliable Page Builder experience, with prebuilt Hyvä-compatible widgets, accurate live previews, and tighter integration with the wider Page Builder suite."
+excerpt: "Mage-OS WidgetKit makes Page Builder more reliable, with prebuilt Hyvä-compatible widgets, accurate live previews and tighter Page Builder integration."
 image: "~/assets/images/blog/2026/davide-page-builder-widgetkit.jpg"
 ---
 

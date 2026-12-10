@@ -4,7 +4,7 @@ publishDate: "2026-02-01T00:00:00.000Z"
 category: "Updates"
 author: "mage-os-team"
 draft: false
-excerpt: "The Mage-OS community will host a live, fully online hackathon on February 13, bringing developers from around the world together to collaborate in real time...."
+excerpt: "The Mage-OS community will host a live, fully online hackathon on February 13, bringing developers from around the world together to collaborate in real time."
 image: "~/assets/images/blog/2026/mageos_blog_jan-2025-update.jpg"
 ---
 

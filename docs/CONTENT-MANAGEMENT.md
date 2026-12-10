@@ -66,18 +66,20 @@ YYYY-MM-DD-slug-title.md
 
 ```yaml
 ---
-title: 'Post Title Here'
+title: 'Post Title Here'  # Up to 50 characters; " | Mage-OS" is added
 publishDate: 'YYYY-MM-DDTHH:MM:SS.000Z'
 category: 'Category Name'
 author: 'Author Name'
 draft: false
-excerpt: 'Brief summary for listings and SEO (1-2 sentences)'
+excerpt: 'Summary for search results, link previews and listings'  # 150-160 characters
 tags:
   - 'Tag1'
   - 'Tag2'
 image: '~/assets/images/blog/image-name.png'  # Optional
 ---
 ```
+
+The title and excerpt are the headline and the text of the post's search result. Search results cut off titles over 60 characters and descriptions over 160, so keep the title to 50 characters (the site adds " | Mage-OS") and the excerpt to 150–160. Give monthly updates the month and year ("Mage-OS June 2026 Update"), so they don't repeat last year's titles. The CMS shows these limits under the fields and stops excerpts at 160 characters.
 
 ### Categories
 Common categories used:
@@ -127,7 +129,7 @@ publishDate: 'YYYY-MM-DDTHH:MM:SS.000Z'
 category: 'Releases'
 author: 'Mage-OS Team'
 draft: false
-excerpt: 'We are excited to announce the release of Mage-OS Distribution X.Y.Z...'
+excerpt: 'Mage-OS X.Y.Z brings [main changes]. [Who should upgrade.]'  # 150-160 characters
 tags:
   - 'Releases'
   - 'Updates'
@@ -654,6 +656,7 @@ npm run check
 Before publishing new content:
 
 - [ ] Frontmatter is complete and valid
+- [ ] Post title is up to 50 characters and doesn't repeat an earlier post's title; the excerpt is 150–160 characters
 - [ ] Date format is correct (`YYYY-MM-DDTHH:MM:SS.000Z`)
 - [ ] `draft: false` is set (or omitted)
 - [ ] Images have alt text

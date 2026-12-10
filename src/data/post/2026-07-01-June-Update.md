@@ -1,10 +1,10 @@
 ---
-title: "Mage-OS June Update"
+title: "Mage-OS June 2026 Update"
 publishDate: "2026-07-01T00:00:00.000Z"
 category: "Updates"
 author: "mage-os-team"
 draft: false
-excerpt: "June was a milestone month for the Mage-OS community, highlighted by our Annual General Assembly and the election of a new Board of Directors. Alongside community leadership changes, contributors continued to make progress on AI initiatives, developer tooling, testing, security, and new open-source modules. Read on for a recap of everything that happened across the Mage-OS community this month."
+excerpt: "June brought the Mage-OS Annual General Assembly and a new Board of Directors, plus progress on AI, developer tooling, testing, security and new modules."
 image: "~/assets/images/blog/2026/mage-os-june-blog.jpg"
 ---
 

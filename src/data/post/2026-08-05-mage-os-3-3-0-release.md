@@ -1,6 +1,6 @@
 ---
 title: Mage-OS 3.3.0 – Security Release
-excerpt: Fixes a critical vulnerability in the bundled PageBuilder template import module, plus PHP 8.5 compatibility work and Redis cache fixes. All 3.x users should upgrade.
+excerpt: Fixes a critical vulnerability in the bundled Page Builder template import module, plus PHP 8.5 work and Redis cache fixes. All 3.x users should upgrade.
 publishDate: 2026-08-05T18:00:00
 draft: false
 category: Releases

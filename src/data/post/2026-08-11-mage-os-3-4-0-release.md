@@ -1,6 +1,6 @@
 ---
 title: Mage-OS 3.4.0 – Security Release
-excerpt: Ports Adobe's August security patch (APSB26-92), covering access-control fixes in the admin media gallery, product review saving and customer account edit. All 3.x users should upgrade promptly.
+excerpt: "Ports Adobe's August patch APSB26-92: access-control fixes in the admin media gallery, review saving and customer account edit. All 3.x users should upgrade."
 publishDate: 2026-08-11T18:00:00
 draft: false
 category: Releases

@@ -1,6 +1,6 @@
 ---
-title: Mage-OS November Update – Meet Magento Netherlands and the Mage-OS Hackathon
-excerpt: November brings Mage-OS 4.0, AI powered innovations, new Mage-OS Lab modules and highlights from Meet Magento Netherlands and the Amsterdam hackathon. Discover the latest development updates, performance improvements, community contributions and upcoming events, including the NoIDE Hackathon in Würzburg.
+title: Mage-OS November 2026 Update
+excerpt: Mage-OS 4.0, AI features, new Mage-OS Lab modules, highlights from Meet Magento Netherlands and the Amsterdam hackathon, and the NoIDE Hackathon in Würzburg.
 publishDate: 2026-12-01T09:00:00
 draft: false
 category: Updates

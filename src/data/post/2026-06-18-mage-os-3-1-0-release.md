@@ -1,6 +1,6 @@
 ---
 title: Mage-OS 3.1.0 – Bug Fixes & Composer Plugin Improvements
-excerpt: Mage-OS 3.1.0 brings Mage-OS package name support to the Composer root-update plugin, sixteen core stability fixes, and bundled add-on updates. Built on the same Magento Open Source 2.4.9 base as 3.0.0 — a low-risk, drop-in upgrade.
+excerpt: "Mage-OS 3.1.0: Mage-OS package name support in the Composer root-update plugin, sixteen core fixes and add-on updates, on the same Magento 2.4.9 base as 3.0.0."
 publishDate: 2026-06-18T18:00:00
 draft: false
 category: Releases
