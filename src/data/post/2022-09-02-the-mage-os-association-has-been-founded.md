@@ -49,7 +49,7 @@ Many thanks to all individuals and companies present in person during the foundi
 
 [Borys Skraba](https://twitter.com/BorysSkraba) ([Strix](https://www.linkedin.com/company/strixcommerce/)), [Rafał Gadomski](https://twitter.com/GadomskiRafal) ([Advox](https://www.linkedin.com/company/advox-s.c/)), [Bartosz Zakręta](https://twitter.com/zakreta) ([Hatimeria](https://www.linkedin.com/company/hatimeria/)), [Marek Syrek](https://twitter.com/mareksyrek) ([Virtua](https://www.linkedin.com/company/virtuacodelab/)), [Tomasz Grzemski](https://twitter.com/Grzemski) ([Macopedia](https://www.linkedin.com/company/macopedia-sp-z-o-o-/)), [Krzysztof Ratajczyk](https://twitter.com/86rataj) ([Panda Group](https://www.linkedin.com/company/pandagroupdev/)), [Radosław Toczek](https://twitter.com/RadosawToczek) ([ClawRock](https://www.linkedin.com/company/clawrock/)), [Krzysztof Abram](https://twitter.com/chris_abraham1) ([Gate software](https://www.linkedin.com/company/gate-software/)), [Cezary Kożon](https://twitter.com/Cezary59949712) ([Spyro soft](https://www.linkedin.com/company/spyrosoft/)), [Łukasz Linczewski](https://twitter.com/llinczewski) ([Alekseon](https://www.linkedin.com/company/alekseon-sp.-z-o.o./)), [Mateusz Ogonowski](https://twitter.com/matogonowski) ([Growcode](https://www.linkedin.com/company/growcode/)), [Tomasz Piotr Lis](https://twitter.com/TomaszFox) and [Piotr Siejczuk](https://twitter.com/PiotrSiejczuk)!
 
-For more info, see [About the Mage-OS Association](https://mage-os.org/organization/about).
+For more info, see [About the Mage-OS Association](https://mage-os.org/about/).
 
 ## More about Mage-OS
 
@@ -66,4 +66,4 @@ We have not been standing still. In recent months we’ve:
 
 We have much more planned for the future! Our next technical focus will be on establishing the Mage-OS Distribution itself, to allow direct community contributions and releases of Mage-OS.
 
-You can already start using our Magento mirror repository or nightly repository today! Find more details and instructions at: [mage-os.org/distribution](https://mage-os.org/distribution#magento-mirrors)
+You can already start using our Magento mirror repository or nightly repository today! Find more details and instructions at: [mage-os.org/product/releases](https://mage-os.org/product/releases/#magento-mirrors)

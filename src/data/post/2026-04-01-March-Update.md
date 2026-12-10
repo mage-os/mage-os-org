@@ -39,7 +39,7 @@ To improve release consistency and reliability, [Marcel Martinez](https://www.li
 
 ## **New Mage-OS website**
 
-You may have noticed: Thanks to [Ryan Hoerr](https://www.linkedin.com/in/rhoerr/), [mage-os.org](http://mage-os.org) got a fresh new look! The new website went live in February and gives the project a more polished and welcoming home. The code is open source, so if you spot something that could be improved, pull requests are welcome. We're continuing to improve it and working on getting installation options, devdocs, and other resources more prominently documented there as well.
+You may have noticed: Thanks to [Ryan Hoerr](https://www.linkedin.com/in/rhoerr/), [mage-os.org](https://mage-os.org/) got a fresh new look! The new website went live in February and gives the project a more polished and welcoming home. The code is open source, so if you spot something that could be improved, pull requests are welcome. We're continuing to improve it and working on getting installation options, devdocs, and other resources more prominently documented there as well.
 
 ## **Hackathon**
 

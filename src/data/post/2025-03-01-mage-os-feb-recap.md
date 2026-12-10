@@ -16,7 +16,7 @@ In other news, an upcoming article featuring **[David Lambauer](https://www.link
 
 ### **Community & Platform Updates**
 
-###### **[MageOS 1.0.6 & Mirror 2.4.7-p4 Released](https://mage-os.org/releases/release-mage-os-distribution-1-0-6/)**
+###### **[MageOS 1.0.6 & Mirror 2.4.7-p4 Released](https://mage-os.org/releases/2025-02-13-release-mage-os-distribution-1-0-6/)**
 
 MageOS 1.0.6 and the latest **Magento Mirror 2.4.7-p4** are now available! Developers should note that **Adobe Payment Services** will need updates in the next release cycle.
 

@@ -31,7 +31,7 @@ In the June 2025 election, we will select four new board members and one BCC mem
 
 ### Mage-OS 1.1.1 Released
 
-Mage-OS version 1.1.0 has been released, featuring a redesigned admin theme created by [Artem Kozynets.](https://www.linkedin.com/in/artem-kozynets/) This release introduced visual improvements and received positive feedback from users and contributors. Learn more [here](https://mage-os.org/updates/m137-admin-theme/).
+Mage-OS version 1.1.0 has been released, featuring a redesigned admin theme created by [Artem Kozynets.](https://www.linkedin.com/in/artem-kozynets/) This release introduced visual improvements and received positive feedback from users and contributors. Learn more [here](https://mage-os.org/updates/2025-04-10-m137-admin-theme/).
 
 Version 1.1.1 was released shortly after to fix a bug in configurable products and make small adjustments to the admin theme. Additional user experience enhancements, including message layout and accessibility improvements, are planned for future updates.
 

@@ -12,7 +12,7 @@ We hope that everyone in the Community had a successful Black Friday and Cyber M
 
 ## Membership is open!
 
-[![](~/assets/images/blog/2023/Parter-Tiers-1024x391.png)](https://mage-os.org/about/mage-os-membership/)
+[![](~/assets/images/blog/2023/Parter-Tiers-1024x391.png)](https://mage-os.org/community/)
 
 You can become a member or partner of Mage-OS now! Companies can back us as partners, and individuals as members.
 

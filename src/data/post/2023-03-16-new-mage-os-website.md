@@ -16,9 +16,9 @@ Like the previous Mage-OS site, our new site contains key information about our 
 
 [About Mage-OS](https://mage-os.org/about/)
 
-[Leadership Team](https://mage-os.org/about/leadership-team/)
+[Leadership Team](https://mage-os.org/about/leadership/)
 
-[Mage-OS Distribution](https://mage-os.org/distribution/)
+[Mage-OS Distribution](https://mage-os.org/product/)
 
 [Updates](https://mage-os.org/category/updates/)
 
@@ -28,11 +28,11 @@ We feel there has been a lack of quality Magento Open Source for merchants for m
 
 Our new site provides useful content on the key strengths and features of the Magento Open Source platform, and we'll soon be following this up with content focused on use cases and common solutions Magento Open Source can provide. In addition, we've collated a list of useful resources for merchants and written a piece explaining the differences between the different editions of Magento.
 
-[Magento Open Source Features](https://mage-os.org/why-magento/features/)
+[Magento Open Source Features](https://mage-os.org/product/features/)
 
-[Merchant Resources](https://mage-os.org/why-magento/resources/)
+[Merchant Resources](https://mage-os.org/get-started/)
 
-[Magento vs Adobe vs Mage-OS](https://mage-os.org/why-magento/magento-vs-adobe-vs-mage-os/)
+[Magento vs Adobe vs Mage-OS](https://mage-os.org/product/)
 
 We've also introduced three new sections that we'll be looking to populate further through community contributions going forward:
 
@@ -46,7 +46,7 @@ We've also introduced three new sections that we'll be looking to populate furth
 
 [Case Studies](https://mage-os.org/category/case-studies/)
 
-[Brands](https://mage-os.org/why-magento/brands/)
+[Brands](https://mage-os.org/product/)
 
 ### Community Resources
 
@@ -56,13 +56,13 @@ We're starting out with an overview page outlining what it means to us and so ma
 
 [About Our Community](https://mage-os.org/community/)
 
-[Events](https://mage-os.org/community/events/)
+[Events](https://mage-os.org/events/)
 
-[Technical Resources](https://mage-os.org/community/resources/)
+[Technical Resources](https://mage-os.org/get-started/)
 
 Also, given many local communities are starting to come together under the Mage-OS name, such as the recently formed Mage-OS Nederland, we've started a section where they can provide details on their local initiatives.
 
-[Local Mage-OS Communities](https://mage-os.org/community/local-mage-os-communities/)
+[Local Mage-OS Communities](https://mage-os.org/community/)
 
 ## What benefits does it bring?
 
@@ -76,7 +76,7 @@ WordPress provides us with almost unlimited options when it comes to content aut
 
 ### Quicker feature delivery
 
-Again, given the vast array of plugins available for WordPress, we can much more easily enhance the site with new functionality going forward without needing to spend time custom developing features. We can focus this development resource on the [Mage-OS Distribution](https://mage-os.org/distribution/) instead!
+Again, given the vast array of plugins available for WordPress, we can much more easily enhance the site with new functionality going forward without needing to spend time custom developing features. We can focus this development resource on the [Mage-OS Distribution](https://mage-os.org/product/) instead!
 
 ## What's next?
 
@@ -100,6 +100,6 @@ Our new site and its content could not have been made possible without the time,
 
 If our new site, values or mission have inspired you to join our cause and ensure a brighter future for the Magento Open Source ecosystem, then please get involved in one of our committees or get in touch!
 
-[Get Involved](https://mage-os.org/about/get-involved/)
+[Get Involved](https://mage-os.org/community/)
 
-[Get In Touch](https://mage-os.org/contact-us/)
+[Get In Touch](https://mage-os.org/contact/)
