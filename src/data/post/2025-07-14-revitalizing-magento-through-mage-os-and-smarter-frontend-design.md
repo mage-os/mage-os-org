@@ -1,5 +1,5 @@
 ---
-title: "Revitalizing Magento Through Mage-OS and Smarter Frontend Design"
+title: "Revitalizing Magento Through Smarter Frontends"
 publishDate: "2025-07-14T00:00:00.000Z"
 category: "Updates"
 author: "anita-miller"

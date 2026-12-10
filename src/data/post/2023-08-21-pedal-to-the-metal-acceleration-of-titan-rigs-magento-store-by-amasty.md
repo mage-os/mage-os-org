@@ -1,5 +1,5 @@
 ---
-title: "Pedal to the Metal: Acceleration of Titan Rig’s Magento Store by Amasty"
+title: "How Amasty Sped Up Titan Rig’s Magento Store"
 publishDate: "2023-08-21T00:00:00.000Z"
 category: "Case Studies"
 author: "sergej-derzap"

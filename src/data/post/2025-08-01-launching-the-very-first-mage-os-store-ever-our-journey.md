@@ -1,5 +1,5 @@
 ---
-title: "Launching the Very First Mage-OS Store Ever – Our Journey..."
+title: "Launching the Very First Mage-OS Store Ever"
 publishDate: "2025-08-01T00:00:00.000Z"
 category: "Updates"
 author: "john-prendergast"

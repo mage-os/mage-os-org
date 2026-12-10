@@ -1,5 +1,5 @@
 ---
-title: "We're Hiring! Project Manager / Chief of Staff\_Role"
+title: "We're Hiring: Project Manager / Chief of Staff"
 publishDate: "2024-03-13T00:00:00.000Z"
 category: "Updates"
 author: "mage-os-team"

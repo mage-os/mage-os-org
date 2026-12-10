@@ -1,5 +1,5 @@
 ---
-title: "Hyvä Developers Paradise 2025: The Power of Community Driving Magento’s Future"
+title: "Hyvä Developers Paradise 2025: Community First"
 publishDate: "2025-05-21T00:00:00.000Z"
 category: "Events"
 author: "ruggero-landolina"

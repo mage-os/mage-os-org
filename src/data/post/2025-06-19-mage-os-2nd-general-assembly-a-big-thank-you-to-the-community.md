@@ -1,5 +1,5 @@
 ---
-title: "Mage-OS 2nd General Assembly: A Big Thank You to the Community"
+title: "Mage-OS 2nd General Assembly: Thank You, Community"
 publishDate: "2025-06-19T00:00:00.000Z"
 category: "Updates"
 author: "anita-miller"

@@ -1,5 +1,5 @@
 ---
-title: "MageUnConference 2023: A Deep Dive into Mage-OS's Momentum"
+title: "MageUnConference 2023: Mage-OS's Momentum"
 publishDate: "2023-10-19T00:00:00.000Z"
 category: "Events"
 author: "mage-os-team"

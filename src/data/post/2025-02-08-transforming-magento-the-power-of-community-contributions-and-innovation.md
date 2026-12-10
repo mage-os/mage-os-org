@@ -1,5 +1,5 @@
 ---
-title: "Transforming Magento: The Power of Community, Contributions, and Innovation"
+title: "Transforming Magento: Two Community Modules"
 publishDate: "2025-02-08T00:00:00.000Z"
 category: "Initiatives"
 author: "anita-miller"

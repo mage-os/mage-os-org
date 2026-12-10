@@ -1,5 +1,5 @@
 ---
-title: "Meet Magento NYC 2023: A Gathering of the Mage-OS Community"
+title: "Meet Magento NYC 2023: The Mage-OS Community"
 publishDate: "2023-10-31T00:00:00.000Z"
 category: "Events"
 author: "mage-os-team"

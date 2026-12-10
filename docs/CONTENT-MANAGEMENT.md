@@ -79,7 +79,7 @@ image: '~/assets/images/blog/image-name.png'  # Optional
 ---
 ```
 
-The title and excerpt are the headline and the text of the post's search result. Search results cut off titles over 60 characters and descriptions over 160, so keep the title to 50 characters (the site adds " | Mage-OS") and the excerpt to 150–160. Give monthly updates the month and year ("Mage-OS June 2026 Update"), so they don't repeat last year's titles. The CMS shows these limits under the fields and stops excerpts at 160 characters.
+The title and excerpt are the headline and the text of the post's search result. Search results cut off titles over 60 characters and descriptions over 160, so keep the title to 50 characters (the site adds " | Mage-OS") and the excerpt to 150–160. Give monthly updates the month and year ("Mage-OS June 2026 Update"), so they don't repeat last year's titles. The CMS shows these limits under the fields, with a character counter, and stops titles at 50 characters and excerpts at 160.
 
 ### Categories
 Common categories used:

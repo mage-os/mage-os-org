@@ -1,5 +1,5 @@
 ---
-title: "New Website, Mirror Distribution, Nightly Builds, Content and Community Updates (Week 30)"
+title: "Week 30 of 2022: New Website and Nightly Builds"
 publishDate: "2022-07-26T00:00:00.000Z"
 category: "Updates"
 author: "mage-os-team"

@@ -1,5 +1,5 @@
 ---
-title: "Help Shape the Future of Mage-OS — Board & BCC Candidate Applications Now Open!"
+title: "Mage-OS Board & BCC Candidate Applications Open"
 publishDate: "2025-05-14T00:00:00.000Z"
 category: "Updates"
 author: "anita-miller"

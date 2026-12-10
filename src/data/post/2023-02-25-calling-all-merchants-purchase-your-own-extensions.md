@@ -1,5 +1,5 @@
 ---
-title: "Calling All Merchants - Purchase Your Own Extensions"
+title: "Calling All Merchants: Buy Your Own Extensions"
 publishDate: "2023-02-25T00:00:00.000Z"
 category: "eCommerce Insights"
 author: "arron-moss"

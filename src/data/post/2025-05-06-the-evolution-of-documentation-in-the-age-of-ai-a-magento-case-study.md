@@ -1,5 +1,5 @@
 ---
-title: "The Evolution of Documentation in the Age of AI: A Magento Case Study"
+title: "Magento Documentation in the Age of AI"
 publishDate: "2025-05-06T00:00:00.000Z"
 category: "Initiatives"
 author: "anita-miller"

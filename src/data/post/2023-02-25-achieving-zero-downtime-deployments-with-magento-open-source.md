@@ -1,5 +1,5 @@
 ---
-title: "Achieving Zero-Downtime deployments with Magento Open Source"
+title: "Zero-Downtime Deployments with Magento Open Source"
 publishDate: "2023-02-25T00:00:00.000Z"
 category: "eCommerce Insights"
 author: "arron-moss"

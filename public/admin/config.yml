@@ -70,6 +70,7 @@ collections:
         name: 'title'
         widget: 'string'
         required: true
+        maxlength: 50
         hint: "Up to 50 characters; ' | Mage-OS' is added. Monthly updates: include month and year."
       - label: 'Excerpt'
         name: 'excerpt'

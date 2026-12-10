@@ -1,5 +1,5 @@
 ---
-title: "Nightly repository now available; Mirror improvements; and more"
+title: "Nightly repository now live, mirror improvements"
 publishDate: "2022-08-29T00:00:00.000Z"
 category: "Updates"
 author: "mage-os-team"

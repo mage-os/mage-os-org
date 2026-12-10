@@ -1,5 +1,5 @@
 ---
-title: "Local Magento Community initiative: the case of Opengento"
+title: "Local Magento Community initiative: Opengento"
 publishDate: "2025-06-24T00:00:00.000Z"
 category: "Updates"
 author: "thien-lan-weber"

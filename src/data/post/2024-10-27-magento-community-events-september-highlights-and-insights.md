@@ -1,5 +1,5 @@
 ---
-title: "Magento Community Events September: Highlights and Insights"
+title: "Magento Community Events in September 2024"
 publishDate: "2024-10-27T00:00:00.000Z"
 category: "Events"
 author: "anita-miller"

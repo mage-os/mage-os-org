@@ -1,5 +1,5 @@
 ---
-title: "Mage-OS 1.1: A new admin experience, and so much more!"
+title: "Mage-OS 1.1: A new admin experience and more"
 publishDate: "2025-04-15T00:00:00.000Z"
 category: "Releases"
 author: "fabrizio-balliano"
