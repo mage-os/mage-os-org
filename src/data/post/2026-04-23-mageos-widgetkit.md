@@ -1,5 +1,5 @@
 ---
-title: "Mage-OS WidgetKit: A More Mature Page Builder Experience"
+title: "Mage-OS WidgetKit: A More Mature Page Builder"
 publishDate: "2026-04-23T00:00:00.000Z"
 category: "Initiatives"
 author: "davide-lunardon"

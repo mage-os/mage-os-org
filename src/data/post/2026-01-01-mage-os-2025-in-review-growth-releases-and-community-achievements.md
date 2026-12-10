@@ -1,5 +1,5 @@
 ---
-title: "Mage-OS 2025 in Review: Growth, Releases, and Community Achievements"
+title: "Mage-OS 2025 in Review: Releases and Community"
 publishDate: "2026-01-01T00:00:00.000Z"
 category: "Updates"
 author: "anita-miller"

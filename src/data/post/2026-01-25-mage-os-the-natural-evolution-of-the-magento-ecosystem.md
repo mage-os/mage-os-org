@@ -1,5 +1,5 @@
 ---
-title: "Mage-OS: the natural evolution of the Magento ecosystem"
+title: "Mage-OS: the natural evolution of Magento"
 publishDate: "2026-01-25T00:00:00.000Z"
 category: "Updates"
 author: "ruggero-landolina"

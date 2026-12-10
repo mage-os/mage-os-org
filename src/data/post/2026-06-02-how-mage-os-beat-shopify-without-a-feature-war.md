@@ -1,5 +1,5 @@
 ---
-title: "How a Mage-OS Pitch Beat Shopify Without a Feature War"
+title: "Mage-OS vs. Shopify: Winning Without a Feature War"
 publishDate: "2026-06-02T00:00:00.000Z"
 category: "Case Studies"
 author: "david-lambauer"

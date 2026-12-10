@@ -1,5 +1,5 @@
 ---
-title: Mage-OS 2.2.2 – Bug Fixes & Compatibility Improvements
+title: Mage-OS 2.2.2 – Bug Fixes & Compatibility
 excerpt: Mage-OS 2.2.2 brings PHP 8.2 compatibility for Automatic Translation, bug fixes across several modules, and a refined GraphQL dependency constraint.
 publishDate: 2026-04-15T18:00:00
 draft: false
