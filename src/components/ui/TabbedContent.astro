@@ -154,7 +154,30 @@ const uniqueId = `tabs-${Math.random().toString(36).slice(2, 9)}`;
     });
   }
 
+  // A link to an element inside a hidden tab, such as /get-started/installation/#docker-installation,
+  // opens that tab and scrolls to the element.
+  function showHashTarget() {
+    const target = location.hash ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null;
+    if (!target) return;
+
+    let opened = false;
+    document.querySelectorAll('[data-tabs]').forEach((container) => {
+      const panels = container.querySelectorAll(':scope > .tab-panels > [data-tab]');
+      const panel = Array.from(panels).find((candidate) => candidate.contains(target));
+      if (!panel || !panel.classList.contains('hidden')) return;
+
+      const tabs = container.querySelectorAll<HTMLElement>(':scope > [role="tablist"] [role="tab"]');
+      Array.from(tabs)
+        .find((tab) => tab.dataset.tabId === panel.getAttribute('data-tab'))
+        ?.click();
+      opened = true;
+    });
+    if (opened) target.scrollIntoView();
+  }
+
   // Initialize on load and after Astro page transitions
   initTabs();
   document.addEventListener('astro:after-swap', initTabs);
+  document.addEventListener('astro:page-load', showHashTarget);
+  window.addEventListener('hashchange', showHashTarget);
 </script>
