@@ -137,14 +137,14 @@ We are very much aware of the closed nature of our current organizational struct
 
 ### Next steps
 
-We’re planning to start bringing out regular updates on progress. Please make sure you are on [our mailing list](https://mage-os.org/blog/mage-os-update-january-2022#newsletter) if you want to be updated on our next steps, which will include:
+We’re planning to start bringing out regular updates on progress. Please make sure you are on [our mailing list](https://mage-os.org/contact/#newsletter) if you want to be updated on our next steps, which will include:
 
 - Open access to Mage-OS Discord
 - Public access to the Mage-OS fork
 - A new website to replace the current mage-os.org site with background information, a blog and merchant information about Magento
 - Progress updates on the Mage-OS distribution
 
-[Sign up to our mailing list below](https://mage-os.org/blog/mage-os-update-january-2022#newsletter)
+[Sign up to our mailing list below](https://mage-os.org/contact/#newsletter)
 
 Thank you,
 

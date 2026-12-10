@@ -32,7 +32,7 @@ composer create-project --repository-url=https://mirror.mage-os.org \
 You can also create your own mirror repository using the Mage-OS tooling. This might be useful for hosters who want to provide a mirror for their customers, or offer their own open-access mirror to the public. For more information, please refer to the [readme of the repo-generator](https://github.com/mage-os/generate-mirror-repo-js#usage) project on github.
 
 We have a list of mirror composer repositories we are aware of at  
-[mage-os.org/distribution#magento-mirrors](https://mage-os.org/distribution#magento-mirrors).
+[mage-os.org/product/releases/#magento-mirrors](https://mage-os.org/product/releases/#magento-mirrors).
 
 If you have any questions or would like us to add your mirror, please join and ask in the #tech channel of our [Discord](http://chat.mage-os.org/).
 

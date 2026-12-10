@@ -22,7 +22,7 @@ Why? Because it felt so good to catch up in person at Meet Magento New York 2022
 
 Vinai Kopp, Board President and founding member of Mage-OS, will be presenting at Meet Commerce Spain: [“Mage-OS: Fork it, Own it, Grow it, Better”](https://www.linkedin.com/feed/update/urn:li:activity:6996423767186923520).
 
-This talk is inspired by all the conversations we’ve had with you, people and friends from the Magento Community, who have been expressing support, giving constructive feedback, and asking questions ([lots of questions](https://mage-os.org/frequently-asked-questions)).
+This talk is inspired by all the conversations we’ve had with you, people and friends from the Magento Community, who have been expressing support, giving constructive feedback, and asking questions ([lots of questions](https://mage-os.org/faq/)).
 
 The talk will cover Mage-OS’s vision and goals, purpose, plans and progress. You won’t want to miss it!
 

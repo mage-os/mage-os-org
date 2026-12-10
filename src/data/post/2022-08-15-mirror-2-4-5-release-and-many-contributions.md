@@ -27,7 +27,7 @@ Many thanks to [Damien](https://github.com/damienwebdev) and [Daniel](https:/
 
 ### Mage-OS Magento® Mirror Nightly Builds
 
-The new versioning scheme for the nightly build packages, as discussed in the [previous post](https://mage-os.org/blog/mage-os-update-2022-week-30), has been implemented, and is currently being evaluated, if it indeed serves the desired purpose.  
+The new versioning scheme for the nightly build packages, as discussed in the [previous post](https://mage-os.org/updates/2022-07-26-new-website-mirror-distribution-nightly-builds-content-and-community-updates-week-30/), has been implemented, and is currently being evaluated, if it indeed serves the desired purpose.  
 We expect the nightly builds to be available soon.
 
 ### Contributing

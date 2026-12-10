@@ -93,11 +93,11 @@ Here’s how you can contribute:
 
 - Add your organization, site, or service offering to the community directory section of the site
 
-Alternatively, if you just want to keep up to date with the ongoing progress, then please ensure you are subscribed to the [Mage-OS newsletter](https://mage-os.org/newsletter).
+Alternatively, if you just want to keep up to date with the ongoing progress, then please ensure you are subscribed to the [Mage-OS newsletter](https://mage-os.org/contact/#newsletter).
 
 ## Thanks
 
-Finally, we wouldn’t have gotten this far without the help of many folks in the community. So, a big thank you to Arron Moss, Barbaros Selim Büyükelçi, Benno Lippert, Bernard Robbins, Brent Peterson, Damien Retzinger, Dominik Rammert, Nicole Mentzen, Sergej Derzap, Willem Wigman and many others (plus, of course, all the [Mage-OS Board](https://mage-os.org/organization/about) members who’ve been involved).
+Finally, we wouldn’t have gotten this far without the help of many folks in the community. So, a big thank you to Arron Moss, Barbaros Selim Büyükelçi, Benno Lippert, Bernard Robbins, Brent Peterson, Damien Retzinger, Dominik Rammert, Nicole Mentzen, Sergej Derzap, Willem Wigman and many others (plus, of course, all the [Mage-OS Board](https://mage-os.org/about/) members who’ve been involved).
 
 Once again, we’ll have more to share soon. Thanks for reading! 🙌🏻
 

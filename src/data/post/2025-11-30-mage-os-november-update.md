@@ -79,7 +79,7 @@ The Poland conference focused on practical implementations, theme integrations, 
 
 ### Join Us: Release Manager Wanted
 
-Mage-OS is currently looking for a part-time **Release Manager**. This role is critical to maintaining release quality, coordinating builds, and supporting the community. If you’re interested in helping shape the next Mage-OS releases, check out the details here: [Join Mage-OS as a part-time Release Manager](https://mage-os.org/updates/join-mage-os-as-a-part-time-release-manager/).
+Mage-OS is currently looking for a part-time **Release Manager**. This role is critical to maintaining release quality, coordinating builds, and supporting the community. If you’re interested in helping shape the next Mage-OS releases, check out the details here: [Join Mage-OS as a part-time Release Manager](https://mage-os.org/updates/2025-11-24-join-mage-os-as-a-part-time-release-manager/).
 
 November has been a month of growth, experimentation, and community engagement. With the open-sourcing of Hyvä, hackathons, and active development on core tools, the Mage-OS ecosystem is stronger and more collaborative than ever.
 
