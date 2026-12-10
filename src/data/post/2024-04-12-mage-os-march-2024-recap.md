@@ -4,7 +4,7 @@ publishDate: "2024-04-12T00:00:00.000Z"
 category: "Updates"
 author: "mage-os-team"
 draft: false
-excerpt: "- Welcome to our newest partners and members!              -..."
+excerpt: "New partners and members, Anita Miller as Chief of Staff, work on the new admin theme and the unit tests, a German-language Mage-OS podcast and upcoming events."
 image: "~/assets/images/blog/2024/mage-os-march-2024.jpg"
 ---
 

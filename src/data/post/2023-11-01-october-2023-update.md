@@ -4,7 +4,7 @@ publishDate: "2023-11-01T00:00:00.000Z"
 category: "Updates"
 author: "mage-os-team"
 draft: false
-excerpt: "Another month in 2023 has passed, and yet again, we’ve got lots of updates to bring you! The big news from October is the initial release of the Mage-OS..."
+excerpt: "The first Mage-OS Distribution release, over €8,000 raised through membership, feedback from MageUnconference and Meet Magento New York, and Meet Magento NL."
 image: "~/assets/images/blog/2023/mageos_blog_october-update.jpg"
 ---
 

@@ -4,7 +4,7 @@ publishDate: "2022-12-02T00:00:00.000Z"
 category: "Events"
 author: "mage-os-team"
 draft: false
-excerpt: "Meet Commerce Spain is taking place on Tuesday 13th December, in Madrid, Spain. For a couple of months, the team at Mage-OS has been preparing for this event with much enthusiasm and excitement."
+excerpt: "Mage-OS will be at Meet Commerce Spain in Madrid on December 13 with a booth and a talk by board president Vinai Kopp on the project's vision and progress."
 image: "~/assets/images/blog/2022/Meet-you-soon-in-Madrid.png"
 ---
 

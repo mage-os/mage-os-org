@@ -4,7 +4,7 @@ publishDate: "2022-09-02T00:00:00.000Z"
 category: "Updates"
 author: "mage-os-team"
 draft: false
-excerpt: "It finally happened! We have founded Mage-OS as an official association registered in Poland. Huge thanks to Maciej Kalkowski, who took care of the legal..."
+excerpt: "The Mage-OS Association is founded and registered in Poland after a signing in Warsaw: its Board of Directors, Business Control Committee and founding members."
 ---
 
 It finally happened!

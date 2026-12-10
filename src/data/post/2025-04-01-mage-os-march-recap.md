@@ -4,7 +4,7 @@ publishDate: "2025-04-01T00:00:00.000Z"
 category: "Updates"
 author: "anita-miller"
 draft: false
-excerpt: "- Welcome to our newest partners and members!     - Jonathan Visser\_ – community member          - Alin Munteanu\_ – community member          - Illya Arefiev –..."
+excerpt: "New members, Meet Magento France in Paris with 350+ attendees, the day GitHub flagged the Mage-OS organizations, CMS and SEO work, and prep for Mage-OS 1.1."
 image: "~/assets/images/blog/2025/mage-os-may-blog.jpg"
 ---
 

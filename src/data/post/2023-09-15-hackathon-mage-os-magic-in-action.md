@@ -4,7 +4,7 @@ publishDate: "2023-09-15T00:00:00.000Z"
 category: "Events"
 author: "david-lambauer"
 draft: false
-excerpt: "Hallo everyone! I have much excitement to share about our latest adventure in the world of coding and camaraderie. Our team came together for a hackathon that..."
+excerpt: "Recap of the Mage-OS hackathon in Würzburg on September 7-8, 2023: 14 people worked on TypeSense, async events, the release process, DevDocs and more."
 image: "~/assets/images/blog/2023/First_ever_Hackathon.jpg"
 ---
 

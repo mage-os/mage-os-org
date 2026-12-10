@@ -1,6 +1,6 @@
 ---
 title: Mage-OS 2.1 is out now!
-excerpt: We are excited to announce the release of Mage-OS Distribution 2.1.0, continuing our mission to provide a community-driven, open, and reliable e-commerce...
+excerpt: "Mage-OS 2.1.0 fixes full page cache for logged-in customers and SRI hash failures, adds CLI commands for theme and queue status, and widens database support."
 publishDate: 2026-01-19T20:55:00
 draft: false
 category: Releases

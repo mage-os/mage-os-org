@@ -4,7 +4,7 @@ publishDate: "2022-08-15T00:00:00.000Z"
 category: "Releases"
 author: "mage-os-team"
 draft: false
-excerpt: "Work has been progressing nicely, and we celebrate that more people are getting involved! Here is an overview of what has been happening since the last blog..."
+excerpt: "The Mage-OS mirror now offers Magento Open Source 2.4.5, 2.4.4-p1, 2.4.3-p3 and 2.3.7-p4, with GitHub Actions for parallel build tests and integrity checks."
 tags:
   - "Updates"
 ---

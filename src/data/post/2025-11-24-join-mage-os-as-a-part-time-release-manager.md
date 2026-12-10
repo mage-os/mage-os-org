@@ -4,7 +4,7 @@ publishDate: "2025-11-24T00:00:00.000Z"
 category: "Updates"
 author: "anita-miller"
 draft: false
-excerpt: "Help Keep Magento Moving Forward Release Manager Location: Remote   Schedule: Meeting: Tuesdays 15:00 CET on Discord   Compensation: Up to €1000 per month  ..."
+excerpt: "Mage-OS is hiring a remote, part-time Release Manager, about 8 hours a week for up to €1,000 a month, to run releases, code reviews, CI/CD and release notes."
 image: "~/assets/images/blog/2025/ChatGPT-Image-Nov-24-2025-11_55_38-AM-1.png"
 ---
 

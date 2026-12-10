@@ -4,7 +4,7 @@ publishDate: "2026-06-01T00:00:00.000Z"
 category: "Updates"
 author: "mage-os-team"
 draft: false
-excerpt: "Mage-OS 3.0 is here, featuring a new interactive installer, RMA support, and PHP 8.5 compatibility. Plus, the Mage-OS General Assembly takes place on June 17, members can vote, participate, and run in the upcoming elections. Applications close June 10."
+excerpt: "Mage-OS 3.0 is here with an interactive installer, RMA support and PHP 8.5. Plus: the General Assembly on June 17, where members vote and can run for election."
 image: "~/assets/images/blog/2026/mage-os-may-blog.jpg"
 ---
 

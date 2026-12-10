@@ -4,7 +4,7 @@ publishDate: "2024-02-12T00:00:00.000Z"
 category: "Updates"
 author: "mage-os-team"
 draft: false
-excerpt: "With increased collaboration with Magento Association and Adobe, we’ve decided to shift our goals for the coming year. In 2024, our intentions are to: - Make..."
+excerpt: "Mage-OS goals for 2024, Cezary Kozon as treasurer, new members, 1,000 Discord members, an admin theme concept, Varnish work and Women in Magento events."
 image: "~/assets/images/blog/2024/Mage-OS-January-2024.jpg"
 ---
 

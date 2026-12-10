@@ -4,7 +4,7 @@ publishDate: "2024-11-06T00:00:00.000Z"
 category: "Releases"
 author: "fabrizio-balliano"
 draft: false
-excerpt: "We are excited to announce the release of Mage-OS Distribution 1.0.5! This release achieves full parity with Magento Open Source 2.4.7-p3, which incorporates..."
+excerpt: "Mage-OS 1.0.5 brings parity with Magento Open Source 2.4.7-p3, switches from TinyMCE 7 to 6 for license compatibility and fixes autocomplete suggestions."
 tags:
   - "Updates"
 image: "~/assets/images/blog/2024/New-Mage-OS-Website.png"

@@ -4,7 +4,7 @@ publishDate: "2026-05-07T00:00:00.000Z"
 category: "eCommerce Insights"
 author: "mage-os-team"
 draft: false
-excerpt: "Recap of our recent community discussion on how AI is reshaping Magento development — covering tooling, security, juniors, billing, and where the ecosystem is heading in the next twelve months."
+excerpt: "Our community discussion on how AI is reshaping Magento development: tooling, security, juniors, billing and where the ecosystem is heading in the next year."
 image: "~/assets/images/blog/2026/ai-community-discussion.jpg"
 ---
 

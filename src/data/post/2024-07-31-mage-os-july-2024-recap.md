@@ -4,7 +4,7 @@ publishDate: "2024-07-31T00:00:00.000Z"
 category: "Updates"
 author: "mage-os-team"
 draft: false
-excerpt: "- Welcome to our newest partners and members!       -..."
+excerpt: "New partners and members, Mage-OS Distribution 1.0.3 on Magento Open Source 2.4.7-p1, progress on the admin theme and AI product data, and July events."
 image: "~/assets/images/blog/2024/mage-os-july-2024.jpg"
 ---
 

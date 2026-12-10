@@ -4,7 +4,7 @@ publishDate: "2023-03-12T00:00:00.000Z"
 category: "Case Studies"
 author: "mage-os-team"
 draft: false
-excerpt: "Hollywood love stories usually start with some ups and downs in a relationship and then a big showdown – preferably with a great sunset as a backdrop. True..."
+excerpt: "UK-based Online Spy Shop on Magento 2 since 2018: key features, a OneStepCheckout checkout with Stripe, and a Hyvä frontend from 2021 for Core Web Vitals."
 image: "~/assets/images/blog/2023/OnlineSpyShop.png"
 ---
 

@@ -1,6 +1,6 @@
 ---
-title: Mage-OS October Update – Security, AI and What's Next
-excerpt: October brought security challenges, new AI developments, Mage-OS 3.6.0, and preparations for the upcoming 4.0 release. Here's what happened in the Mage-OS community.
+title: Mage-OS October 2026 Update
+excerpt: October brought security challenges, new AI developments, Mage-OS 3.6.0 and preparations for the 4.0 release. Here's what happened in the Mage-OS community.
 publishDate: 2026-11-01T09:00:00
 draft: false
 category: Updates

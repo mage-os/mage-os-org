@@ -4,7 +4,7 @@ publishDate: "2023-04-24T00:00:00.000Z"
 category: "Updates"
 author: "alessandro-ronchi"
 draft: false
-excerpt: "Hello from Italy! This is Alessandro Ronchi, on behalf of the Mage-OS Association. On April 4th, 2023, I participated as a speaker in the first Mage-OS meetup..."
+excerpt: "Alessandro Ronchi on the first Mage-OS meetup in Italy on April 4, 2023, organized by PUG Romagna and hosted by Extera: the talk and what attendees asked."
 image: "~/assets/images/blog/2023/Meet-you-soon-in-Madrid.png"
 ---
 

@@ -1,10 +1,10 @@
 ---
-title: "Transforming Magento: The Power of Community, Contributions, and Innovation"
+title: "Transforming Magento: Two Community Modules"
 publishDate: "2025-02-08T00:00:00.000Z"
 category: "Initiatives"
 author: "anita-miller"
 draft: false
-excerpt: "E-commerce is constantly changing, and Magento continues to be a leading platform, providing great tools for developers and businesses. Two exciting additions..."
+excerpt: "The story behind the Automatic Translations and Page Builder Import-Export modules, and their developers Davide Lunardon, Luca Fuser and Samuele Martini."
 tags:
   - "Updates"
 image: "~/assets/images/blog/2025/IMG-20241130-WA0002-.jpg"

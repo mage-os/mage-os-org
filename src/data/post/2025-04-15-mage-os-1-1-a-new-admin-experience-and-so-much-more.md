@@ -1,10 +1,10 @@
 ---
-title: "Mage-OS 1.1: A new admin experience, and so much more!"
+title: "Mage-OS 1.1: A new admin experience and more"
 publishDate: "2025-04-15T00:00:00.000Z"
 category: "Releases"
 author: "fabrizio-balliano"
 draft: false
-excerpt: "We are excited to announce the release of Mage-OS Distribution 1.1.0, a milestone in the development of our community project! This release packs one huge..."
+excerpt: "Mage-OS 1.1.0 is built on Magento Open Source 2.4.8 and adds a new admin theme by Artem Kozynets and compiled interceptors that cut TTFB by 10% on average."
 tags:
   - "Updates"
 image: "~/assets/images/blog/2025/New-Mage-OS-Website.png"

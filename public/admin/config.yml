@@ -66,8 +66,18 @@ collections:
       - label: By Category
         field: category
     fields:
-      - { label: 'Title', name: 'title', widget: 'string', required: true }
-      - { label: 'Excerpt', name: 'excerpt', widget: 'text', required: true }
+      - label: 'Title'
+        name: 'title'
+        widget: 'string'
+        required: true
+        maxlength: 50
+        hint: "Up to 50 characters; ' | Mage-OS' is added. Monthly updates: include month and year."
+      - label: 'Excerpt'
+        name: 'excerpt'
+        widget: 'text'
+        required: true
+        maxlength: 160
+        hint: '150–160 characters. Shown in search results, link previews and post listings.'
       - { label: 'Publish Date', name: 'publishDate', widget: 'datetime', required: true }
       - { label: 'Draft', name: 'draft', widget: 'boolean', default: false, required: false }
       - label: 'Category'

@@ -1,10 +1,10 @@
 ---
-title: "Hyvä Developers Paradise 2025: The Power of Community Driving Magento’s Future"
+title: "Hyvä Developers Paradise 2025: Community First"
 publishDate: "2025-05-21T00:00:00.000Z"
 category: "Events"
 author: "ruggero-landolina"
 draft: false
-excerpt: "Article by Ruggero Landolina From February 27 to March 1, 2025, the first-ever Hyvä Developers Paradise took place at the Lopesan Baobab Resort in Las Palmas..."
+excerpt: "Ruggero Landolina on the first Hyvä Developers Paradise, February 27 to March 1, 2025 in Gran Canaria: Hyvä Commerce and CMS, and conversations about Mage-OS."
 tags:
   - "Updates"
 image: "~/assets/images/blog/2025/ChatGPT-Image-May-1-2025-03_45_46-PM.png"

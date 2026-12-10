@@ -1,10 +1,10 @@
 ---
-title: "Local Magento Community initiative: the case of Opengento"
+title: "Local Magento Community initiative: Opengento"
 publishDate: "2025-06-24T00:00:00.000Z"
 category: "Updates"
 author: "thien-lan-weber"
 draft: false
-excerpt: "On 25th March, a couple of Mage-OS active members attended the first ever Meet Magento France, and since many recaps have already been published online, we..."
+excerpt: "Opengento, the French nonprofit behind the first Meet Magento France: its history, its modules, and how it fits with Adobe, the Magento Association and Mage-OS."
 image: "~/assets/images/blog/2025/250325_VIP_BOX-351-scaled.jpg"
 ---
 

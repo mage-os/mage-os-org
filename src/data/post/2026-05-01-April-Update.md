@@ -4,7 +4,7 @@ publishDate: "2026-05-01T00:00:00.000Z"
 category: "Updates"
 author: "mage-os-team"
 draft: false
-excerpt: "April was shaped by growing adoption of AI in Magento and Mage-OS development, alongside steady progress toward the Mage-OS 3.0 release. The community focused on balancing productivity gains with security, stability, and maintainability."
+excerpt: "April brought growing use of AI in Magento and Mage-OS development, balanced against security and maintainability, and steady progress toward Mage-OS 3.0."
 image: "~/assets/images/blog/2026/mage-os-april-blog.jpg"
 ---
 

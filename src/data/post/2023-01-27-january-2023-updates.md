@@ -4,7 +4,7 @@ publishDate: "2023-01-27T00:00:00.000Z"
 category: "Updates"
 author: "mage-os-team"
 draft: false
-excerpt: "Happy New Year, dear friends! Over the holidays we took some time to rest and reflect on all that we’ve achieved last year. We hope you found as much energy as..."
+excerpt: "The Warsaw court is still finalizing the Mage-OS Association, plus technical, content and community updates, and where to meet Mage-OS next in 2023."
 image: "~/assets/images/blog/2023/January-2023-Updates.png"
 ---
 

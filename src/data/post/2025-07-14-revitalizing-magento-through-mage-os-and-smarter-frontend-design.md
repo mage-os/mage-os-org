@@ -1,10 +1,10 @@
 ---
-title: "Revitalizing Magento Through Mage-OS and Smarter Frontend Design"
+title: "Revitalizing Magento Through Smarter Frontends"
 publishDate: "2025-07-14T00:00:00.000Z"
 category: "Updates"
 author: "anita-miller"
 draft: false
-excerpt: "In a world where Magento has often felt caught between its open-source roots and corporate oversight, Davide Lunardon is one of the developers pushing it back..."
+excerpt: "Davide Lunardon, known as dadolun95, on his page-builder-widgets module, his frontend theme work and why Mage-OS matters to him as an open source developer."
 image: "~/assets/images/blog/2025/davide.jpg"
 ---
 

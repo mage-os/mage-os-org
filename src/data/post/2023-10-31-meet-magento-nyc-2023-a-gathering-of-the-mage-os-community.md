@@ -1,10 +1,10 @@
 ---
-title: "Meet Magento NYC 2023: A Gathering of the Mage-OS Community"
+title: "Meet Magento NYC 2023: The Mage-OS Community"
 publishDate: "2023-10-31T00:00:00.000Z"
 category: "Events"
 author: "mage-os-team"
 draft: false
-excerpt: "October’s cool New York City breeze witnessed the confluence of Magento aficionados. Nestled in the heart of the city, the New World stage off-broadway theater..."
+excerpt: "Meet Magento NYC 2023 from the Mage-OS side: the pre-party, the booth, talks by Damien, David and Ivan, the Magento Association dialogue and the meetup."
 image: "~/assets/images/blog/2023/Concluding-1-scaled.jpg"
 ---
 

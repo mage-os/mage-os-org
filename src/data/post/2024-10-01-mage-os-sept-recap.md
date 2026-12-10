@@ -4,7 +4,7 @@ publishDate: "2024-10-01T00:00:00.000Z"
 category: "Updates"
 author: "anita-miller"
 draft: false
-excerpt: "- Welcome to our newest partners and members!     - Ricardo Muñoz Zuñiga\_ - community member          - Michiel Gerritsen - professional member - You too can..."
+excerpt: "New members, Fabrizio Balliano as the first Mage-OS release manager, the first live Mage-OS stores, a nearly finished web installer and admin theme progress."
 image: "~/assets/images/blog/2024/mageos_blog_september-2024-update.jpg"
 ---
 

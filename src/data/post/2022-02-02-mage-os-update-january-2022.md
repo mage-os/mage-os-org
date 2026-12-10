@@ -4,7 +4,7 @@ publishDate: "2022-02-02T00:00:00.000Z"
 category: "Updates"
 author: "mage-os-team"
 draft: false
-excerpt: "Dear Magento community members, It has been a while since you last heard from us. Apart from updates on social media and conferences/discussion panels we..."
+excerpt: "Four months after the open letter: the Open Source Task Force with Adobe, a Magento fork, plans for the Mage-OS distribution, Discord and an official entity."
 ---
 
 ## Mage-OS update January 2022

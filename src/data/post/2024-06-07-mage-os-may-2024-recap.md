@@ -4,7 +4,7 @@ publishDate: "2024-06-07T00:00:00.000Z"
 category: "Updates"
 author: "mage-os-team"
 draft: false
-excerpt: "- Welcome and thank you to our newest partners and members:              - ![MDOQ](https://www.mdoq.io/) \\- Gold Partner\_                      “Making the..."
+excerpt: "New partners MDOQ and JH, the member meeting on June 19, 2024, the magento-opensource.com project, a LinkedIn campaign, admin grid work and AI module 0.2.1."
 image: "~/assets/images/blog/2024/mage-os-may-blog.jpg"
 ---
 
