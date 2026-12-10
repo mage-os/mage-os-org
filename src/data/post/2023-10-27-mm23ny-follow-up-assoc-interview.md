@@ -4,7 +4,7 @@ publishDate: "2023-10-27T00:00:00.000Z"
 category: "Events"
 author: "mage-os-team"
 draft: false
-excerpt: "Thank you to all that turned out to Meet Magento 2023 in New York! It was great to connect with so many of you and share in your hopes and dreams. We got a lot..."
+excerpt: "Our answers to the questions we heard at Meet Magento New York 2023, such as why to recommend Mage-OS over Magento and how the two platforms differ today."
 image: "~/assets/images/blog/2023/Merchant-Focused-Content.png"
 ---
 

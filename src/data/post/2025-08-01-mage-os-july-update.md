@@ -4,7 +4,7 @@ publishDate: "2025-08-01T00:00:00.000Z"
 category: "Updates"
 author: "anita-miller"
 draft: false
-excerpt: "Themes, Transitions, and Tactical Wins July has been a pivotal month for Mage-OS, marked by major strides across frontend innovation, developer documentation,..."
+excerpt: "July brought progress on frontend themes, developer documentation, infrastructure planning and ecosystem health, plus a call to host local Mage-OS meetups."
 image: "~/assets/images/blog/2025/mage-os-may-blog-1.jpg"
 ---
 

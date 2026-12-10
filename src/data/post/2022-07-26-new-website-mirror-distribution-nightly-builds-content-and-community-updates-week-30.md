@@ -4,7 +4,7 @@ publishDate: "2022-07-26T00:00:00.000Z"
 category: "Updates"
 author: "mage-os-team"
 draft: false
-excerpt: "Lots is happening, folks! You can find a lot of content beyond the blog now by visiting\_https://mage-os.org! Many thanks to Ryan Hoerr who spent a lot of time..."
+excerpt: "A new mage-os.org website, a stable mirror distribution with 2.3.7-p3 added, nightly builds, Magento Open Source content and community news from week 30."
 ---
 
 Lots is happening, folks!

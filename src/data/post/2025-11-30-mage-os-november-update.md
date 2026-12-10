@@ -4,7 +4,7 @@ publishDate: "2025-11-30T00:00:00.000Z"
 category: "Updates"
 author: "anita-miller"
 draft: false
-excerpt: "November has been an exciting and busy month for the Mage-OS community. Between major announcements, global conferences, and hackathon sessions, there’s a lot..."
+excerpt: "The Hyvä Theme is now open source, an online Mage-OS hackathon on December 14, a call for a release manager, and technical highlights such as PHP 8.4 support."
 image: "~/assets/images/blog/2025/mage-os-may-blog-2.jpg"
 ---
 

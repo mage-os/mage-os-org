@@ -4,7 +4,7 @@ publishDate: "2025-08-01T00:00:00.000Z"
 category: "Updates"
 author: "john-prendergast"
 draft: false
-excerpt: "For years, our agency website was a bit like that old rag rug everyone has—a collection of patches and mismatched pieces that somehow managed to hold together..."
+excerpt: "How an agency replaced its patchwork website with Magento, then went live as the very first Mage-OS store, and found that its extensions just worked."
 image: "~/assets/images/blog/2025/First-Mage-OS-Live-Store-Ever-3-2.png"
 ---
 

@@ -4,7 +4,7 @@ publishDate: "2021-09-14T00:00:00.000Z"
 category: "Updates"
 author: "mage-os-team"
 draft: false
-excerpt: "Dear Magento community, With this open announcement we are letting you know that there will be a community organization driven fork of Magento. The purpose is..."
+excerpt: "An open letter to the Magento community announcing a community-driven fork of Magento, to secure the platform's future for the businesses that rely on it."
 ---
 
 ## Open letter to the Magento Community

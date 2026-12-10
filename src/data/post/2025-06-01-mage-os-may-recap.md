@@ -4,7 +4,7 @@ publishDate: "2025-06-01T00:00:00.000Z"
 category: "Updates"
 author: "anita-miller"
 draft: false
-excerpt: "- Welcome to our newest partners and members!     - Abi Green\_ – professional member          - Ruthger Idema – community member - You too can become a Mage-OS..."
+excerpt: "New members, the General Assembly and board elections on June 18, the Mage-OS booth at Meet Magento UK on June 10, and technical highlights from May."
 image: "~/assets/images/blog/2025/mage-os-may-blog.jpg"
 ---
 

@@ -4,7 +4,7 @@ publishDate: "2023-02-25T00:00:00.000Z"
 category: "eCommerce Insights"
 author: "arron-moss"
 draft: false
-excerpt: "Introducing Zero-Downtime deployments facilitates faster, more frequent deployments As an agency working with Magento since 2009, we are always excited at the..."
+excerpt: "Why zero-downtime deployments are hard with Magento 2, how merchants benefit, and how an agency deploys Magento Open Source and Adobe Commerce without downtime."
 ---
 
 _Introducing Zero-Downtime deployments facilitates faster, more frequent deployments_

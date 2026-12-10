@@ -4,7 +4,7 @@ publishDate: "2022-08-29T00:00:00.000Z"
 category: "Updates"
 author: "mage-os-team"
 draft: false
-excerpt: "We are moving at a quick pace — buckle up for a fresh batch of Mage-OS updates! We reached two milestones during the last week! 🎉🎉 The first step towards an..."
+excerpt: "Two milestones: the Mage-OS Magento mirror repository and the nightly upstream repository are ready, tested as drop-in replacements. Plus association news."
 ---
 
 We are moving at a quick pace — buckle up for a fresh batch of Mage-OS updates!

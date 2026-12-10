@@ -4,7 +4,7 @@ publishDate: "2023-06-02T00:00:00.000Z"
 category: "Updates"
 author: "marek-kubacak"
 draft: false
-excerpt: "Once upon a time, I found myself seeking a new adventure in the world of e-commerce. Having worked extensively with Magento, I was drawn to its flexibility and..."
+excerpt: "Marek on why he joined Mage-OS: its vision of a leaner, more modular Magento, a community that moves the platform forward, and how you can get involved too."
 image: "~/assets/images/blog/2023/Marek.jpg"
 ---
 
