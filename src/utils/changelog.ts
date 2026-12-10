@@ -1,0 +1,79 @@
+import data from '~/data/changelog.json';
+
+/** One change, as written by scripts/refresh-changelog.mjs. */
+export interface ChangelogItem {
+  type: string;
+  title: string;
+  url: string;
+  ref: string | null;
+  module: string | null;
+  author: string | null;
+  authorUrl: string | null;
+  date: string | null;
+  refs: string[];
+  detail: string;
+  impact: string;
+  source: string;
+}
+
+export interface ChangelogRelease {
+  version: string;
+  title: string;
+  date: string | null;
+  kind: string;
+  upstream: string | null;
+  notesUrl: string | null;
+  githubUrl: string | null;
+  tldr: string | null;
+  notices: string[];
+  items: ChangelogItem[];
+}
+
+const changelog = data as { repository: string; releases: ChangelogRelease[] };
+
+/** Change types in display order, with their filter label and row tag. The page styles each tag's colour. */
+export const CHANGE_TYPES = {
+  breaking: { label: 'Breaking', tag: 'breaking' },
+  security: { label: 'Security', tag: 'security' },
+  action: { label: 'Action needed', tag: 'action' },
+  feature: { label: 'Features', tag: 'feature' },
+  change: { label: 'Changes', tag: 'change' },
+  perf: { label: 'Performance', tag: 'perf' },
+  deps: { label: 'Dependencies', tag: 'deps' },
+  fix: { label: 'Fixes', tag: 'fix' },
+  internal: { label: 'Tests & CI', tag: 'tests/ci' },
+} as const;
+
+export type ChangeType = keyof typeof CHANGE_TYPES;
+
+export const CHANGELOG_REPOSITORY = changelog.repository;
+
+/** Releases with at least one change, newest first, after the changes that are not released yet. */
+export const changelogReleases = (): ChangelogRelease[] =>
+  changelog.releases.filter((release) => release.items.length > 0);
+
+export const changeType = (item: ChangelogItem): ChangeType =>
+  item.type in CHANGE_TYPES ? (item.type as ChangeType) : 'fix';
+
+export const formatChangelogDate = (isoDate: string) =>
+  new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }).format(
+    new Date(`${isoDate}T00:00:00Z`)
+  );
+
+/** Turns links to mage-os.org into site-relative links, so they also work on preview deployments. */
+export const sitePath = (url: string) => url.replace(/^https:\/\/mage-os\.org(?=[/#]|$)/, '') || '/';
+
+/** Links "#123", "fixes #12" or "backport of magento/magento2#123" to GitHub. Other references stay text. */
+export function referenceLink(reference: string): string | null {
+  const match = reference.match(/(?:([\w.-]+\/[\w.-]+))?#(\d+)$/);
+  return match ? `https://github.com/${match[1] ?? CHANGELOG_REPOSITORY}/issues/${match[2]}` : null;
+}
+
+/** The link of a row's own reference: the pull request the row links to, otherwise the issue or pull request. */
+export const primaryReferenceLink = (item: ChangelogItem): string | null =>
+  item.ref && item.url.endsWith(`/pull/${item.ref.slice(1)}`) ? item.url : item.ref ? referenceLink(item.ref) : null;
+
+export const escapeHtml = (text: string) => text.replace(/[&<>"']/g, (character) => `&#${character.charCodeAt(0)};`);
+
+/** The whole changelog, for the JSON feed. */
+export const changelogData = changelog;
