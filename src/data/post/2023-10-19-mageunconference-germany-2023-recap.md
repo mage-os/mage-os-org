@@ -4,7 +4,7 @@ publishDate: "2023-10-19T00:00:00.000Z"
 category: "Events"
 author: "mage-os-team"
 draft: false
-excerpt: "Hello Mage-OS community! Last month marked another successful MageUnConference in Cologne, Germany, organized by FireGento e.V., and the energy surrounding..."
+excerpt: "Mage-OS at MageUnConference 2023 in Cologne, organized by FireGento e.V.: positive feedback, new contributors, sessions on contributing and commercialization."
 image: "~/assets/images/blog/2023/Mage_Unconf_DE_2023_Mage_OS-3.png"
 ---
 

@@ -4,7 +4,7 @@ publishDate: "2025-05-14T00:00:00.000Z"
 category: "Updates"
 author: "anita-miller"
 draft: false
-excerpt: "Are you passionate about open-source eCommerce? Do you believe in the power of community-led innovation? Mage-OS is growing — and now is your chance to help..."
+excerpt: "Mage-OS opens candidate applications for four Board of Directors seats and one Business Control Committee seat for the June 2025 election. Apply by May 31."
 image: "~/assets/images/blog/2025/Elections.jpg"
 ---
 

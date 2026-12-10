@@ -4,7 +4,7 @@ publishDate: "2026-04-01T00:00:00.000Z"
 category: "Updates"
 author: "mage-os-team"
 draft: false
-excerpt: "March was a focused and productive month for Mage-OS, marked by the release of versions 2.2 and 2.2.1..."
+excerpt: "Mage-OS 2.2 on Magento Open Source 2.4.8-p4 and the 2.2.1 fixes, Mage-OS 3.0 planned for mid-May, a new Release Manager and website, and new Lab modules."
 image: "~/assets/images/blog/2026/mage-os-march-blog-2.jpg"
 ---
 

@@ -4,7 +4,7 @@ publishDate: "2024-01-10T00:00:00.000Z"
 category: "Updates"
 author: "mage-os-team"
 draft: false
-excerpt: "Below is our Mage-OS recap for December 2023, but first off a Happy New Year to everyone in the Magento ecosystem from all of us at Mage-OS!..."
+excerpt: "New Bronze partner integer_net, Vinai's talk at the Magento Meetup Aachen, the new Magento Women Initiative, and where to find Mage-OS at events in 2024."
 image: "~/assets/images/blog/2024/mageos_blog_december-update.jpg"
 ---
 

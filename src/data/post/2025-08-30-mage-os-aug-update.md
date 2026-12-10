@@ -4,7 +4,7 @@ publishDate: "2025-08-30T00:00:00.000Z"
 category: "Updates"
 author: "mage-os-team"
 draft: false
-excerpt: "Conference season is right around the corner! The first stop is Meet Magento Ukraine on September 4, an excellent chance to connect with fellow Mage-OS..."
+excerpt: "Meet Magento Ukraine on September 4, Mage-OS 1.3.0, archiving the Web Installer and Backup Module, a new Theme Optimization module and plans for Mage-OS 2.0."
 image: "~/assets/images/blog/2025/mage-os-may-blog-2.jpg"
 ---
 

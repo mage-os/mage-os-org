@@ -4,7 +4,7 @@ publishDate: "2024-03-07T00:00:00.000Z"
 category: "Events"
 author: "mage-os-team"
 draft: false
-excerpt: "On February 29th (a leap day), the second member meeting of Mage-OS Nederland took place: Hosted at the beautiful venue of De Rechtbank in the center of..."
+excerpt: "The second Mage-OS Nederland member meeting on February 29, 2024, in Utrecht: board changes, flaws in the election and lessons for other local Mage-OS groups."
 image: "~/assets/images/blog/2024/mage-os-nl.webp"
 ---
 

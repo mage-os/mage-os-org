@@ -4,7 +4,7 @@ publishDate: "2024-03-13T00:00:00.000Z"
 category: "Updates"
 author: "mage-os-team"
 draft: false
-excerpt: "Due to the funds raised from our generous partners and members since we opened membership last September, we're now looking to make our first hire to..."
+excerpt: "Mage-OS is making its first hire, a remote, part-time Project Manager / Chief of Staff for up to €12,000 a year at 8-16 hours a week. Apply by March 22, 2024."
 image: "~/assets/images/blog/2024/Going-beyond-the-Mirror-–-Mage-OS-Nightlies.png"
 ---
 

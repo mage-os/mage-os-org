@@ -4,7 +4,7 @@ publishDate: "2023-03-16T00:00:00.000Z"
 category: "Updates"
 author: "john-hughes"
 draft: false
-excerpt: "We're excited to announce the launch of the brand new Mage-OS website, which brings a fresh new design, more content on Mage-OS itself, and, even more..."
+excerpt: "John Hughes announces the new Mage-OS website, built on WordPress, with merchant content on Magento Open Source, case studies, community pages, and plans ahead."
 image: "~/assets/images/blog/2023/New-Mage-OS-Website.png"
 ---
 

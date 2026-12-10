@@ -4,7 +4,7 @@ publishDate: "2024-03-06T00:00:00.000Z"
 category: "Updates"
 author: "mage-os-team"
 draft: false
-excerpt: "- Welcome to our newest partners and members!               - Partners              - Silver Partners           ..."
+excerpt: "New Silver partners Inchoo and Mollie, the Mage-OS Nederland member meeting, a German-language podcast, admin theme testing and an updated events page."
 image: "~/assets/images/blog/2024/mageos_blog_february-2024.jpg"
 ---
 

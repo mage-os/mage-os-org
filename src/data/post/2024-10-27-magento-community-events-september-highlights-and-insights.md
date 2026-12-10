@@ -4,7 +4,7 @@ publishDate: "2024-10-27T00:00:00.000Z"
 category: "Events"
 author: "anita-miller"
 draft: false
-excerpt: "The Magento community has had an exciting month filled with key events that showcased innovation, collaboration, and the drive to keep Magento Open Source at..."
+excerpt: "Recaps of Meet Magento Poland, Meet Magento NYC, MageTitans Groningen and Magentiamo Day 2024: the future of Magento Open Source, MageWire 3 and a Mage-OS talk."
 image: "~/assets/images/blog/2024/1727946724462.jpg"
 ---
 

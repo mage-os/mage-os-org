@@ -4,7 +4,7 @@ publishDate: "2023-12-06T00:00:00.000Z"
 category: "Updates"
 author: "mage-os-team"
 draft: false
-excerpt: "We hope that everyone in the Community had a successful Black Friday and Cyber Monday. In the meantime, while it might already be snowing in your part of the..."
+excerpt: "Membership opens with the first partners, a Meet Magento Netherlands recap, how Mage-OS and the Magento Association divide their roles, and upcoming meetups."
 image: "~/assets/images/blog/2023/mageos_blog_november-update.jpg"
 ---
 

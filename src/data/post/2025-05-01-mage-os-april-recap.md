@@ -4,7 +4,7 @@ publishDate: "2025-05-01T00:00:00.000Z"
 category: "Updates"
 author: "anita-miller"
 draft: false
-excerpt: "- Welcome to our newest partners and members!     - Melinda Humphrey\_ – professional member          - Webcode\_ – community member          - Cainan Senra –..."
+excerpt: "New members, June 2025 board election applications, Mage-OS 1.1.0 and 1.1.1, criteria for graduating Lab modules, DeepWiki docs and a semantic versioning RFC."
 image: "~/assets/images/blog/2025/mage-os-may-blog.jpg"
 ---
 

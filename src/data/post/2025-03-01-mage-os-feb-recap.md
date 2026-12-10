@@ -4,7 +4,7 @@ publishDate: "2025-03-01T00:00:00.000Z"
 category: "Updates"
 author: "anita-miller"
 draft: false
-excerpt: "MageOS is evolving into a tech incubator, focusing on innovation and making development easier for the community. This shift aims to encourage research,..."
+excerpt: "Mage-OS 1.0.6, Mage2TV videos coming free to YouTube, a GrapesJS page builder proposal, the OpenTofu migration, and reservations grid and AI module progress."
 image: "~/assets/images/blog/2025/mageos_blog_february-2024.jpg"
 ---
 

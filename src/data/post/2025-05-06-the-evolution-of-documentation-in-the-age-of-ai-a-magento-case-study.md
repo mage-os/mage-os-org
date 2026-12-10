@@ -4,7 +4,7 @@ publishDate: "2025-05-06T00:00:00.000Z"
 category: "Initiatives"
 author: "anita-miller"
 draft: false
-excerpt: "David Lambauer and run\\as\\root: Innovating Magento Documentation with AI In the ever-evolving world of e-commerce, documentation remains a critical but often..."
+excerpt: "David Lambauer of run_as_root on how he built AI-generated Magento developer docs for Mage-OS with GPT-3.5 and Markdown, the challenges and what comes next."
 tags:
   - "Updates"
 image: "~/assets/images/blog/2025/Untitled.png"

@@ -4,7 +4,7 @@ publishDate: "2023-02-25T00:00:00.000Z"
 category: "eCommerce Insights"
 author: "arron-moss"
 draft: false
-excerpt: "Simple ways to streamline operations and reduce costs In almost 15 years of working with Magento we have taken on many projects from other agencies large and..."
+excerpt: "Arron Moss on why Magento merchants should own their extension licenses, accounts and Composer keys instead of their agency, with tips for buying extensions."
 ---
 
 _Simple ways to streamline operations and reduce costs_

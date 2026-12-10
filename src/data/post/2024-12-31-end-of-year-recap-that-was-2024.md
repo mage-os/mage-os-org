@@ -4,7 +4,7 @@ publishDate: "2024-12-31T00:00:00.000Z"
 category: "Updates"
 author: "anita-miller"
 draft: false
-excerpt: "Looking Back on an Awesome Year with Mage-OS – Happy New Year! As 2024 wraps up, we want to take a moment to celebrate everything we’ve accomplished together..."
+excerpt: "Mage-OS in 2024: async events, the first hire, Mage-OS 1.0.5, Fabrizio joining the team, the Italian community, and joint work with the Magento Association."
 image: "~/assets/images/blog/2024/mageos_blog_december-2024-update.jpg"
 ---
 

@@ -4,7 +4,7 @@ publishDate: "2026-01-01T00:00:00.000Z"
 category: "Updates"
 author: "anita-miller"
 draft: false
-excerpt: "As 2025 draws to a close, it’s time to reflect on a remarkable year for Mage-OS. From major software releases to community expansion and strengthened..."
+excerpt: "Mage-OS in 2025: a new admin theme, releases 1.2, 1.3 and 2.0, the second General Assembly, Meet Magento events, the first online hackathon and plans for 2026."
 image: "~/assets/images/blog/2026/ChatGPT-Image-Jan-1-2026-04_48_05-PM.png"
 ---
 

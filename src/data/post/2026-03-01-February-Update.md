@@ -4,7 +4,7 @@ publishDate: "2026-03-01T00:00:00.000Z"
 category: "Updates"
 author: "mage-os-team"
 draft: false
-excerpt: "February was an active month for Mage-OS, with important progress in development, testing, infrastructure, and community collaboration..."
+excerpt: "Marcel Martinez joins as Release Manager, plus a new static website, the second hackathon on February 13, Playwright tests and a Codespaces dev container."
 image: "~/assets/images/blog/2026/mageos_blog_feb-2025-update.jpg"
 ---
 

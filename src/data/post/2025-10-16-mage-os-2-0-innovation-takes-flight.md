@@ -4,7 +4,7 @@ publishDate: "2025-10-16T00:00:00.000Z"
 category: "Releases"
 author: "fabrizio-balliano"
 draft: false
-excerpt: "We are excited to announce the release of Mage-OS Distribution 2.0, a major milestone that shows the power of community-driven innovation. This release..."
+excerpt: "Mage-OS 2.0 is built on Magento Open Source 2.4.8-p3 and bundles modules for PCI DSS 4.0, AI translation, meta robots tags, Page Builder and faster navigation."
 tags:
   - "Updates"
 image: "~/assets/images/blog/2025/mage-os-2.0-scaled.png"

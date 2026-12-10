@@ -4,7 +4,7 @@ publishDate: "2026-01-25T00:00:00.000Z"
 category: "Updates"
 author: "ruggero-landolina"
 draft: false
-excerpt: "For more than fifteen years, Magento has stood as one of the most solid, flexible, and complete e-commerce platforms in the world. Thousands of merchants,..."
+excerpt: "Ruggero Landolina on Mage-OS as the natural evolution of Magento Open Source: full compatibility, an active community, a free license and a long-term vision."
 image: "~/assets/images/blog/2026/ChatGPT-Image-25.-Jan.-2026-09_36_59.png"
 ---
 
