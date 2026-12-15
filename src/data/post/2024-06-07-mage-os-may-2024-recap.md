@@ -12,13 +12,13 @@ image: "~/assets/images/blog/2024/mage-os-may-blog.jpg"
 
 - Welcome and thank you to our newest partners and members:  
       
-    - [![](~/assets/images/blog/2024/AD_4nXeeXBpyvOiAOe1LwJF4g2z0eJjAK7xDPC6gcAWQXLbbleS3TJ-o6t01R4FxsrMgQnRS1-cawh13GLAl4JOpnBCpcD6I4YTVHOsCo-owUA9HPZAeisFx2IUaLfjUo6ZlBtRXyzkjjZEh3j_h7xLJFmZoOlmj)**MDOQ**](https://www.mdoq.io/) **\- Gold Partner**   
+    - [<span class="partner-logo" aria-hidden="true">![MDOQ logo](~/assets/images/blog/2024/mdoq.png)</span> **MDOQ**](https://www.mdoq.io/) **\- Gold Partner**
           
         _“Making the decision to sponsor Mage-OS and become a gold partner was the easiest decision we've made. We are very excited for the future of the Magento platform.” - Aaron Moss_  
           
         
     
-    - [![](~/assets/images/blog/2024/AD_4nXe-vVh6lk23DqM5phFYKZeV8_MOf8qPHSycbtSopKigOkv_bHukBuduZKqMsYNBSXWDxiBitmmOSqpJfWcevbn6OFcOaRnYiT3hZ-ZN6RPSyihKt9bYG0Xo1eAafuFzPjnt89g_Y0NGwqDPmHy3XT8XAIVH)**JH**](https://wearejh.com/) **- Bronze Partner**  
+    - [<span class="partner-logo" aria-hidden="true">![JH logo](~/assets/images/blog/2024/jh.png)</span> **JH**](https://wearejh.com/) **- Bronze Partner**
           
         _“JH consistently embraces innovation and supports open-source projects. Mage-OS exemplifies this by improving often overlooked areas of Magento. We are committed to backing Mage-OS both financially and with our time, recognizing that a strong community, like the one around Mage-OS and the Magento Association, is essential for a great platform.” - Jamie Huskisson_  
           

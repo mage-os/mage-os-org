@@ -30,7 +30,7 @@ For more details, read our [full announcement](/releases/2023-10-09-introducing-
 
 In [last month's update](/updates/2023-09-30-september-2023-update), we announced the soft launch of our membership offering, which has already raised over €8,000 in our first month. A big thank you to all our initial backers.
 
-![](~/assets/images/blog/2023/Open-Collective-Initial-Backers-1024x576.png)
+![Mage-OS membership and partnership tiers above the first backers on Open Collective](~/assets/images/blog/2023/Open-Collective-Initial-Backers-1024x576.png)
 
 When we launched, we supported credit/debit card payments only, but we’ve now added bank transfer/direct bank payment offerings to aid larger contributions, plus reduce the fees paid (i.e. ensuring more of your contribution money goes to Mage-OS).
 
@@ -70,7 +70,7 @@ If you want to learn more, then see our [recap article](/events/2023-10-31-meet-
 
 ### Magento Events Listing and Recaps
 
-![](~/assets/images/blog/2023/Event-page-Mage-OS.png)
+![The Mage-OS events calendar with conference dates, registration links and recaps](~/assets/images/blog/2023/Event-page-Mage-OS.png)
 
 Events are an essential part of our community. As such, we feel it is important to provide the go-to place to find all the upcoming Magento events happening around the world. Check out our [Magento events calendar page](/events), which is run manually by Mage-OS volunteers and enriched with recaps after each event. Plus, look out for a refreshed events page/system coming soon!
 
@@ -104,7 +104,7 @@ Finally, if you’re looking to wear Mage-OS, we have lots of options for you to
 
 - AU: [https://mage-os.myspreadshop.com.au/](https://mage-os.myspreadshop.com.au/)
 
-![](~/assets/images/blog/2023/Mage-OS-Swag-Shop-1024x765.png)
+![The Mage-OS shop showing T-shirts, hoodies and a drawstring bag with the project logo](~/assets/images/blog/2023/Mage-OS-Swag-Shop-1024x765.png)
 
 Until next time! The Mage-OS team.
 

@@ -8,7 +8,7 @@ excerpt: "Mage-OS will be at Meet Commerce Spain in Madrid on December 13 with a
 image: "~/assets/images/blog/2022/Meet-you-soon-in-Madrid.png"
 ---
 
-![](~/assets/images/blog/2022/2022-12-02-meetcommerce-mage-os-talk-bannner-1024x628.jpeg)
+![Vinai Kopp’s Meet Commerce Madrid talk, “Mage-OS – Fork it, Own it, Grow it, Better!”](~/assets/images/blog/2022/2022-12-02-meetcommerce-mage-os-talk-bannner-1024x628.jpeg)
 
 [Meet Commerce Spain](https://meetcommerce.es/) is taking place on Tuesday 13th December, in Madrid, Spain.
 
@@ -51,7 +51,7 @@ As a nice thank-you gift, Interactiv4 has offered free tickets to individuals wh
 [Join our Mage-OS Discord](https://discord.gg/9xHBTTpa) to find and connect with other attendees!  
   
 
-![](~/assets/images/blog/2022/2022-12-02-meetcommerce-mageos-2-1024x765.jpeg)
+![Community members showing off their Mage-OS button badges](~/assets/images/blog/2022/2022-12-02-meetcommerce-mageos-2-1024x765.jpeg)
 
 ## Meet Commerce Spain: what else is different?
 

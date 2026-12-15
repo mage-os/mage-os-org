@@ -38,7 +38,7 @@ With increased collaboration with Magento Association and Adobe, we’ve decided
     
 
 - Welcome to our newest partners and members!
-    - ![](~/assets/images/blog/2024/bmzp9Jikgw8UwTjavHZqKegl9I6NjBW_otnJnsJ9P4o2PdMkG9hdIHONZCbQzipe-K9WO0qzsCSE1nt-BXmu72hyFFAIOg2sMfcQjwBw9oHsqSKPCwrU4GzDeWo-QhiZmgnIjrWFlhRT9roqdf8efsk)  
+    - <span class="partner-logo">![basecom logo](~/assets/images/blog/2024/basecom.svg)</span>
         basecom GmbH & Co. KG - Bronze Partner  
         
     

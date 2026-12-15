@@ -19,11 +19,11 @@ image: "~/assets/images/blog/2024/mageos_blog_february-2024.jpg"
     - Silver Partners  
         
 
-![](~/assets/images/blog/2024/park6zmDsn3SdGG2ACVhUCMSfDUd67A7pxzEhfKWicRwhgmxxSbMBkDnPfgFrgP4EP3zXSMMM9YHRGomC8nc7XZ8ORR9nnb4h6J9-2s7EKNyQvymr8DoKiRahjq4eydAHLiGS-RLywdlpkX1Gj85tfs)  
+<span class="partner-logo">![Inchoo logo](~/assets/images/blog/2024/inchoo.png)</span>
   
 **[Inchoo](https://inchoo.net/)**
 
-![](~/assets/images/blog/2024/-l0ORj_yLRs2pyRNMyDDKAZN3_LgMigF4RpBocrKtwYh_aNDtoL4jNrt2yAHW0XAxW2GCUOhJUoowig6HWZYiGGiz6yASp6PMmIv4XMVnXM-PqawppqgtHkujJufeX864faBNMpVThFop58NkVmaBR0)  
+<span class="partner-logo">![Mollie logo](~/assets/images/blog/2024/mollie.png)</span>
   
 **[Mollie](https://www.mollie.com/)**
 
@@ -88,7 +88,7 @@ image: "~/assets/images/blog/2024/mageos_blog_february-2024.jpg"
 
 ## Opportunities
 
-![](~/assets/images/blog/2024/image.png)
+![Mage-OS admin theme preview with the Content menu open beside the orders chart](~/assets/images/blog/2024/image.png)
 
 - If you want to participate in admin theme UAT testing, please fill out this form by March 8: [https://forms.gle/wdTi5X2xhZXVtjqc9  
     ](https://forms.gle/wdTi5X2xhZXVtjqc9)  

@@ -27,7 +27,7 @@ The sold-out edition radiated energy, innovation, and community spirit. From vis
 
 Check out the [official LinkedIn page](https://www.linkedin.com/posts/meet-magento-france_magento-ecommerce-adobecommerce-activity-7310367386577088512-jYNS/?utm_source=social_share_send&utm_medium=member_desktop_web&rcm=ACoAABUaYtIBKBOe9-aESwhKh4_njhnvo98UZxQ) for Meet Magento France for updates, highlights, and community insights!
 
-[![](~/assets/images/blog/2025/1742923840841-1024x683.jpg)](https://www.linkedin.com/posts/meet-magento-france_magento-ecommerce-adobecommerce-activity-7310367386577088512-jYNS?utm_source=social_share_send&utm_medium=member_desktop_web&rcm=ACoAABUaYtIBKBOe9-aESwhKh4_njhnvo98UZxQ)
+[![Meet Magento France attendees behind the illuminated MM25FR sign in Paris](~/assets/images/blog/2025/1742923840841-1024x683.jpg)](https://www.linkedin.com/posts/meet-magento-france_magento-ecommerce-adobecommerce-activity-7310367386577088512-jYNS?utm_source=social_share_send&utm_medium=member_desktop_web&rcm=ACoAABUaYtIBKBOe9-aESwhKh4_njhnvo98UZxQ)
 
 ### Tech Updates
 

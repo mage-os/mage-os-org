@@ -34,7 +34,7 @@ Earlier in 2023, [Mage-OS NL was founded](https://nl.mage-os.org/nl/vereniging) 
 
 In the same way, MMNL was put together. Not necessarily by Mage-OS Nederland though. The new association's task is to facilitate the community, to bring together people, to inform people on the state of the ecosystem. However, we decided that it would be better if the association would be more about governing instead of doing the actual thing.
 
-![](~/assets/images/blog/2023/team-2-1024x683.jpg)
+![The Meet Magento Netherlands organizing team on stage in Amsterdam](~/assets/images/blog/2023/team-2-1024x683.jpg)
 
 With that, two board members - Core and Sanne - stepped up to organize MMNL and the rest of the board mainly took on a supporting role. Core and Sanne assembled a group of ten volunteers and with that the MMNL team became a real thing.
 
@@ -66,7 +66,7 @@ All in all, I'm so happy that we actually reached two very important social goal
 
 ## Carried by the Dutch Magento community
 
-![](~/assets/images/blog/2023/Jisse-1024x811.jpg)
+![Jisse Reitsma addressing the audience at Meet Magento Netherlands 2023](~/assets/images/blog/2023/Jisse-1024x811.jpg)
 
 Oh and we organized a Meet Magento. And not \*we\* as in a small group of people. But \*we\* as in a large group of Magento fans: The board of seven. The Meet Magento NL team of ten. But also a large group of sponsors that stood up as one to make sure the event was financially doable (with the association having zero budget to begin with). And a group of speakers. And a group of people listening to speakers. The event really brought everyone together.
 
@@ -120,7 +120,7 @@ For more fun pictures taken across the Community, use the hashtag #MM23NL on [Li
 
 We were delighted to come together as the whole Magento ecosystem. Mathias Schreiber from the Magento Association joined us for the whole day including a speaking session sharing all the latest updates on his end. Thank you to Dewi Wassenaar from Adobe for coming and supporting us as a local. Vinai Kopp also shared updates about Mage-OS, the international organization, in his closing remarks, highlighting how we need to all collaborate with Adobe and the Magento Association. Stay tuned on that one!
 
-![](~/assets/images/blog/2023/mv-1024x815.jpg)
+![Two Meet Magento Netherlands attendees giving a thumbs-up for a selfie](~/assets/images/blog/2023/mv-1024x815.jpg)
 
 ## What is next?
 

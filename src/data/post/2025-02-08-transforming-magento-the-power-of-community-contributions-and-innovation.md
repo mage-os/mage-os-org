@@ -66,7 +66,7 @@ The module was created by [**Samuele Martini**](https://www.linkedin.com/in/samu
 
 ## **About the Developers**
 
-![](~/assets/images/blog/2025/AD_4nXc3l9wjH95o8Nah8a5dR7ZF33NlgfoJroZN-7IrOxBdipcTs5RsIAt2LU5hdqHN0RJAmZQpvMIVxHrtbmxKXrvWlWwxU9Joo-QItqsE0ErUKsSFflay3kNx_PECYOIICAAJH-ch.png)
+![Samuele Martini and Davide Lunardon sharing pizza](~/assets/images/blog/2025/AD_4nXc3l9wjH95o8Nah8a5dR7ZF33NlgfoJroZN-7IrOxBdipcTs5RsIAt2LU5hdqHN0RJAmZQpvMIVxHrtbmxKXrvWlWwxU9Joo-QItqsE0ErUKsSFflay3kNx_PECYOIICAAJH-ch.png)
 
 Samuele, a developer from Treviso, Italy, has a diverse academic background in statistics, business management, and computer science. After earning his degree from the University of Padua in 2011, he built his career across multiple web agencies, progressing from developer to technical director. In 2025, he decided to start his own business, collaborating with Davide, a longtime friend and former colleague.
 

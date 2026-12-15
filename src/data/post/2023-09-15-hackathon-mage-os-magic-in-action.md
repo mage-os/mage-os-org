@@ -50,7 +50,7 @@ We had lovely dinner in a Würzburg biergarten. Laughs, food, and good memories.
 
 <figure>
 
-![](~/assets/images/blog/2023/team-1-1024x768.jpg)
+![Mage-OS contributors working side by side on laptops at the Würzburg hackathon](~/assets/images/blog/2023/team-1-1024x768.jpg)
 
 <figcaption>
 
@@ -62,7 +62,7 @@ Go Team
 
 <figure>
 
-![](~/assets/images/blog/2023/Bonding-1-1024x768.jpg)
+![Hackathon participants sharing a long outdoor table at a Würzburg beer garden](~/assets/images/blog/2023/Bonding-1-1024x768.jpg)
 
 <figcaption>
 
@@ -74,7 +74,7 @@ Mage-OS bonding
 
 <figure>
 
-![](~/assets/images/blog/2023/Hackathon-1-1-1024x768.jpg)
+![Group selfie of the hackathon team at the run_as_root office in Würzburg](~/assets/images/blog/2023/Hackathon-1-1-1024x768.jpg)
 
 <figcaption>
 
@@ -86,7 +86,7 @@ Ready for action
 
 <figure>
 
-![](~/assets/images/blog/2023/Coffee-tutorial-1-1024x768.jpg)
+![A hackathon participant demonstrating how to use the espresso machine in Würzburg](~/assets/images/blog/2023/Coffee-tutorial-1-1024x768.jpg)
 
 <figcaption>
 
