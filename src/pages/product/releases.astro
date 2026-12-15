@@ -15,11 +15,13 @@ const releasePosts = await findReleasePosts();
 const latestRelease = releasePosts.length > 0 ? releasePosts[0] : null;
 
 // The upgrade steps name the exact latest release: require-commerce warns about version ranges.
-const { mageosVersion: latestVersion } = await getLatestSpecs();
+const { mageosVersion: latestVersion, magentoBase } = await getLatestSpecs();
 
 const metadata = {
-  title: 'Releases',
-  description: 'Download the latest Mage-OS release and view the complete version history with release notes.',
+  title: 'Mage-OS Releases and Migration from Magento Open Source',
+  ignoreTitleTemplate: true,
+  description:
+    'Find the latest Mage-OS release and the Magento Open Source version it builds on. Browse release notes and learn how to install or upgrade your store.',
   openGraph: {
     images: [{ url: '/og/page/releases.png', width: 1200, height: 630 }],
   },
@@ -47,6 +49,15 @@ const metadata = {
             <time datetime={String(latestRelease.publishDate)}>
               Released {getFormattedDate(latestRelease.publishDate)}
             </time>
+            {latestRelease.title.includes(latestVersion) && (
+              <span class="block sm:inline">
+                <span class="hidden sm:inline" aria-hidden="true">
+                  {' '}
+                  ·{' '}
+                </span>
+                Built on Magento Open Source {magentoBase}
+              </span>
+            )}
           </div>
           {latestRelease.excerpt && <p class="mt-4 text-muted dark:text-slate-300">{latestRelease.excerpt}</p>}
           <a
