@@ -35,7 +35,7 @@ The official Mage-OS website built with Astro, featuring a product-focused desig
 
 | Component | Choice | Purpose |
 |-----------|--------|---------|
-| Framework | [Astro 5.x](https://astro.build/) | Static site generation with component islands |
+| Framework | [Astro 7.x](https://astro.build/) | Static site generation with component islands |
 | Base Theme | AstroWind | Production-ready Astro template |
 | Styling | [Tailwind CSS](https://tailwindcss.com/) | Utility-first CSS with dark mode support |
 | CMS | [Sveltia CMS](https://github.com/sveltia/sveltia-cms) | Git-based CMS with GitHub backend |
@@ -45,8 +45,8 @@ The official Mage-OS website built with Astro, featuring a product-focused desig
 
 ### Prerequisites
 
-- [Node.js](https://nodejs.org/) (v18.17.1+, v20.3.0+, or v21.0.0+)
-- npm or yarn package manager
+- [Node.js](https://nodejs.org/) 22.23.4 or newer. Use the version in `.node-version` to match CI.
+- npm
 
 ### Installation
 
@@ -58,7 +58,7 @@ The official Mage-OS website built with Astro, featuring a product-focused desig
 
 2. Install dependencies:
    ```bash
-   npm install
+   npm ci
    ```
 
 3. Start the development server:
@@ -90,8 +90,7 @@ mage-os.org/
 │   │   ├── ui/          # UI primitives
 │   │   ├── widgets/     # Page section widgets
 │   │   └── Logo.astro   # Site logo
-│   ├── content/
-│   │   └── config.ts    # Content collection schemas
+│   ├── content.config.ts # Content collection schemas
 │   ├── data/
 │   │   ├── post/        # Blog posts (Markdown/MDX)
 │   │   ├── events/      # Event entries (Markdown)
@@ -116,8 +115,8 @@ mage-os.org/
 
 | Collection | Schema Location | Data Location | Purpose |
 |------------|-----------------|---------------|---------|
-| Blog Posts | `src/content/config.ts` | `src/data/post/` | News, updates, announcements |
-| Events | `src/content/config.ts` | `src/data/events/` | Community events and meetups |
+| Blog Posts | `src/content.config.ts` | `src/data/post/` | News, updates, announcements |
+| Events | `src/content.config.ts` | `src/data/events/` | Community events and meetups |
 
 ### Sveltia CMS
 
@@ -251,11 +250,11 @@ Customize appearance in:
 
 ## Commands
 
-Run all commands from the `astro/` directory:
+Run all commands from the repository root.
 
 | Command | Action |
 |---------|--------|
-| `npm install` | Install dependencies |
+| `npm ci` | Install dependencies from the lockfile |
 | `npm run dev` | Start dev server at `localhost:4321` |
 | `npm run build` | Build production site to `./dist/` |
 | `npm run preview` | Preview production build locally |
@@ -289,9 +288,9 @@ Cloudflare Pages is the recommended hosting platform, providing edge deployment,
 |---------|-------|
 | Build command | `npm run build` |
 | Build output directory | `dist` |
-| Root directory | `astro` |
+| Root directory | Repository root |
 
-5. Add environment variable: `NODE_VERSION` = `20`
+5. Let Pages read `.node-version` from the repository root. Remove any older `NODE_VERSION` override from both production and preview settings.
 6. Click **Save and Deploy**
 
 #### Preview Deployments
@@ -425,7 +424,7 @@ All writing must comply with the [Mage-OS Code of Conduct](https://mage-os.org/c
 | Navigation | `src/navigation.ts` |
 | Homepage | `src/pages/index.astro` |
 | CMS config | `public/admin/config.yml` |
-| Content schemas | `src/content/config.ts` |
+| Content schemas | `src/content.config.ts` |
 | Logo | `src/components/Logo.astro` |
 | Homepage data | `src/data/homepage/*.yaml` |
 | Partners data | `src/data/partners.yaml` |

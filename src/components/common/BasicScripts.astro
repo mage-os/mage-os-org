@@ -3,12 +3,6 @@ import { UI } from 'astrowind:config';
 ---
 
 <script is:inline define:vars={{ defaultTheme: UI.theme }}>
-  if (window.basic_script) {
-    return;
-  }
-
-  window.basic_script = true;
-
   function applyTheme(theme) {
     if (theme === 'dark') {
       document.documentElement.classList.add('dark');
@@ -29,7 +23,6 @@ import { UI } from 'astrowind:config';
       applyTheme('light');
     }
   };
-  initTheme();
 
   function attachEvent(selector, event, fn) {
     const matches = typeof selector === 'string' ? document.querySelectorAll(selector) : selector;
@@ -41,9 +34,6 @@ import { UI } from 'astrowind:config';
   }
 
   const onLoad = function () {
-    let lastKnownScrollPosition = window.scrollY;
-    let ticking = true;
-
     // Add copy buttons to code blocks
     document.querySelectorAll('pre.astro-code').forEach((pre) => {
       // Skip if already wrapped
@@ -176,7 +166,11 @@ import { UI } from 'astrowind:config';
       newlink.href = href;
       newlink.click();
     });
+  };
 
+  function watchHeader() {
+    let lastKnownScrollPosition = window.scrollY;
+    let ticking = false;
     const screenSize = window.matchMedia('(max-width: 1023px)');
     screenSize.addEventListener('change', function () {
       const toggleBtn = document.querySelector('[data-aw-toggle-menu]');
@@ -200,7 +194,10 @@ import { UI } from 'astrowind:config';
       }
       ticking = false;
     }
-    applyHeaderStylesOnScroll();
+    document.addEventListener('astro:page-load', () => {
+      lastKnownScrollPosition = window.scrollY;
+      applyHeaderStylesOnScroll();
+    });
 
     attachEvent([document], 'scroll', function () {
       lastKnownScrollPosition = window.scrollY;
@@ -212,7 +209,8 @@ import { UI } from 'astrowind:config';
         ticking = true;
       }
     });
-  };
+  }
+
   const onPageShow = function () {
     document.documentElement.classList.add('motion-safe:scroll-smooth');
     const elem = document.querySelector('[data-aw-toggle-menu]');
@@ -225,12 +223,14 @@ import { UI } from 'astrowind:config';
     document.querySelector('#header nav')?.classList.add('hidden');
   };
 
-  window.onload = onLoad;
-  window.onpageshow = onPageShow;
-
-  document.addEventListener('astro:after-swap', () => {
-    initTheme();
-    onLoad();
-    onPageShow();
-  });
+  if (!window.basic_script) {
+    window.basic_script = true;
+    watchHeader();
+    window.addEventListener('pageshow', onPageShow);
+    document.addEventListener('astro:after-swap', initTheme);
+    document.addEventListener('astro:page-load', () => {
+      onLoad();
+      onPageShow();
+    });
+  }
 </script>
