@@ -5,6 +5,7 @@ import Layout from '~/layouts/PageLayout.astro';
 import PageHero from '~/components/widgets/PageHero.astro';
 import LabProjectCard from '~/components/widgets/LabProjectCard.astro';
 import catalogue from '~/data/lab-modules.json';
+import { bundledVersion } from '~/data/lab-guides';
 
 const metadata = {
   title: 'Mage-OS Lab - the eCommerce innovation hub',
@@ -68,9 +69,14 @@ const formatDate = (value: string) =>
 <Layout metadata={metadata}>
   <PageHero tagline="Innovation" variant="default">
     <Fragment slot="title">Mage-OS Lab</Fragment>
-    <Fragment slot="subtitle"
-      >Community-built modules and tools, from early Lab ideas to projects that have graduated into Mage-OS.</Fragment
-    >
+    <Fragment slot="subtitle">
+      Explore community-built modules and tools, from early Lab ideas to graduated projects.
+      <a
+        href="https://devdocs.mage-os.org/docs/main/mage-os-module-quick-reference"
+        class="font-semibold text-teal-700 underline underline-offset-2 hover:no-underline dark:text-teal-300"
+        >See what’s included in Mage-OS {bundledVersion}</a
+      >.
+    </Fragment>
   </PageHero>
 
   <div
@@ -468,7 +474,10 @@ const formatDate = (value: string) =>
           <span class="text-sm font-semibold text-muted dark:text-slate-400" data-dialog-score></span>
         </div>
 
-        <p class="text-base leading-7 text-gray-700 dark:text-slate-300" data-dialog-summary></p>
+        <div>
+          <p class="text-base leading-7 text-gray-700 dark:text-slate-300" data-dialog-summary></p>
+          <div data-dialog-guide></div>
+        </div>
 
         <div>
           <h3 class="flex items-center gap-2 font-bold">
@@ -490,7 +499,7 @@ const formatDate = (value: string) =>
 
         <div>
           <div class="mb-2 flex items-center justify-between gap-3">
-            <h3 class="font-bold">Install or get started</h3>
+            <h3 class="font-bold" data-dialog-install-heading>Install or get started</h3>
             <button type="button" class="text-sm font-bold text-primary hover:underline" data-copy-install>Copy</button>
           </div>
           <pre
@@ -943,7 +952,16 @@ const formatDate = (value: string) =>
       showFavouriteToast(added ? `${title} added to favourites` : `${title} removed from favourites`);
     };
 
-    const openDialog = (module: LabModule) => {
+    const openDialog = (card: HTMLElement) => {
+      if (!card.dataset.module) return;
+      const module = JSON.parse(card.dataset.module) as LabModule;
+      const guide = card.querySelector('[data-module-guide]');
+      dialog.querySelector('[data-dialog-guide]')?.replaceChildren(...(guide ? [guide.cloneNode(true)] : []));
+      setText(
+        dialog,
+        '[data-dialog-install-heading]',
+        guide?.querySelector('[data-bundled]') ? 'Install separately if missing' : 'Install or get started'
+      );
       activeDialogModule = module;
       dialogScroll.scrollTop = 0;
       setText(dialog, '[data-dialog-category]', module.category);
@@ -1069,9 +1087,7 @@ const formatDate = (value: string) =>
     for (const card of cards) {
       const quickView = card.querySelector<HTMLButtonElement>('[data-quick-view]');
       const favourite = card.querySelector<HTMLButtonElement>('[data-favourite-toggle]');
-      quickView?.addEventListener('click', () => {
-        if (card.dataset.module) openDialog(JSON.parse(card.dataset.module) as LabModule);
-      });
+      quickView?.addEventListener('click', () => openDialog(card));
       favourite?.addEventListener('click', () =>
         toggleFavourite(card.dataset.slug ?? '', card.dataset.title ?? 'Project')
       );
@@ -1191,7 +1207,7 @@ const formatDate = (value: string) =>
     applyFilters();
     const requestedProject = parameters.get('project');
     const requestedCard = requestedProject ? cards.find((card) => card.dataset.slug === requestedProject) : undefined;
-    if (requestedCard?.dataset.module) openDialog(JSON.parse(requestedCard.dataset.module) as LabModule);
+    if (requestedCard) openDialog(requestedCard);
   }
 
   document.addEventListener('astro:page-load', initLabsPage);
