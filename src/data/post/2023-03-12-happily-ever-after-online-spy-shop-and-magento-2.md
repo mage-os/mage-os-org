@@ -10,7 +10,7 @@ image: "~/assets/images/blog/2023/OnlineSpyShop.png"
 
 Hollywood love stories usually start with some ups and downs in a relationship and then a big showdown – preferably with a great sunset as a backdrop. True love stories are often much simpler: You find the perfect match and stay together. In the case of Magento 2 and [Online Spy Shop](https://www.onlinespyshop.co.uk/), a UK-based company offering surveillance equipment for companies, governments and individuals, one can certainly speak of true love.
 
-![](~/assets/images/blog/2023/OnlineSpyShop.png)
+![The Online Spy Shop storefront open on a laptop](~/assets/images/blog/2023/OnlineSpyShop.png)
 
 ## How it began
 

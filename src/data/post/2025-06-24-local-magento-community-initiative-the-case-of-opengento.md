@@ -26,7 +26,7 @@ Since the first Opengento event, which took place in 2015 in Toulouse, seven oth
 
 To put it briefly, Opengento is an association that publishes POCs & modules during its hackathons (our famous Opengento weekends) in order to support innovation within the e-commerce developer community.
 
-![](~/assets/images/blog/2025/Opengento-weekend-1024x576.jpeg)
+![Opengento weekend participants gathered around a long table for dinner](~/assets/images/blog/2025/Opengento-weekend-1024x576.jpeg)
 
 # Who is Opengento 
 
@@ -53,7 +53,7 @@ Their mission is to 
 
 - Share knowledge & expertise (events, Slack)
 
-![](~/assets/images/blog/2025/groupe-drone-1.jpg)
+![Opengento developers posing together in a courtyard](~/assets/images/blog/2025/groupe-drone-1.jpg)
 
 # What innovation has been brought by Opengento?
 
@@ -95,7 +95,7 @@ Other functionalities developed over Opengento Hackathons include:
 
 # How does Opengento fit with Adobe, the Magento Association or Mage-OS?
 
-![](~/assets/images/blog/2025/20241010_095502-1024x768.jpg)
+![An Adobe speaker presenting “Collaborate, Innovate and Shape the Future” at Meet Magento New York](~/assets/images/blog/2025/20241010_095502-1024x768.jpg)
 
 ### Adobe
 
@@ -117,7 +117,7 @@ You can meet them at key Meet Magento events in North America, and together, the
 
 - **Showcasing Magento Open Source** and how it helps SMB merchants scale their eCommerce stores and capabilities at their own pace. 
 
-![](~/assets/images/blog/2025/20250206_093356-1024x768.jpg)
+![ParkingZone’s Magento Open Source case study showing fourfold revenue growth in four years and over 1,700 products](~/assets/images/blog/2025/20250206_093356-1024x768.jpg)
 
 _Presentation of Parking Zone case study by Ritesh at Meet Magento Florida 2025_
 
@@ -155,7 +155,7 @@ Here are their 2025 big priorities and [board members’ roles and responsibilit
 
 10\. Adobe’s Vision for the Future
 
-![](~/assets/images/blog/2025/Screenshot-2025-06-19-095835.png)
+![The Magento Association’s LinkedIn post calling on the Magento Open Source community to “Shape the future together”](~/assets/images/blog/2025/Screenshot-2025-06-19-095835.png)
 
 What has been quite visible so far is how their Marketing task force, led by Laura Folco staffed up big times with high profile members such as Emily Sturges, Rebecca Brocton and Ola Czapiewska , and you can already see the momentum they are gaining, starting with their [LinkedIn activities](https://www.linkedin.com/company/magentoassociation/posts/?feedView=all).
 

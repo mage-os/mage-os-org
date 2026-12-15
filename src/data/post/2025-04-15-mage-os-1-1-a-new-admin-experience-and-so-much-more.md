@@ -41,7 +41,7 @@ The latest recommended software versions are:
 
 Thanks to the hard work of **Artem Kozynets**, one of the members of our community, we're proud to announce that Mage-OS 1.1 includes a completely redesigned theme for the admin panel!
 
-![](~/assets/images/blog/2025/mage-os-110-dashboard-936x1024.png)
+![The Mage-OS 1.1 admin dashboard with a monthly orders chart, sales totals and best-selling products](~/assets/images/blog/2025/mage-os-110-dashboard-936x1024.png)
 
 This is not just a quick style, it's a complete design system inspired by Material Design 3. The design system is [available for you to preview and use on Figma](https://www.figma.com/community/file/1486802857979032188/m137-design-system-and-ui-kit). We would like to extend a huge thank you to Artem for all of his effort and dedication here.
 

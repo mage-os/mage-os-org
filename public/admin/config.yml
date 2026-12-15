@@ -105,7 +105,7 @@ collections:
           name: 'imageAlt',
           widget: 'string',
           required: false,
-          hint: 'Describe the image for accessibility',
+          hint: 'Describe the cover image here. For images in the post, use `![what the image shows](path)` in the content.',
         }
       - label: 'Author'
         name: 'author'

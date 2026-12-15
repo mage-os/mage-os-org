@@ -11,7 +11,7 @@ image: "~/assets/images/blog/2024/mage-os-july-2024.jpg"
 ## **Association News**
 
 - Welcome to our newest partners and members!  
-    - ![](~/assets/images/blog/2024/AD_4nXdsrUnlfdBECVfmxohpYW4iJ0eizuHwcUwIn1NfdOOQTy5WLoXYytv-bkbybgqEQhKd6_zujW6NbO3edCn5nUcJ4HNcjqfpBGBym1Gn7BdluweQwuXbsVpxuFDKPsMgYOYdC0sEX3pqFGbdUDmSy8uKUsc)  
+    - <span class="partner-logo">![Develo logo](~/assets/images/blog/2024/develo.png)</span>
           
         Develo - Bronze partner
 

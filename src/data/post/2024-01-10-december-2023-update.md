@@ -12,7 +12,7 @@ Below is our Mage-OS recap for December 2023, but first off a Happy New Year to 
 
 ## Welcome to our New Partner
 
-[![](~/assets/images/blog/2024/integer_net-1024x225.png)](https://www.integer-net.com/)
+[<span class="partner-logo">![integer_net logo](~/assets/images/blog/2024/integer_net-1024x225.png)</span>](https://www.integer-net.com/)
 
 Thank you [integer\_net](https://www.integer-net.com/) for becoming a Bronze sponsor this month!
 
@@ -73,7 +73,7 @@ Is your organization supporting Women in Tech? To sponsor one of the events or t
 
 23 January 2024 | Utrecht, Netherlands
 
-### ![](~/assets/images/blog/2024/9KXFfGOg3PfR_eTQr705E0pAaRfWNg9xKEZu30AIyUIYJD8ls47E_65u4tULTBn7PcDOra05PdfQPYDExI9v8tkkKCFXythNRbYMpLTAXp1VFj5CXFDIDocdLhpDQdRTaK0FeCJn3D8NpqZqwMhsEqo)
+![The Dutch Magento community gathering for drinks during Webwinkel Vakdagen in Utrecht](~/assets/images/blog/2023/WWVD-Mage-OS-NL-1024x451.jpg)
 
 As a tradition, the Dutch Magento Community gathers over drinks during Webwinkel Vakdagen, the biggest eCommerce expo in the Netherlands. In 2024, the event is taking place in Utrecht on January 23 and 24. 
 
@@ -89,7 +89,7 @@ After the first day, [Mage-OS Netherlands](https://nl.mage-os.org/en/) is shouti
 
 24th January 2024 | Mainz, Germany
 
-![](~/assets/images/blog/2024/KCZrBjIju7Q47UjU4k3zhbMqZvc_y2M1C8Vxr86PVQHeAtVAWWKrHs8sIOaKcpkyuLQK8s0LmmC0EfIx3MVvPJHufOz5ERosmzV7J5E6v8iG-5boquY9kPm-nJxOL3Y07Lb93A0Rf6gVAGcp41Mx3Fg)
+![Magento Stammtisch Rhein-Main logo over a bridge lit up at night](~/assets/images/blog/2024/image-3.png)
 
 The 46th edition of this German Magento meetup is taking place at netz98 (Valantic) offices in Mainz 
 
@@ -103,7 +103,7 @@ The 46th edition of this German Magento meetup is taking place at netz98 (Valant
 
 31 January & 1st February 2024 | Hollywood, FL, USA
 
-![](~/assets/images/blog/2024/bZKUcIAAvI-PWcWlxjqthEfANXBJXuWaQubnp_-QTRhg59IcpvJUa41y37DcdGh1TRC6yxXboZ3t6FM9koI74SYDDYChUXN0wy2vz5vHKxnYY2tTwiOBKrU4HWnvbf0dMjT5k1y47CXAY4JGIDdyF_M)
+![Meet Magento Florida 2024 registration page featuring the guitar-shaped Seminole Hard Rock Hotel in Hollywood](~/assets/images/blog/2024/image-2.png)
 
 This two day event at the iconic Hard Rock Cafe Resort offers plenty of ancillary events and sightseeing tours. Laura Folco, from our Business Control Committee, Thien-Lan, our Vice President, and Sanne Bolkenstein on the board of Mage-OS Netherlands will be there, alongside contributors and friends of Mage-OS including Jakub Winkler, Maier Bianchi, Kuba Zwolinski, and more.
 
@@ -115,7 +115,7 @@ What’s more, there will be a special treat for Women of Magento, so book your 
 
 10th February 2024 | Ahmedabad, India
 
-![](~/assets/images/blog/2024/ac-WaHfpuqc8EpQSX-PjWxqKqRdfvt8--EmmSJq9VgbZm2NBz4ydJbtU-uktX0ZBIPfYAjUPmiG-Y1gAqBn_7VJ7hplr1HApG1StrV0S1FHZvRG-qzflhV-OXr8_zbL1QOvX1DBygfGdHaubQVRNY1A)
+![Meet Magento India 2024 homepage welcoming attendees to Ahmedabad on February 10](~/assets/images/blog/2024/image-1.png)
 
 Vinai, our president, will be representing Mage-OS at Meet Magento India and looks forward to meeting the vibrant and huge Magento community there. 
 
@@ -127,7 +127,7 @@ We are really looking forward to spreading the excitement about the future of Ma
 
 15th April 2024 | Warsaw, Poland 
 
-![](~/assets/images/blog/2024/Meet-Commerce-Warsaw-1024x536.png)
+![Meet Commerce Poland’s Unified Commerce event in Warsaw on April 15, 2024, with digital and retail tracks](~/assets/images/blog/2024/Meet-Commerce-Warsaw-1024x536.png)
 
 Warsaw is where the Mage-OS Association was legally founded. It sure is a special place for us. Join us for this multi-platform eCommerce event, and meet the wonderful Polish agencies and community who have been supporting us from the beginning.
 
