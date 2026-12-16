@@ -14,20 +14,6 @@
       "items": [
         {
           "type": "fix",
-          "title": "The shopping cart no longer reloads its item list right after opening when prices are shown including tax or in a locale that uses a comma as the decimal…",
-          "url": "https://github.com/mage-os/mageos-magento2/pull/562",
-          "ref": "#562",
-          "module": "Checkout",
-          "author": "ImanuelBertrand",
-          "authorUrl": "https://github.com/ImanuelBertrand",
-          "date": "2026-12-15",
-          "refs": ["fixes #561"],
-          "detail": "It replaces the item list at most once per page view, and never while a quantity or an item gift message has unsaved changes.",
-          "impact": "",
-          "source": "pr"
-        },
-        {
-          "type": "fix",
           "title": "Fixed the logged-in header greeting disappearing when its translation contains a quote, and showing $&-style patterns in a customer's name incorrectly",
           "url": "https://github.com/mage-os/mageos-magento2/pull/556",
           "ref": "#556",
@@ -37,6 +23,20 @@
           "date": "2026-12-15",
           "refs": ["fixes #555"],
           "detail": "A quote in the translation breaks the binding. escapeHtml turns ' into &#039;, but the browser decodes the attribute before Knockout parses it. A translation of Welcome, %1! that contains an apostrophe therefore ends the JS string early. The binding then fails to parse, Knockout logs an error and the greeting stays empty. The trigger can be a language pack, a theme's i18n CSV, or an inline translation. One example…",
+          "impact": "",
+          "source": "pr"
+        },
+        {
+          "type": "fix",
+          "title": "The shopping cart no longer reloads its item list right after opening when prices are shown including tax or in a locale that uses a comma as the decimal…",
+          "url": "https://github.com/mage-os/mageos-magento2/pull/562",
+          "ref": "#562",
+          "module": "Checkout",
+          "author": "ImanuelBertrand",
+          "authorUrl": "https://github.com/ImanuelBertrand",
+          "date": "2026-12-15",
+          "refs": ["fixes #561"],
+          "detail": "It replaces the item list at most once per page view, and never while a quantity or an item gift message has unsaved changes.",
           "impact": "",
           "source": "pr"
         }

@@ -10,6 +10,7 @@ import {
   formatChangelogDate,
   primaryReferenceLink,
   referenceLink,
+  releaseAnchor,
   sitePath,
   type ChangeType,
 } from '~/utils/changelog';
@@ -105,9 +106,12 @@ const metadata = {
       releases.map((release, releaseIndex) => {
         let rank = 0;
         return (
-          <section class="pt-9" data-release aria-labelledby={`release-${releaseIndex}`}>
+          <section class="pt-9" data-release aria-labelledby={releaseAnchor(release.version)}>
             <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-              <h2 id={`release-${releaseIndex}`} class="font-heading text-xl font-bold tracking-tight">
+              <h2
+                id={releaseAnchor(release.version)}
+                class="scroll-mt-24 font-heading text-xl font-bold tracking-tight"
+              >
                 {release.version === 'upcoming' ? 'Upcoming' : `Mage-OS ${release.title}`}
               </h2>
               <p class="changelog-meta text-sm">

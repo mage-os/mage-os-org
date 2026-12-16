@@ -210,7 +210,7 @@ After a refresh:
 
 The `/product/changelog` page lists every change in the latest eight Mage-OS releases, one line each, plus the pull requests merged into [mage-os/mageos-magento2](https://github.com/mage-os/mageos-magento2) since the latest release. It also serves the same data as an RSS feed (`/product/changelog.xml`) and as JSON (`/product/changelog.json`). The data lives in `src/data/changelog.json`, and the build never calls GitHub.
 
-`npm run refresh:changelog` rebuilds the file with the signed-in GitHub CLI, from three sources:
+`npm run refresh:changelog` rebuilds the file with the signed-in GitHub CLI. A version counts as released once it is tagged in mageos-magento2, whether or not it has a GitHub release or a release post yet; a tag with neither lists the pull requests merged since the tag before it. The rows come from three sources:
 
 - The GitHub release notes. Hand-written notes give one row per `**Lead.** Details` bullet or paragraph, per security advisory heading, and per subsection that only has prose under it. The first paragraph is the release's TL;DR, unless the notes contain a `TL;DR:` line.
 - The release posts in `src/data/post`, for releases whose GitHub notes are only the generated "What's Changed" list: one row per feature heading, plus the upgrade notes, add-on updates and warning callouts. The post's excerpt is the TL;DR.

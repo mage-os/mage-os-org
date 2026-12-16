@@ -2,7 +2,14 @@ import { getRssString } from '@astrojs/rss';
 
 import { SITE, I18N } from 'astrowind:config';
 import { getPermalink } from '~/utils/permalinks';
-import { CHANGE_TYPES, changeType, changelogReleases, escapeHtml, type ChangeType } from '~/utils/changelog';
+import {
+  CHANGE_TYPES,
+  changeType,
+  changelogReleases,
+  escapeHtml,
+  releaseAnchor,
+  type ChangeType,
+} from '~/utils/changelog';
 
 // One item per release: its summary, notices and changes grouped by type, without the unreleased changes.
 export const GET = async () => {
@@ -29,7 +36,8 @@ export const GET = async () => {
 
       return {
         title: `Mage-OS ${release.title} – ${release.kind}`,
-        link: release.notesUrl ?? release.githubUrl ?? changelogUrl,
+        // A release without a post links to its section of the changelog.
+        link: release.notesUrl ?? `${changelogUrl}#${releaseAnchor(release.version)}`,
         pubDate: new Date(`${release.date}T12:00:00Z`),
         description: release.tldr ?? `${release.items.length} changes`,
         content: `${summary}${notices}${groups}`,

@@ -73,6 +73,9 @@ export function referenceLink(reference: string): string | null {
 export const primaryReferenceLink = (item: ChangelogItem): string | null =>
   item.ref && item.url.endsWith(`/pull/${item.ref.slice(1)}`) ? item.url : item.ref ? referenceLink(item.ref) : null;
 
+/** The id of a release's section on the changelog page: "release-4-2-0" or "release-upcoming". */
+export const releaseAnchor = (version: string) => `release-${version.replaceAll('.', '-')}`;
+
 export const escapeHtml = (text: string) => text.replace(/[&<>"']/g, (character) => `&#${character.charCodeAt(0)};`);
 
 /** The whole changelog, for the JSON feed. */

@@ -3,6 +3,9 @@
 // releases, plus the pull requests merged into main since the latest release.
 //
 // Sources, read through the authenticated gh CLI or from this repository:
+// - The version tags of mage-os/mageos-magento2: a tagged version is released, with or without a GitHub
+//   release or a release post. A tag without a GitHub release lists the pull requests merged since the
+//   tag before it.
 // - The GitHub releases of mage-os/mageos-magento2. Hand-written release notes contribute a row per
 //   "**Lead.** Details" bullet or paragraph, per security advisory and per named subsection. A generated
 //   "What's Changed" list contributes a row per pull request.
@@ -26,7 +29,10 @@ const REPOSITORY_URL = `https://github.com/${REPOSITORY}`;
 const SITE_URL = 'https://mage-os.org';
 const RELEASES_SHOWN = 8;
 const GRAPHQL_BATCH_SIZE = 20;
-const SEARCH_PAGE_SIZE = 100;
+const COMMIT_BATCH_SIZE = 50;
+const COMPARE_PAGE_SIZE = 100;
+// A tag far from the one before it, such as a major upstream merge, would list thousands of commits.
+const MAX_COMPARE_COMMITS = 1000;
 const MAX_TITLE_LENGTH = 160;
 const MAX_DETAIL_LENGTH = 420;
 const MAX_SUMMARY_LENGTH = 320;
@@ -73,6 +79,8 @@ const SECTION_TYPES = [
 const SKIPPED_SECTION =
   /contributors|thanks|credit|how to upgrade|upgrading (from|mage-os)|^installation|new installations|migrating|recovering|mitigation|our foundation|mirror updates|participate/i;
 
+// Release tags: "4.2.0", not "4.2.0-beta1" or "2.4-develop".
+const VERSION_TAG = /^\d+\.\d+\.\d+$/;
 const ADVISORY = /\b(CVE-\d{4}-\d+|GHSA(-[a-z0-9]{4}){3}|APSB\d{2}-\d+)\b/i;
 const POINTER = /^(see|read|refer to)\b/i;
 const UPGRADE_STEP = /^(upgrade|update) to (mage-os )?\d+\.\d+/i;
@@ -676,23 +684,66 @@ function fetchPullRequests(numbers) {
   return pullRequests;
 }
 
-function mergedSince(date) {
-  const numbers = [];
+// Version tags, newest first, with the day each was tagged. A version counts as released once it is
+// tagged, whether or not it has a GitHub release or a release post yet.
+function versionTags() {
+  const [owner, name] = REPOSITORY.split('/');
+  const { data } = ghApi([
+    'graphql',
+    '-f',
+    `query=query { repository(owner: "${owner}", name: "${name}") { refs(refPrefix: "refs/tags/", first: 100, ` +
+      'orderBy: {field: TAG_COMMIT_DATE, direction: DESC}) { nodes { name target { ' +
+      '... on Tag { tagger { date } } ... on Commit { committedDate } } } } } }',
+  ]);
+  return data.repository.refs.nodes
+    .filter((ref) => VERSION_TAG.test(ref.name))
+    .map((ref) => ({ name: ref.name, date: (ref.target.tagger?.date ?? ref.target.committedDate).slice(0, 10) }));
+}
+
+// The pull requests merged into main that `head` has and `base` has not. Each release tag is main at the
+// time plus one release commit, so this gives the changes of a release, or with head "main" the changes
+// since the latest release.
+function pullRequestsBetween(base, head) {
+  const oids = [];
   for (let page = 1; ; page += 1) {
-    const { items } = ghApi([
-      '-X',
-      'GET',
-      'search/issues',
-      '-f',
-      `q=repo:${REPOSITORY} is:pr is:merged base:main merged:>=${date}`,
-      '-f',
-      `per_page=${SEARCH_PAGE_SIZE}`,
-      '-f',
-      `page=${page}`,
+    const { commits, total_commits: total } = ghApi([
+      `repos/${REPOSITORY}/compare/${base}...${head}?per_page=${COMPARE_PAGE_SIZE}&page=${page}`,
     ]);
-    numbers.push(...items.map((item) => item.number));
-    if (items.length < SEARCH_PAGE_SIZE) return numbers;
+    if (total > MAX_COMPARE_COMMITS) {
+      console.warn(`Not listing the pull requests of ${base}...${head}: ${total} commits.`);
+      return [];
+    }
+    oids.push(...commits.map((commit) => commit.sha));
+    if (commits.length === 0 || oids.length >= total) break;
   }
+  const numbers = new Set();
+  for (let start = 0; start < oids.length; start += COMMIT_BATCH_SIZE) {
+    const batch = oids.slice(start, start + COMMIT_BATCH_SIZE);
+    const fields = batch
+      .map(
+        (oid, index) =>
+          `c${index}: object(oid: "${oid}") { ... on Commit { associatedPullRequests(first: 5) { nodes { ` +
+          'number merged baseRefName repository { nameWithOwner } } } } }'
+      )
+      .join('\n');
+    const [owner, name] = REPOSITORY.split('/');
+    const { data } = ghApi([
+      'graphql',
+      '-f',
+      `query=query { repository(owner: "${owner}", name: "${name}") { ${fields} } }`,
+    ]);
+    for (const commit of Object.values(data.repository)) {
+      for (const pullRequest of commit?.associatedPullRequests?.nodes ?? []) {
+        if (
+          pullRequest.merged &&
+          pullRequest.baseRefName === 'main' &&
+          pullRequest.repository.nameWithOwner === REPOSITORY
+        )
+          numbers.add(pullRequest.number);
+      }
+    }
+  }
+  return [...numbers].sort((a, b) => a - b);
 }
 
 const isTestOrTooling = (path) =>
@@ -853,57 +904,69 @@ function sortRows(rows) {
 
 // --- Main -----------------------------------------------------------------------------------------
 
-const releases = ghApi([`repos/${REPOSITORY}/releases?per_page=30`])
-  .filter((release) => !release.draft && !release.prerelease)
-  .map((release) => {
-    const body = (release.body ?? '').replace(/\r\n?/g, '\n');
-    const post = releasePost(release.tag_name);
+const tags = versionTags();
+if (tags.length === 0) throw new Error(`${REPOSITORY} has no version tags`);
+const publishedReleases = new Map(
+  ghApi([`repos/${REPOSITORY}/releases?per_page=100`])
+    .filter((release) => !release.draft && !release.prerelease)
+    .map((release) => [release.tag_name, release])
+);
+
+const releases = tags
+  .map((tag, index) => {
+    const release = publishedReleases.get(tag.name) ?? null;
+    const body = (release?.body ?? '').replace(/\r\n?/g, '\n');
+    const post = releasePost(tag.name);
     const date =
-      body.match(/\*\*Released:\*\*\s*(\d{4}-\d{2}-\d{2})/)?.[1] ??
-      post?.fields.publishDate?.slice(0, 10) ??
-      release.published_at.slice(0, 10);
-    return { release, body, post, date };
+      body.match(/\*\*Released:\*\*\s*(\d{4}-\d{2}-\d{2})/)?.[1] ?? post?.fields.publishDate?.slice(0, 10) ?? tag.date;
+    return { version: tag.name, previous: tags[index + 1]?.name ?? null, release, body, post, date };
   })
-  .sort((a, b) => b.date.localeCompare(a.date) || compareVersions(b.release.tag_name, a.release.tag_name))
+  .sort((a, b) => b.date.localeCompare(a.date) || compareVersions(b.version, a.version))
   .slice(0, RELEASES_SHOWN)
-  .map(({ release, body, post, date }) => {
+  .map(({ version, previous, release, body, post, date }) => {
+    // A tag without a GitHub release links to its changes on GitHub instead.
+    const githubUrl =
+      release?.html_url ??
+      (previous ? `${REPOSITORY_URL}/compare/${previous}...${version}` : `${REPOSITORY_URL}/tree/${version}`);
     const notesUrl = body.match(/https:\/\/mage-os\.org\/releases\/[\w-]+/)?.[0].concat('/') ?? post?.url ?? null;
-    const notes = parseMarkdown(body, { mode: 'notes', url: release.html_url, source: 'release-notes' });
+    const notes = parseMarkdown(body, { mode: 'notes', url: githubUrl, source: 'release-notes' });
     // Hand-written notes replace the release post. Generated notes give no rows of their own, even when a
     // .github/release.yml sorts them under headings such as "Security".
     const postRows =
       post && notes.rows.length === 0
         ? parseMarkdown(post.body, { mode: 'post', url: notesUrl ?? post.url, source: 'post' }).rows
         : [];
+    // The pull requests of a GitHub release are in its generated "What's Changed" list; those of a tag
+    // alone come from the commits since the tag before it.
     const listed = [];
     for (const line of body.split('\n')) {
       const number = Number(line.replace(/^\*\s+/, '').match(GENERATED_ITEM)?.[1]);
       if (number && !listed.includes(number)) listed.push(number);
     }
+    if (!release && previous) listed.push(...pullRequestsBetween(previous, version));
     const tldr =
       summaryOf(body, notes.intro) ?? (post?.fields.excerpt ? truncate(post.fields.excerpt, MAX_SUMMARY_LENGTH) : null);
     return {
       listed,
       rows: [...postRows, ...notes.rows],
       entry: {
-        version: release.tag_name,
-        title: release.tag_name,
+        version,
+        title: version,
         date,
-        kind: kindOf(release.tag_name, post?.fields.title, tldr),
+        kind: kindOf(version, post?.fields.title, tldr),
         upstream: body.match(/\*\*Upstream:\*\*\s*(.+)$/m)?.[1].trim() ?? null,
         notesUrl,
-        githubUrl: release.html_url,
+        githubUrl,
         tldr,
         notices: notes.notices,
       },
     };
   });
-if (releases.length === 0) throw new Error(`${REPOSITORY} has no published releases`);
 
 const referenced = new Set(
   releases.flatMap((release) => [...release.listed, ...release.rows.flatMap(referencedNumbers)])
 );
-const upcoming = mergedSince(releases[0].entry.date).filter((number) => !referenced.has(number));
+const upcoming = pullRequestsBetween(tags[0].name, 'main').filter((number) => !referenced.has(number));
 const pullRequests = fetchPullRequests([...new Set([...referenced, ...upcoming])].sort((a, b) => a - b));
 const pullRequestRows = (numbers, except = new Set()) =>
   withoutReverts(
@@ -944,7 +1007,7 @@ const output = {
       kind: 'Merged into main, not released yet',
       upstream: null,
       notesUrl: null,
-      githubUrl: `${REPOSITORY_URL}/compare/${releases[0].entry.version}...main`,
+      githubUrl: `${REPOSITORY_URL}/compare/${tags[0].name}...main`,
       tldr: null,
       notices: [],
       items: sortRows(withoutDuplicates(pullRequestRows(upcoming))),
