@@ -61,11 +61,11 @@ const SKIP_LABEL = /^(skip|no)[- ]changelog$/i;
 const SECTION_TYPES = [
   [/breaking|backward[- ]incompatible/i, 'breaking'],
   [/security|vulnerab|defen[cs]e in depth|cve-\d|ghsa-|apsb\d/i, 'security'],
-  [/upgrade notes|notes for integrators|before upgrading/i, 'action'],
+  [/upgrade notes|notes for integrators|before upgrading|^(installing|upgrading) with\b/i, 'action'],
   [/dependency injection/i, 'fix'],
   [/add-on|dependenc/i, 'deps'],
   [/performance/i, 'perf'],
-  [/features?\b|what's new|highlights/i, 'feature'],
+  [/features?\b|what's new|^new\b|highlights/i, 'feature'],
   [/fix|stability|compatib|cache|other|what's changed/i, 'fix'],
   [/\btests?\b|\bci\b|docs|documentation/i, 'internal'],
 ];
@@ -82,7 +82,8 @@ const NOT_A_MODULE = /^(Pdo|Symfony|Laminas|Psr|PHPUnit|Composer|GuzzleHttp|Mono
 // Release-branch syncs, merges and rebases are not changes of their own.
 const SKIPPED_TITLE = /^(sync(ing)?|merge|rebase|upstream merge conflict)\b|^release\/\d|\bmerge\b.+\binto\b/i;
 // Pull request titles that say outright what kind of change they are.
-const SECURITY_TITLE = /\bsecurity\b|\bCVE-\d{4}-\d+|\b(RCE|XSS|CSRF|SSRF|IDOR)\b|\bSQL injection\b|\bvulnerab/i;
+const SECURITY_TITLE =
+  /\bsecurity\b(?!\.md\b)|\bCVE-\d{4}-\d+|\b(RCE|XSS|CSRF|SSRF|IDOR)\b|\bSQL injection\b|\bvulnerab/i;
 const INTERNAL_TITLE =
   /\b(unit|integration|functional|static)\s+tests?\b|\btests? (matrix|fixtures?|suite)\b|\bcomposer\.lock\b|\bcode (standards?|style)\b|\b(phpcs|phpstan|github actions?)\b/i;
 // "Add missing …" or "Add website ID to the cache key" fix something rather than add a feature.
@@ -433,7 +434,8 @@ function sectionNumbers(markdown) {
 // - Notes: every "**Lead.** Details" bullet or paragraph is a row. So is a heading that names an
 //   advisory, and a subsection heading with nothing but prose under it ("Customer API search is
 //   restricted"). A paragraph that is a single bold phrase is a subsection heading of its own.
-// - Posts: each feature heading is one row, with its first paragraphs as the details. Upgrade notes,
+// - Posts: each feature heading is one row, with its first paragraphs as the details, unless it lists
+//   "**Lead.** Details" bullets, which are a row each. Upgrade notes,
 //   add-on updates and warning callouts are read as in release notes.
 function parseMarkdown(markdown, { mode, url, source }) {
   const rows = [];
@@ -445,11 +447,12 @@ function parseMarkdown(markdown, { mode, url, source }) {
   const sectionUrl = (section) => (mode === 'post' && section?.anchor ? `${url}#${section.anchor}` : url);
 
   const close = (section) => {
+    const leaf = section.children === 0 && section.generated === 0 && section.leads === 0;
+    // In a post, an upgrade note in prose alone ("Installing with Composer 2.9 and later") is a row too.
+    const proseAction =
+      mode === 'post' && section.type === 'action' && section.calloutRows === 0 && Boolean(section.text);
     const named =
-      !section.own &&
-      section.children === 0 &&
-      section.generated === 0 &&
-      (mode === 'post' ? section.type === 'feature' : section.level > 2 && section.leads === 0);
+      leaf && (proseAction || (!section.own && (mode === 'post' ? section.type === 'feature' : section.level > 2)));
     if (!section.type || section.skipped || !(section.advisory || named)) return;
     const numbers = section.type === 'deps' ? [] : sectionNumbers(section.raw);
     rows[section.index] = makeRow({
@@ -485,6 +488,8 @@ function parseMarkdown(markdown, { mode, url, source }) {
       advisory: type === 'security' && ADVISORY.test(title),
       children: 0,
       leads: 0,
+      // Rows from callouts and notes under the section.
+      calloutRows: 0,
       generated: 0,
       text: '',
       raw: '',
@@ -533,8 +538,13 @@ function parseMarkdown(markdown, { mode, url, source }) {
     }
     if (IMAGE_ONLY.test(block.text)) continue;
 
+    // A feature heading in a post describes one feature, but a "New" or "Features" heading lists them as
+    // "**Lead.**" bullets, a row each.
     const rowsAllowed = mode === 'notes' || section.type !== 'feature';
-    if (rowsAllowed && (block.kind === 'item' || block.kind === 'paragraph') && /^\*\*[^*]+\*\*/.test(block.text)) {
+    const leadBlock = rowsAllowed
+      ? block.kind === 'item' || block.kind === 'paragraph'
+      : block.kind === 'item' && section.own === 'feature';
+    if (leadBlock && /^\*\*[^*]+\*\*/.test(block.text)) {
       for (const entry of stack) entry.leads += 1;
       const row = leadRow(block.text, section, { source, url: sectionUrl(section) });
       if (row) rows.push(row);
@@ -545,12 +555,14 @@ function parseMarkdown(markdown, { mode, url, source }) {
     if (rowsAllowed && note) {
       const text = capitalize(plainText(note[1]));
       const title = titleSentence(text);
+      for (const entry of stack) entry.calloutRows += 1;
       rows.push(
         makeRow({ type: 'action', title, url: sectionUrl(section), detail: text.slice(title.length).trim(), source })
       );
       continue;
     }
     if (block.kind === 'callout' && (section.type === 'action' || /warning|caution|danger/i.test(block.variant))) {
+      for (const entry of stack) entry.calloutRows += 1;
       rows.push(
         makeRow({
           type: 'action',
@@ -708,7 +720,11 @@ function typeOf(pullRequest, paths, title, prefixType) {
   const labelled = TYPES.find((type) => labels.some((label) => LABEL_TYPES[type].test(label)));
   if (labelled) return labelled;
   if (SECURITY_TITLE.test(pullRequest.title)) return 'security';
-  if ((paths.length && paths.every(isTestOrTooling)) || INTERNAL_TITLE.test(title)) return 'internal';
+  if (
+    (paths.length && paths.every((path) => isTestOrTooling(path) || /\.md$/i.test(path))) ||
+    INTERNAL_TITLE.test(title)
+  )
+    return 'internal';
   if (prefixType) return prefixType;
   if (/^(add|bundle|ship|introduce|support|allow)\b/i.test(title) && !FIX_WORDS.test(title)) return 'feature';
   if (/\b(speed up|faster|performance)\b/i.test(title)) return 'perf';
@@ -720,7 +736,8 @@ function typeOf(pullRequest, paths, title, prefixType) {
 function templateSection(body, name) {
   const match = body.match(new RegExp(`^#{2,4}\\s*${name}\\b[^\\n]*\\n([\\s\\S]*?)(?=^#{1,4}\\s|(?![\\s\\S]))`, 'im'));
   const text = match ? plainText(match[1]) : '';
-  return /^(none|n\/a|no|-)?\.?$/i.test(text) ? '' : text;
+  // "None", "N/A" or "None. This only changes SECURITY.md." all mean there is no note.
+  return /^((none|n\/a|not applicable|-)(?![\w/])|no\.?$|$)/i.test(text) ? '' : text;
 }
 
 function firstParagraph(body) {
