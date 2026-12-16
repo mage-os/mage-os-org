@@ -1,0 +1,86 @@
+---
+// One line per release on the changelog, with its changes counted by type, for the Releases page. It
+// also lists tagged releases that have no release post, and the changes not released yet.
+import { getPermalink } from '~/utils/permalinks';
+import {
+  countLabel,
+  formatChangelogDate,
+  releaseAnchor,
+  releasedVersions,
+  sitePath,
+  typeCounts,
+  upcomingChanges,
+} from '~/utils/changelog';
+
+const changelogHref = getPermalink('/product/changelog');
+const releases = releasedVersions();
+const upcoming = upcomingChanges();
+const upcomingCount = upcoming ? typeCounts(upcoming).reduce((total, { count }) => total + count, 0) : 0;
+
+// The types a reader has to act on stand out from the rest.
+const emphasis: Record<string, string> = {
+  breaking: 'font-semibold text-red-700 dark:text-red-400',
+  security: 'font-semibold text-violet-700 dark:text-violet-400',
+  action: 'font-semibold text-orange-700 dark:text-orange-400',
+};
+---
+
+{
+  releases.length > 0 && (
+    <section class="mt-12" aria-labelledby="changes-by-release">
+      <div class="mb-4 flex flex-col gap-2 sm:flex-row sm:items-baseline sm:justify-between">
+        <h2 id="changes-by-release" class="font-heading text-3xl font-bold tracking-tight">
+          Changes by release
+        </h2>
+        <a href={changelogHref} class="font-medium text-primary hover:underline">
+          Full changelog »
+        </a>
+      </div>
+      <ul class="divide-y divide-gray-200 rounded-lg border border-gray-200 dark:divide-slate-700 dark:border-slate-700">
+        {upcoming && upcomingCount > 0 && (
+          <li class="px-4 py-3 text-sm text-gray-600 dark:text-slate-400">
+            <a
+              href={`${changelogHref}#${releaseAnchor('upcoming')}`}
+              class="font-medium text-gray-900 hover:underline dark:text-slate-100"
+            >
+              Upcoming
+            </a>
+            {' · '}
+            {upcomingCount === 1 ? '1 change' : `${upcomingCount} changes`} merged since Mage-OS {releases[0].version},
+            not released yet
+          </li>
+        )}
+        {releases.map((release) => (
+          <li class="flex flex-col gap-1 px-4 py-3 sm:flex-row sm:items-baseline sm:gap-4">
+            <div class="sm:w-56 sm:flex-none">
+              <a
+                href={`${changelogHref}#${releaseAnchor(release.version)}`}
+                class="font-semibold text-gray-900 hover:underline dark:text-slate-100"
+              >
+                Mage-OS {release.version}
+              </a>
+              {release.date && (
+                <time datetime={release.date} class="ml-2 text-sm text-gray-500 dark:text-slate-400">
+                  {formatChangelogDate(release.date)}
+                </time>
+              )}
+            </div>
+            <p class="flex-1 text-sm text-gray-700 dark:text-slate-300">
+              {typeCounts(release).map(({ type, count }, index) => (
+                <>
+                  {index > 0 && ' · '}
+                  <span class={emphasis[type]}>{countLabel(type, count)}</span>
+                </>
+              ))}
+            </p>
+            {release.notesUrl && (
+              <a href={sitePath(release.notesUrl)} class="text-sm font-medium text-primary hover:underline">
+                Release notes
+              </a>
+            )}
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}

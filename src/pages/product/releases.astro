@@ -2,6 +2,7 @@
 import Layout from '~/layouts/PageLayout.astro';
 import PageHero from '~/components/widgets/PageHero.astro';
 import ReleasePostsGrid from '~/components/widgets/ReleasePostsGrid.astro';
+import ReleaseChangesSummary from '~/components/widgets/ReleaseChangesSummary.astro';
 import { findReleasePosts } from '~/utils/blog';
 import { getPermalink } from '~/utils/permalinks';
 import { getFormattedDate } from '~/utils/utils';
@@ -110,6 +111,8 @@ const metadata = {
 
     <!-- Dynamic Release Posts Grid -->
     {releasePosts.length > 0 && <ReleasePostsGrid posts={releasePosts} />}
+
+    <ReleaseChangesSummary />
 
     <div class="prose dark:prose-invert prose-headings:font-heading prose-headings:font-bold max-w-none mt-12">
       <hr />

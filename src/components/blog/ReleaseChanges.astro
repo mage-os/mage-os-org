@@ -1,0 +1,53 @@
+---
+// The end of a release post: the merged pull requests the post does not describe, and a link to the
+// release on the changelog page. Renders nothing for posts about releases the changelog does not cover.
+import { getPermalink } from '~/utils/permalinks';
+import { CHANGE_TYPES, changeType, releaseAnchor, releaseForPost, upstreamNotesHtml } from '~/utils/changelog';
+
+export interface Props {
+  slug: string;
+}
+
+const release = releaseForPost(Astro.props.slug);
+// Rows from the post or the release notes repeat what the post says; tests and CI are left out as on the
+// changelog page.
+const others = release ? release.items.filter((item) => item.source === 'pr' && changeType(item) !== 'internal') : [];
+const changelogHref = release ? `${getPermalink('/product/changelog')}#${releaseAnchor(release.version)}` : '';
+---
+
+{
+  release && (
+    <section aria-labelledby="also-in-this-release">
+      {others.length > 0 && (
+        <>
+          <h2 id="also-in-this-release">Also in this release</h2>
+          <p>
+            {others.length === 1 ? 'One more pull request went into' : `${others.length} more pull requests went into`}{' '}
+            Mage-OS {release.version}.
+          </p>
+          <details>
+            <summary class="cursor-pointer">Show {others.length === 1 ? 'it' : `all ${others.length}`}</summary>
+            <ul>
+              {others.map((item) => (
+                <li>
+                  <span class="text-xs font-bold uppercase tracking-wider text-gray-500 dark:text-slate-400">
+                    {CHANGE_TYPES[changeType(item)].tag}
+                  </span>{' '}
+                  <a href={item.url}>{item.title}</a>
+                  {item.module && <span class="text-gray-500 dark:text-slate-400"> ({item.module})</span>}
+                  {item.ref && <span class="text-gray-500 dark:text-slate-400"> {item.ref}</span>}
+                </li>
+              ))}
+            </ul>
+          </details>
+        </>
+      )}
+      {release.upstreamNotes && (
+        <p set:html={upstreamNotesHtml(release, `Mage-OS ${release.version} also includes every change in`)} />
+      )}
+      <p>
+        <a href={changelogHref}>Every change in Mage-OS {release.version}, one line each</a>
+      </p>
+    </section>
+  )
+}

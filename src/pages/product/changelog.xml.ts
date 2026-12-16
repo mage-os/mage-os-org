@@ -8,6 +8,7 @@ import {
   changelogReleases,
   escapeHtml,
   releaseAnchor,
+  upstreamNotesHtml,
   type ChangeType,
 } from '~/utils/changelog';
 
@@ -33,6 +34,7 @@ export const GET = async () => {
         .join('');
       const notices = release.notices.map((notice) => `<p><strong>${escapeHtml(notice)}</strong></p>`).join('');
       const summary = release.tldr ? `<p>${escapeHtml(release.tldr)}</p>` : '';
+      const upstream = release.upstreamNotes ? `<p>${upstreamNotesHtml(release)}</p>` : '';
 
       return {
         title: `Mage-OS ${release.title} – ${release.kind}`,
@@ -40,7 +42,7 @@ export const GET = async () => {
         link: release.notesUrl ?? `${changelogUrl}#${releaseAnchor(release.version)}`,
         pubDate: new Date(`${release.date}T12:00:00Z`),
         description: release.tldr ?? `${release.items.length} changes`,
-        content: `${summary}${notices}${groups}`,
+        content: `${summary}${upstream}${notices}${groups}`,
       };
     });
 
