@@ -4,8 +4,9 @@
 //
 // Sources, read through the authenticated gh CLI or from this repository:
 // - The version tags of mage-os/mageos-magento2: a tagged version is released, with or without a GitHub
-//   release or a release post. A tag without a GitHub release lists the pull requests merged since the
-//   tag before it.
+//   release or a release post. A tag without a GitHub release lists the pull requests merged into main
+//   since the tag before it. Upstream Magento changes are not listed; a release on a new Magento version
+//   links to its release notes instead.
 // - The GitHub releases of mage-os/mageos-magento2. Hand-written release notes contribute a row per
 //   "**Lead.** Details" bullet or paragraph, per security advisory and per named subsection. A generated
 //   "What's Changed" list contributes a row per pull request.
@@ -29,10 +30,10 @@ const REPOSITORY_URL = `https://github.com/${REPOSITORY}`;
 const SITE_URL = 'https://mage-os.org';
 const RELEASES_SHOWN = 8;
 const GRAPHQL_BATCH_SIZE = 20;
-const COMMIT_BATCH_SIZE = 50;
-const COMPARE_PAGE_SIZE = 100;
-// A tag far from the one before it, such as a major upstream merge, would list thousands of commits.
-const MAX_COMPARE_COMMITS = 1000;
+const SEARCH_PAGE_SIZE = 100;
+// The Magento Open Source version each Mage-OS release is built on, kept by the Mage-OS GitHub Actions.
+const VERSIONS_PATH = 'repos/mage-os/github-actions/contents/supported-version/src/versions/mage-os/individual.json';
+const ADOBE_NOTES_URL = 'https://experienceleague.adobe.com/en/docs/commerce-operations/release/notes';
 const MAX_TITLE_LENGTH = 160;
 const MAX_DETAIL_LENGTH = 420;
 const MAX_SUMMARY_LENGTH = 320;
@@ -697,53 +698,60 @@ function versionTags() {
   ]);
   return data.repository.refs.nodes
     .filter((ref) => VERSION_TAG.test(ref.name))
-    .map((ref) => ({ name: ref.name, date: (ref.target.tagger?.date ?? ref.target.committedDate).slice(0, 10) }));
+    .map((ref) => {
+      const taggedAt = ref.target.tagger?.date ?? ref.target.committedDate;
+      return { name: ref.name, taggedAt, date: taggedAt.slice(0, 10) };
+    });
 }
 
-// The pull requests merged into main that `head` has and `base` has not. Each release tag is main at the
-// time plus one release commit, so this gives the changes of a release, or with head "main" the changes
-// since the latest release.
-function pullRequestsBetween(base, head) {
-  const oids = [];
+// The pull requests merged into main after `from` and up to `to` (ISO times; `to` may be null for "until
+// now"). Each release tag is main at the time plus one release commit, so the time between two tags gives
+// the changes of a release, the same pull requests as the commits between the tags. Unlike the commits, it
+// only counts pull requests merged into Mage-OS: upstream Magento commits, thousands in a release that
+// moves to a new Magento version, cost nothing.
+function pullRequestsMergedBetween(from, to) {
+  // Search ranges include both ends; a pull request merged in the second of the earlier tag belongs to it.
+  const after = new Date(Date.parse(from) + 1000).toISOString().replace('.000Z', 'Z');
+  const range = to ? `${after}..${to}` : `>=${after}`;
+  const numbers = [];
   for (let page = 1; ; page += 1) {
-    const { commits, total_commits: total } = ghApi([
-      `repos/${REPOSITORY}/compare/${base}...${head}?per_page=${COMPARE_PAGE_SIZE}&page=${page}`,
-    ]);
-    if (total > MAX_COMPARE_COMMITS) {
-      console.warn(`Not listing the pull requests of ${base}...${head}: ${total} commits.`);
-      return [];
-    }
-    oids.push(...commits.map((commit) => commit.sha));
-    if (commits.length === 0 || oids.length >= total) break;
-  }
-  const numbers = new Set();
-  for (let start = 0; start < oids.length; start += COMMIT_BATCH_SIZE) {
-    const batch = oids.slice(start, start + COMMIT_BATCH_SIZE);
-    const fields = batch
-      .map(
-        (oid, index) =>
-          `c${index}: object(oid: "${oid}") { ... on Commit { associatedPullRequests(first: 5) { nodes { ` +
-          'number merged baseRefName repository { nameWithOwner } } } } }'
-      )
-      .join('\n');
-    const [owner, name] = REPOSITORY.split('/');
-    const { data } = ghApi([
-      'graphql',
+    const { items } = ghApi([
+      '-X',
+      'GET',
+      'search/issues',
       '-f',
-      `query=query { repository(owner: "${owner}", name: "${name}") { ${fields} } }`,
+      `q=repo:${REPOSITORY} is:pr is:merged base:main merged:${range}`,
+      '-f',
+      `per_page=${SEARCH_PAGE_SIZE}`,
+      '-f',
+      `page=${page}`,
     ]);
-    for (const commit of Object.values(data.repository)) {
-      for (const pullRequest of commit?.associatedPullRequests?.nodes ?? []) {
-        if (
-          pullRequest.merged &&
-          pullRequest.baseRefName === 'main' &&
-          pullRequest.repository.nameWithOwner === REPOSITORY
-        )
-          numbers.add(pullRequest.number);
-      }
-    }
+    numbers.push(...items.map((item) => item.number));
+    if (items.length < SEARCH_PAGE_SIZE) return numbers.sort((a, b) => a - b);
   }
-  return [...numbers].sort((a, b) => a - b);
+}
+
+// "2.4.9" by Mage-OS version, or an empty map when the list cannot be read: it only adds a link.
+function upstreamVersions() {
+  try {
+    const versions = ghApi(['-H', 'Accept: application/vnd.github.raw+json', VERSIONS_PATH]);
+    return new Map(
+      Object.values(versions)
+        .filter((entry) => entry.upstream)
+        .map((entry) => [entry.magento.split(':').pop(), entry.upstream])
+    );
+  } catch (error) {
+    console.warn(`Not linking Magento release notes: ${String(error.stderr ?? error.message).trim()}`);
+    return new Map();
+  }
+}
+
+// Adobe's release notes of a Magento Open Source version: "2.4.9", or "2.4.8-p5" on the patches page.
+function upstreamNotesUrl(version) {
+  const patch = version.match(/^(\d+)\.(\d+)\.(\d+)-p\d+$/);
+  if (patch) return `${ADOBE_NOTES_URL}/security-patches/${patch.slice(1).join('-')}-patches`;
+  if (/^\d+\.\d+\.\d+$/.test(version)) return `${ADOBE_NOTES_URL}/magento-open-source/${version.replaceAll('.', '-')}`;
+  return null;
 }
 
 const isTestOrTooling = (path) =>
@@ -912,6 +920,8 @@ const publishedReleases = new Map(
     .map((release) => [release.tag_name, release])
 );
 
+const upstreams = upstreamVersions();
+
 const releases = tags
   .map((tag, index) => {
     const release = publishedReleases.get(tag.name) ?? null;
@@ -919,15 +929,15 @@ const releases = tags
     const post = releasePost(tag.name);
     const date =
       body.match(/\*\*Released:\*\*\s*(\d{4}-\d{2}-\d{2})/)?.[1] ?? post?.fields.publishDate?.slice(0, 10) ?? tag.date;
-    return { version: tag.name, previous: tags[index + 1]?.name ?? null, release, body, post, date };
+    return { version: tag.name, tag, previous: tags[index + 1] ?? null, release, body, post, date };
   })
   .sort((a, b) => b.date.localeCompare(a.date) || compareVersions(b.version, a.version))
   .slice(0, RELEASES_SHOWN)
-  .map(({ version, previous, release, body, post, date }) => {
+  .map(({ version, tag, previous, release, body, post, date }) => {
     // A tag without a GitHub release links to its changes on GitHub instead.
     const githubUrl =
       release?.html_url ??
-      (previous ? `${REPOSITORY_URL}/compare/${previous}...${version}` : `${REPOSITORY_URL}/tree/${version}`);
+      (previous ? `${REPOSITORY_URL}/compare/${previous.name}...${version}` : `${REPOSITORY_URL}/tree/${version}`);
     const notesUrl = body.match(/https:\/\/mage-os\.org\/releases\/[\w-]+/)?.[0].concat('/') ?? post?.url ?? null;
     const notes = parseMarkdown(body, { mode: 'notes', url: githubUrl, source: 'release-notes' });
     // Hand-written notes replace the release post. Generated notes give no rows of their own, even when a
@@ -937,13 +947,16 @@ const releases = tags
         ? parseMarkdown(post.body, { mode: 'post', url: notesUrl ?? post.url, source: 'post' }).rows
         : [];
     // The pull requests of a GitHub release are in its generated "What's Changed" list; those of a tag
-    // alone come from the commits since the tag before it.
+    // alone were merged between the tag before it and this one.
     const listed = [];
     for (const line of body.split('\n')) {
       const number = Number(line.replace(/^\*\s+/, '').match(GENERATED_ITEM)?.[1]);
       if (number && !listed.includes(number)) listed.push(number);
     }
-    if (!release && previous) listed.push(...pullRequestsBetween(previous, version));
+    if (!release && previous) listed.push(...pullRequestsMergedBetween(previous.taggedAt, tag.taggedAt));
+    // A release on a new Magento version also has every change of that version, which is not listed.
+    const upstream = upstreams.get(version) ?? null;
+    const newUpstream = upstream && previous && upstreams.get(previous.name) !== upstream ? upstream : null;
     const tldr =
       summaryOf(body, notes.intro) ?? (post?.fields.excerpt ? truncate(post.fields.excerpt, MAX_SUMMARY_LENGTH) : null);
     return {
@@ -954,7 +967,11 @@ const releases = tags
         title: version,
         date,
         kind: kindOf(version, post?.fields.title, tldr),
-        upstream: body.match(/\*\*Upstream:\*\*\s*(.+)$/m)?.[1].trim() ?? null,
+        upstream:
+          body.match(/\*\*Upstream:\*\*\s*(.+)$/m)?.[1].trim() ?? (upstream ? `Magento Open Source ${upstream}` : null),
+        upstreamNotes: newUpstream
+          ? { title: `Magento Open Source ${newUpstream}`, url: upstreamNotesUrl(newUpstream) }
+          : null,
         notesUrl,
         githubUrl,
         tldr,
@@ -966,7 +983,7 @@ const releases = tags
 const referenced = new Set(
   releases.flatMap((release) => [...release.listed, ...release.rows.flatMap(referencedNumbers)])
 );
-const upcoming = pullRequestsBetween(tags[0].name, 'main').filter((number) => !referenced.has(number));
+const upcoming = pullRequestsMergedBetween(tags[0].taggedAt, null).filter((number) => !referenced.has(number));
 const pullRequests = fetchPullRequests([...new Set([...referenced, ...upcoming])].sort((a, b) => a - b));
 const pullRequestRows = (numbers, except = new Set()) =>
   withoutReverts(
@@ -1006,6 +1023,7 @@ const output = {
       date: null,
       kind: 'Merged into main, not released yet',
       upstream: null,
+      upstreamNotes: null,
       notesUrl: null,
       githubUrl: `${REPOSITORY_URL}/compare/${tags[0].name}...main`,
       tldr: null,
