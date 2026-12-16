@@ -72,7 +72,7 @@ const SECTION_TYPES = [
   [/dependency injection/i, 'fix'],
   [/add-on|dependenc/i, 'deps'],
   [/performance/i, 'perf'],
-  [/features?\b|what's new|^new\b|highlights/i, 'feature'],
+  [/features?\b|what's new|^new$|highlights/i, 'feature'],
   [/fix|stability|compatib|cache|other|what's changed/i, 'fix'],
   [/\btests?\b|\bci\b|docs|documentation/i, 'internal'],
 ];
@@ -446,7 +446,7 @@ function sectionNumbers(markdown) {
 // - Posts: each feature heading is one row, with its first paragraphs as the details, unless it lists
 //   "**Lead.** Details" bullets, which are a row each. Upgrade notes,
 //   add-on updates and warning callouts are read as in release notes.
-function parseMarkdown(markdown, { mode, url, source }) {
+export function parseMarkdown(markdown, { mode, url, source }) {
   const rows = [];
   const notices = [];
   const intro = [];
@@ -455,11 +455,29 @@ function parseMarkdown(markdown, { mode, url, source }) {
 
   const sectionUrl = (section) => (mode === 'post' && section?.anchor ? `${url}#${section.anchor}` : url);
 
+  const addWarning = (section, block, title, detail) => {
+    const row = makeRow({ type: 'action', title, url: sectionUrl(section), detail, source });
+    section.warnings.push(row);
+    if (mode === 'post' && section.type === 'action') section.raw += ` ${block.text}`;
+    rows.push(row);
+  };
+
   const close = (section) => {
     const leaf = section.children === 0 && section.generated === 0 && section.leads === 0;
+    // A warning can be followed by a code example and a separate PR credit. Give the credit
+    // to the warning only when it is the sole change in this upgrade section.
+    if (mode === 'post' && leaf && section.type === 'action' && section.warnings.length === 1) {
+      const [first, ...others] = sectionNumbers(section.raw);
+      if (first) {
+        const [warning] = section.warnings;
+        warning.ref = `#${first}`;
+        warning.refs = others.map((number) => `#${number}`);
+      }
+      return;
+    }
     // In a post, an upgrade note in prose alone ("Installing with Composer 2.9 and later") is a row too.
     const proseAction =
-      mode === 'post' && section.type === 'action' && section.calloutRows === 0 && Boolean(section.text);
+      mode === 'post' && section.type === 'action' && section.warnings.length === 0 && Boolean(section.text);
     const named =
       leaf && (proseAction || (!section.own && (mode === 'post' ? section.type === 'feature' : section.level > 2)));
     if (!section.type || section.skipped || !(section.advisory || named)) return;
@@ -498,7 +516,7 @@ function parseMarkdown(markdown, { mode, url, source }) {
       children: 0,
       leads: 0,
       // Rows from callouts and notes under the section.
-      calloutRows: 0,
+      warnings: [],
       generated: 0,
       text: '',
       raw: '',
@@ -564,23 +582,11 @@ function parseMarkdown(markdown, { mode, url, source }) {
     if (rowsAllowed && note) {
       const text = capitalize(plainText(note[1]));
       const title = titleSentence(text);
-      for (const entry of stack) entry.calloutRows += 1;
-      rows.push(
-        makeRow({ type: 'action', title, url: sectionUrl(section), detail: text.slice(title.length).trim(), source })
-      );
+      addWarning(section, block, title, text.slice(title.length).trim());
       continue;
     }
     if (block.kind === 'callout' && (section.type === 'action' || /warning|caution|danger/i.test(block.variant))) {
-      for (const entry of stack) entry.calloutRows += 1;
-      rows.push(
-        makeRow({
-          type: 'action',
-          title: plainText(block.title),
-          url: sectionUrl(section),
-          detail: plainText(block.text),
-          source,
-        })
-      );
+      addWarning(section, block, plainText(block.title), plainText(block.text));
       continue;
     }
     if (continued && block.kind === 'item') {
@@ -595,7 +601,7 @@ function parseMarkdown(markdown, { mode, url, source }) {
   while (stack.length) close(stack.pop());
 
   // Bold paragraphs of the introduction, such as "**Every 3.x installation should upgrade.**", come first.
-  const introNotices = intro
+  const introNotices = (mode === 'notes' ? intro : [])
     .filter(
       (block) =>
         block.kind === 'paragraph' &&
@@ -755,7 +761,7 @@ function upstreamNotesUrl(version) {
 }
 
 const isTestOrTooling = (path) =>
-  /(^|\/)Test\//.test(path) || path.startsWith('dev/tests/') || path.startsWith('.github/');
+  /(^|\/)Test\//.test(path) || path.startsWith('dev/tests/') || path.startsWith('.github/') || path === '.gitignore';
 
 function moduleOf(paths) {
   const weights = new Map();
@@ -792,11 +798,11 @@ function typeOf(pullRequest, paths, title, prefixType) {
 }
 
 // "### Release note" and "### Upgrade impact" in the pull request template.
-function templateSection(body, name) {
+export function templateSection(body, name) {
   const match = body.match(new RegExp(`^#{2,4}\\s*${name}\\b[^\\n]*\\n([\\s\\S]*?)(?=^#{1,4}\\s|(?![\\s\\S]))`, 'im'));
   const text = match ? plainText(match[1]) : '';
   // "None", "N/A" or "None. This only changes SECURITY.md." all mean there is no note.
-  return /^((none|n\/a|not applicable|-)(?![\w/])|no\.?$|$)/i.test(text) ? '' : text;
+  return /^(?:(?:none|n\/a|not applicable)(?:$|[.:]|\s+[-–—]\s+)|(?:no|-)\.?$)/i.test(text) ? '' : text;
 }
 
 function firstParagraph(body) {
@@ -844,7 +850,7 @@ function cleanTitle(title) {
   return { title: capitalize(text), refs, prefixType };
 }
 
-function rowFromPullRequest(pullRequest) {
+export function rowFromPullRequest(pullRequest) {
   const paths = pullRequest.files.nodes.map((file) => file.path);
   const body = (pullRequest.body ?? '').replace(/\r\n?/g, '\n');
   const note = templateSection(body, 'Release note');
@@ -912,161 +918,173 @@ function sortRows(rows) {
 
 // --- Main -----------------------------------------------------------------------------------------
 
-const tags = versionTags();
-if (tags.length === 0) throw new Error(`${REPOSITORY} has no version tags`);
-const publishedReleases = new Map(
-  ghApi([`repos/${REPOSITORY}/releases?per_page=100`])
-    .filter((release) => !release.draft && !release.prerelease)
-    .map((release) => [release.tag_name, release])
-);
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  const tags = versionTags();
+  if (tags.length === 0) throw new Error(`${REPOSITORY} has no version tags`);
+  const publishedReleases = new Map(
+    ghApi([`repos/${REPOSITORY}/releases?per_page=100`])
+      .filter((release) => !release.draft && !release.prerelease)
+      .map((release) => [release.tag_name, release])
+  );
 
-const upstreams = upstreamVersions();
+  const upstreams = upstreamVersions();
 
-const releases = tags
-  .map((tag, index) => {
-    const release = publishedReleases.get(tag.name) ?? null;
-    const body = (release?.body ?? '').replace(/\r\n?/g, '\n');
-    const post = releasePost(tag.name);
-    const date =
-      body.match(/\*\*Released:\*\*\s*(\d{4}-\d{2}-\d{2})/)?.[1] ?? post?.fields.publishDate?.slice(0, 10) ?? tag.date;
-    return { version: tag.name, tag, previous: tags[index + 1] ?? null, release, body, post, date };
-  })
-  .sort((a, b) => b.date.localeCompare(a.date) || compareVersions(b.version, a.version))
-  .slice(0, RELEASES_SHOWN)
-  .map(({ version, tag, previous, release, body, post, date }) => {
-    // A tag without a GitHub release links to its changes on GitHub instead.
-    const githubUrl =
-      release?.html_url ??
-      (previous ? `${REPOSITORY_URL}/compare/${previous.name}...${version}` : `${REPOSITORY_URL}/tree/${version}`);
-    const notesUrl = body.match(/https:\/\/mage-os\.org\/releases\/[\w-]+/)?.[0].concat('/') ?? post?.url ?? null;
-    const notes = parseMarkdown(body, { mode: 'notes', url: githubUrl, source: 'release-notes' });
-    // Hand-written notes replace the release post. Generated notes give no rows of their own, even when a
-    // .github/release.yml sorts them under headings such as "Security".
-    const postRows =
-      post && notes.rows.length === 0
-        ? parseMarkdown(post.body, { mode: 'post', url: notesUrl ?? post.url, source: 'post' }).rows
-        : [];
-    // The pull requests of a GitHub release are in its generated "What's Changed" list; those of a tag
-    // alone were merged between the tag before it and this one.
-    const listed = [];
-    for (const line of body.split('\n')) {
-      const number = Number(line.replace(/^\*\s+/, '').match(GENERATED_ITEM)?.[1]);
-      if (number && !listed.includes(number)) listed.push(number);
-    }
-    if (!release && previous) listed.push(...pullRequestsMergedBetween(previous.taggedAt, tag.taggedAt));
-    // A release on a new Magento version also has every change of that version, which is not listed.
-    const upstream = upstreams.get(version) ?? null;
-    const newUpstream = upstream && previous && upstreams.get(previous.name) !== upstream ? upstream : null;
-    const tldr =
-      summaryOf(body, notes.intro) ?? (post?.fields.excerpt ? truncate(post.fields.excerpt, MAX_SUMMARY_LENGTH) : null);
+  const releases = tags
+    .map((tag, index) => {
+      const release = publishedReleases.get(tag.name) ?? null;
+      const body = (release?.body ?? '').replace(/\r\n?/g, '\n');
+      const post = releasePost(tag.name);
+      const date =
+        body.match(/\*\*Released:\*\*\s*(\d{4}-\d{2}-\d{2})/)?.[1] ??
+        post?.fields.publishDate?.slice(0, 10) ??
+        tag.date;
+      return { version: tag.name, tag, previous: tags[index + 1] ?? null, release, body, post, date };
+    })
+    .sort((a, b) => b.date.localeCompare(a.date) || compareVersions(b.version, a.version))
+    .slice(0, RELEASES_SHOWN)
+    .map(({ version, tag, previous, release, body, post, date }) => {
+      // A tag without a GitHub release links to its changes on GitHub instead.
+      const githubUrl =
+        release?.html_url ??
+        (previous ? `${REPOSITORY_URL}/compare/${previous.name}...${version}` : `${REPOSITORY_URL}/tree/${version}`);
+      const notesUrl = body.match(/https:\/\/mage-os\.org\/releases\/[\w-]+/)?.[0].concat('/') ?? post?.url ?? null;
+      const notes = parseMarkdown(body, { mode: 'notes', url: githubUrl, source: 'release-notes' });
+      // Hand-written notes replace the release post. Generated notes give no rows of their own, even when a
+      // .github/release.yml sorts them under headings such as "Security".
+      const postNotes =
+        post && notes.rows.length === 0
+          ? parseMarkdown(post.body, { mode: 'post', url: notesUrl ?? post.url, source: 'post' })
+          : null;
+      // The pull requests of a GitHub release are in its generated "What's Changed" list; those of a tag
+      // alone were merged between the tag before it and this one.
+      const listed = [];
+      for (const line of body.split('\n')) {
+        const number = Number(line.replace(/^\*\s+/, '').match(GENERATED_ITEM)?.[1]);
+        if (number && !listed.includes(number)) listed.push(number);
+      }
+      if (!release && previous) listed.push(...pullRequestsMergedBetween(previous.taggedAt, tag.taggedAt));
+      // A release on a new Magento version also has every change of that version, which is not listed.
+      const upstream = upstreams.get(version) ?? null;
+      const newUpstream = upstream && previous && upstreams.get(previous.name) !== upstream ? upstream : null;
+      const tldr =
+        summaryOf(body, notes.intro) ??
+        (post?.fields.excerpt ? truncate(post.fields.excerpt, MAX_SUMMARY_LENGTH) : null);
+      return {
+        listed,
+        rows: postNotes?.rows ?? notes.rows,
+        entry: {
+          version,
+          title: version,
+          date,
+          kind: kindOf(version, post?.fields.title, tldr),
+          upstream:
+            body.match(/\*\*Upstream:\*\*\s*(.+)$/m)?.[1].trim() ??
+            (upstream ? `Magento Open Source ${upstream}` : null),
+          upstreamNotes: newUpstream
+            ? { title: `Magento Open Source ${newUpstream}`, url: upstreamNotesUrl(newUpstream) }
+            : null,
+          notesUrl,
+          githubUrl,
+          tldr,
+          notices: [...new Set([...notes.notices, ...(postNotes?.notices ?? [])])],
+        },
+      };
+    });
+
+  const referenced = new Set(
+    releases.flatMap((release) => [...release.listed, ...release.rows.flatMap(referencedNumbers)])
+  );
+  const upcoming = pullRequestsMergedBetween(tags[0].taggedAt, null).filter((number) => !referenced.has(number));
+  const pullRequests = fetchPullRequests([...new Set([...referenced, ...upcoming])].sort((a, b) => a - b));
+  const pullRequestRows = (numbers, except = new Set()) =>
+    withoutReverts(
+      numbers
+        .filter((number) => !except.has(number))
+        .map((number) => pullRequests.get(number))
+        .filter((pullRequest) => pullRequest && isListed(pullRequest))
+    ).map(rowFromPullRequest);
+
+  // Keep the issue references and upgrade impact when an upgrade note replaces a standalone PR.
+  // Release notes sometimes name the issue first, so the first reference that is a pull request counts.
+  function enrich(row) {
+    const number = referencedNumbers(row).find((candidate) => pullRequests.has(candidate));
+    if (!number) return row;
+    const pullRequest = pullRequests.get(number);
+    const paths = pullRequest.files.nodes.map((file) => file.path);
+    const login = pullRequest.author?.login;
+    const ref = `#${number}`;
+    const refs = row.ref === ref ? row.refs : [row.ref, ...row.refs.filter((other) => other !== ref)];
+    const pr = row.source === 'post' && row.type === 'action' ? rowFromPullRequest(pullRequest) : null;
     return {
-      listed,
-      rows: [...postRows, ...notes.rows],
-      entry: {
-        version,
-        title: version,
-        date,
-        kind: kindOf(version, post?.fields.title, tldr),
-        upstream:
-          body.match(/\*\*Upstream:\*\*\s*(.+)$/m)?.[1].trim() ?? (upstream ? `Magento Open Source ${upstream}` : null),
-        upstreamNotes: newUpstream
-          ? { title: `Magento Open Source ${newUpstream}`, url: upstreamNotesUrl(newUpstream) }
-          : null,
-        notesUrl,
-        githubUrl,
-        tldr,
-        notices: notes.notices,
-      },
+      ...row,
+      url: row.url === `${REPOSITORY_URL}/pull/${row.ref?.slice(1)}` ? pullRequest.url : row.url,
+      ref,
+      refs: pr ? [...new Set([...refs, ...pr.refs])] : refs,
+      impact: row.impact || pr?.impact || '',
+      module: moduleOf(paths) ?? row.module,
+      date: pullRequest.mergedAt?.slice(0, 10) ?? row.date,
+      author: row.author ?? login ?? null,
+      authorUrl: row.author ? row.authorUrl : login ? `https://github.com/${login}` : null,
     };
-  });
+  }
 
-const referenced = new Set(
-  releases.flatMap((release) => [...release.listed, ...release.rows.flatMap(referencedNumbers)])
-);
-const upcoming = pullRequestsMergedBetween(tags[0].taggedAt, null).filter((number) => !referenced.has(number));
-const pullRequests = fetchPullRequests([...new Set([...referenced, ...upcoming])].sort((a, b) => a - b));
-const pullRequestRows = (numbers, except = new Set()) =>
-  withoutReverts(
-    numbers
-      .filter((number) => !except.has(number))
-      .map((number) => pullRequests.get(number))
-      .filter((pullRequest) => pullRequest && isListed(pullRequest))
-  ).map(rowFromPullRequest);
-
-// A hand-written row about a pull request takes its module, date and author from the pull request.
-// Release notes sometimes name the issue first, so the first reference that is a pull request counts.
-function enrich(row) {
-  const number = referencedNumbers(row).find((candidate) => pullRequests.has(candidate));
-  if (!number) return row;
-  const pullRequest = pullRequests.get(number);
-  const paths = pullRequest.files.nodes.map((file) => file.path);
-  const login = pullRequest.author?.login;
-  const ref = `#${number}`;
-  return {
-    ...row,
-    url: row.url === `${REPOSITORY_URL}/pull/${row.ref?.slice(1)}` ? pullRequest.url : row.url,
-    ref,
-    refs: row.ref === ref ? row.refs : [row.ref, ...row.refs.filter((other) => other !== ref)],
-    module: moduleOf(paths) ?? row.module,
-    date: pullRequest.mergedAt?.slice(0, 10) ?? row.date,
-    author: row.author ?? login ?? null,
-    authorUrl: row.author ? row.authorUrl : login ? `https://github.com/${login}` : null,
+  const output = {
+    repository: REPOSITORY,
+    releases: [
+      {
+        version: 'upcoming',
+        title: 'Upcoming',
+        date: null,
+        kind: 'Merged into main, not released yet',
+        upstream: null,
+        upstreamNotes: null,
+        notesUrl: null,
+        githubUrl: `${REPOSITORY_URL}/compare/${tags[0].name}...main`,
+        tldr: null,
+        notices: [],
+        items: sortRows(withoutDuplicates(pullRequestRows(upcoming))),
+      },
+      ...releases.map(({ listed, rows, entry }) => {
+        const handWritten = rows.map(enrich);
+        const described = new Set(handWritten.flatMap(referencedNumbers));
+        return {
+          ...entry,
+          items: sortRows(withoutDuplicates([...handWritten, ...pullRequestRows(listed, described)])),
+        };
+      }),
+    ],
   };
-}
 
-const output = {
-  repository: REPOSITORY,
-  releases: [
-    {
-      version: 'upcoming',
-      title: 'Upcoming',
-      date: null,
-      kind: 'Merged into main, not released yet',
-      upstream: null,
-      upstreamNotes: null,
-      notesUrl: null,
-      githubUrl: `${REPOSITORY_URL}/compare/${tags[0].name}...main`,
-      tldr: null,
-      notices: [],
-      items: sortRows(withoutDuplicates(pullRequestRows(upcoming))),
-    },
-    ...releases.map(({ listed, rows, entry }) => {
-      const handWritten = rows.map(enrich);
-      const described = new Set(handWritten.flatMap(referencedNumbers));
-      return { ...entry, items: sortRows(withoutDuplicates([...handWritten, ...pullRequestRows(listed, described)])) };
-    }),
-  ],
-};
-
-// JSON.stringify output laid out the way Prettier formats JSON at a print width of 120, so the generated
-// file passes `npm run check`: a list of strings stays on one line when it fits.
-const json = `${JSON.stringify(output, null, 2).replace(
-  /^( *)("[^"\n]*": )?\[\n((?: *"(?:[^"\\\n]|\\.)*",?\n)+) *\](,?)$/gm,
-  (list, indent, key = '', items, comma) => {
-    const line = `${indent}${key}[${items
-      .trim()
-      .split(/,?\n\s*/)
-      .join(', ')}]${comma}`;
-    return line.length <= PRINT_WIDTH ? line : list;
+  // JSON.stringify output laid out the way Prettier formats JSON at a print width of 120, so the generated
+  // file passes `npm run check`: a list of strings stays on one line when it fits.
+  const json = `${JSON.stringify(output, null, 2).replace(
+    /^( *)("[^"\n]*": )?\[\n((?: *"(?:[^"\\\n]|\\.)*",?\n)+) *\](,?)$/gm,
+    (list, indent, key = '', items, comma) => {
+      const line = `${indent}${key}[${items
+        .trim()
+        .split(/,?\n\s*/)
+        .join(', ')}]${comma}`;
+      return line.length <= PRINT_WIDTH ? line : list;
+    }
+  )}\n`;
+  // The file as it is now, or null on the first run. Read rather than checked, so nothing can replace it
+  // between a check and the write.
+  function currentOutput() {
+    try {
+      return readFileSync(outputPath, 'utf8');
+    } catch (error) {
+      if (error.code === 'ENOENT') return null;
+      throw error;
+    }
   }
-)}\n`;
-// The file as it is now, or null on the first run. Read rather than checked, so nothing can replace it
-// between a check and the write.
-function currentOutput() {
-  try {
-    return readFileSync(outputPath, 'utf8');
-  } catch (error) {
-    if (error.code === 'ENOENT') return null;
-    throw error;
-  }
-}
 
-const summary = output.releases.map((release) => `${release.title}: ${release.items.length}`).join(', ');
-if (dryRun) {
-  console.log(`Dry run, not written. ${summary}`);
-} else if (currentOutput() === json) {
-  console.log(`No changes. ${summary}`);
-} else {
-  writeFileSync(outputPath, json);
-  console.log(`Wrote ${outputPath}. ${summary}`);
+  const summary = output.releases.map((release) => `${release.title}: ${release.items.length}`).join(', ');
+  if (dryRun) {
+    console.log(`Dry run, not written. ${summary}`);
+  } else if (currentOutput() === json) {
+    console.log(`No changes. ${summary}`);
+  } else {
+    writeFileSync(outputPath, json);
+    console.log(`Wrote ${outputPath}. ${summary}`);
+  }
 }

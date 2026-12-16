@@ -38,7 +38,7 @@
           "date": "2026-12-15",
           "refs": ["fixes #561"],
           "detail": "It replaces the item list at most once per page view, and never while a quantity or an item gift message has unsaved changes.",
-          "impact": "",
+          "impact": "None for configuration or PHP code. The component's factory now ignores its config and element arguments, which cart/form.phtml passes empty anyway. A theme that overrides the row price templates (Magento_Tax::item/price/row.phtml, Magento_Weee::item/price/row.phtml, …) without the .price-including-tax/.price-excluding-tax .cart-price markup no longer triggers the reload. On main such a theme summed 0 and reloaded…",
           "source": "pr"
         }
       ]
@@ -53,7 +53,7 @@
       "notesUrl": "https://mage-os.org/releases/2026-12-14-mage-os-4-2-0-release/",
       "githubUrl": "https://github.com/mage-os/mageos-magento2/releases/tag/4.2.0",
       "tldr": "Mage-OS 4.2.0 installs cleanly on Composer 2.9 and later, makes Valkey sessions work as configured, and adds free European Central Bank currency rates.",
-      "notices": [],
+      "notices": ["Additionally, as per our release policy, Mage-OS 4.1.0 reaches end of life with this release."],
       "items": [
         {
           "type": "action",
@@ -73,14 +73,14 @@
           "type": "action",
           "title": "Stores with session save set to valkey",
           "url": "https://mage-os.org/releases/2026-12-14-mage-os-4-2-0-release/#check-your-valkey-session-settings-before-upgrading",
-          "ref": null,
-          "module": null,
-          "author": null,
-          "authorUrl": null,
-          "date": null,
-          "refs": [],
+          "ref": "#466",
+          "module": "Framework",
+          "author": "DavidLambauer",
+          "authorUrl": "https://github.com/DavidLambauer",
+          "date": "2026-12-08",
+          "refs": ["fixes #435"],
           "detail": "Stores with 'save' => 'valkey' in the session section of app/etc/env.php start storing sessions in Valkey with this release. Before 4.2.0, those sessions were stored in files, and setup:config:set ignored the Valkey options you passed and wrote the defaults (127.0.0.1:6379, database 2). Check the session/valkey settings in app/etc/env.php before you upgrade. Existing file sessions are not moved, so customers and…",
-          "impact": "",
+          "impact": "Stores with 'save' => 'valkey' in app/etc/env.php start storing sessions in Valkey, using the session/valkey settings in env.php. Before this fix, setup:config:set only wrote the defaults there (127.0.0.1:6379, database 2), whatever options were passed. Check those settings before upgrading, or set them again with setup:config:set. Sessions in files aren't moved, so logged-in customers and admins are logged out once.",
           "source": "post"
         },
         {
@@ -110,20 +110,6 @@
           "detail": "The new Local Domain field (system/smtp/local_domain) sets the domain sent in the EHLO greeting. Some services, including Google's SMTP relay, reject the previous default of [127.0.0.1]. If the field is empty, nothing changes. by @DavidLambauer",
           "impact": "",
           "source": "post"
-        },
-        {
-          "type": "feature",
-          "title": "Add AGENTS.md as shared instructions for AI coding agents",
-          "url": "https://github.com/mage-os/mageos-magento2/pull/428",
-          "ref": "#428",
-          "module": "Project",
-          "author": "DavidLambauer",
-          "authorUrl": "https://github.com/DavidLambauer",
-          "date": "2026-12-02",
-          "refs": [],
-          "detail": "Mage-OS has no instructions for AI coding agents. Without them, agents fall back on generic Magento advice meant for store projects (\"never modify core\", run every test) and miss what is specific to this repository: - upstream Magento is merged into main, so unrelated churn causes merge conflicts - the backward-compatibility rules - PHP 8.3 support - lazy-ghost DI - the PHPUnit 12 conventions - which checks CI…",
-          "impact": "",
-          "source": "pr"
         },
         {
           "type": "deps",
@@ -392,20 +378,6 @@
           "source": "post"
         },
         {
-          "type": "fix",
-          "title": "bin/magento setup:config:set --session-save=valkey now stores sessions in Valkey, using the host, port, database and other --session-save-valkey-* options you…",
-          "url": "https://github.com/mage-os/mageos-magento2/pull/466",
-          "ref": "#466",
-          "module": "Framework",
-          "author": "DavidLambauer",
-          "authorUrl": "https://github.com/DavidLambauer",
-          "date": "2026-12-08",
-          "refs": ["fixes #435"],
-          "detail": "Before, those options were ignored, and sessions were stored in files.",
-          "impact": "Stores with 'save' => 'valkey' in app/etc/env.php start storing sessions in Valkey, using the session/valkey settings in env.php. Before this fix, setup:config:set only wrote the defaults there (127.0.0.1:6379, database 2), whatever options were passed. Check those settings before upgrading, or set them again with setup:config:set. Sessions in files aren't moved, so logged-in customers and admins are logged out once.",
-          "source": "pr"
-        },
-        {
           "type": "internal",
           "title": "Link Adobe's bug bounty program on Intigriti in SECURITY.md",
           "url": "https://github.com/mage-os/mageos-magento2/pull/511",
@@ -432,6 +404,20 @@
           "detail": "I found this with our link checker and re-checked the old address twice, about 10 minutes apart, before opening this PR. Documentation only; I ran no code.",
           "impact": "",
           "source": "pr"
+        },
+        {
+          "type": "internal",
+          "title": "Add AGENTS.md as shared instructions for AI coding agents",
+          "url": "https://github.com/mage-os/mageos-magento2/pull/428",
+          "ref": "#428",
+          "module": "Project",
+          "author": "DavidLambauer",
+          "authorUrl": "https://github.com/DavidLambauer",
+          "date": "2026-12-02",
+          "refs": [],
+          "detail": "Mage-OS has no instructions for AI coding agents. Without them, agents fall back on generic Magento advice meant for store projects (\"never modify core\", run every test) and miss what is specific to this repository: - upstream Magento is merged into main, so unrelated churn causes merge conflicts - the backward-compatibility rules - PHP 8.3 support - lazy-ghost DI - the PHPUnit 12 conventions - which checks CI…",
+          "impact": "",
+          "source": "pr"
         }
       ]
     },
@@ -445,7 +431,7 @@
       "notesUrl": "https://mage-os.org/releases/2026-12-01-mage-os-4-1-0-release/",
       "githubUrl": "https://github.com/mage-os/mageos-magento2/releases/tag/4.1.0",
       "tldr": "Twenty-two fixes for the 4.x line, two of them security hardening in the core, plus a security fix for RMA attachment uploads in a bundled add-on.",
-      "notices": [],
+      "notices": ["Additionally, as per our release policy, Mage-OS 4.0.0 reaches end of life with this release."],
       "items": [
         {
           "type": "security",
@@ -935,7 +921,7 @@
       "notesUrl": "https://mage-os.org/releases/2026-10-30-mage-os-4-0-0-release/",
       "githubUrl": "https://github.com/mage-os/mageos-magento2/releases/tag/4.0.0",
       "tldr": "Mage-OS 4.0 adds an admin AI assistant, AI discoverability, built-in SEO, structured data, passkey login, product feeds and a Multi-Source Inventory overhaul.",
-      "notices": [],
+      "notices": ["Additionally, as per our release policy, Mage-OS 3.6.0 reaches end of life with this release."],
       "items": [
         {
           "type": "action",
