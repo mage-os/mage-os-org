@@ -2,6 +2,7 @@
 import { Icon } from 'astro-icon/components';
 import Layout from '~/layouts/PageLayout.astro';
 import PageHero from '~/components/widgets/PageHero.astro';
+import { getPermalink } from '~/utils/permalinks';
 import {
   CHANGE_TYPES,
   changeType,
@@ -31,17 +32,22 @@ const metadata = {
 };
 ---
 
-<Layout metadata={metadata}>
+<!-- Not in the site search: its many short rows would crowd out the pages they link to. -->
+<Layout metadata={metadata} rssFeed={{ href: '/product/changelog.xml', title: 'Mage-OS Changelog' }} searchable={false}>
   <PageHero tagline="Product" variant="default">
     <Fragment slot="title">Changelog</Fragment>
     <Fragment slot="subtitle">
       Every change in Mage-OS, one line each, newest release first. Built automatically from the release notes and the
-      merged pull requests.
+      merged pull requests. For downloads and upgrade steps, see <a
+        class="underline hover:text-primary"
+        href={getPermalink('/product/releases')}>Releases</a
+      >.
     </Fragment>
   </PageHero>
 
   <section class="mx-auto max-w-4xl px-4 py-8 sm:px-6 lg:px-8" data-changelog>
     <div
+      data-llms-ignore
       class="flex flex-wrap items-center gap-x-6 gap-y-3 border-b border-gray-200 pb-3 text-sm dark:border-slate-700"
     >
       <div class="flex flex-wrap gap-x-4 gap-y-1" role="toolbar" aria-label="Filter changes by type">
@@ -88,7 +94,7 @@ const metadata = {
       </div>
     </div>
     <p class="mt-2 text-xs text-gray-500 dark:text-slate-400">
-      <span class="hidden sm:inline">
+      <span class="hidden sm:inline" data-llms-ignore>
         Keys: <kbd>j</kbd>/<kbd>k</kbd> move · <kbd>o</kbd> details · <kbd>/</kbd> filter ·
       </span>
       Subscribe: <a class="underline hover:text-primary" href="/product/changelog.xml">RSS</a> ·
@@ -182,7 +188,13 @@ const metadata = {
                         {hasDetails && (
                           <>
                             {meta.length > 0 && ' · '}
-                            <button type="button" aria-expanded="false" aria-controls={detailsId} data-details-toggle>
+                            <button
+                              type="button"
+                              aria-expanded="false"
+                              aria-controls={detailsId}
+                              data-details-toggle
+                              data-llms-ignore
+                            >
                               details
                             </button>
                           </>
@@ -208,7 +220,9 @@ const metadata = {
       })
     }
 
-    <p class="py-12 text-center text-gray-500 dark:text-slate-400" hidden data-empty>Nothing matches this filter.</p>
+    <p class="py-12 text-center text-gray-500 dark:text-slate-400" hidden data-empty data-llms-ignore>
+      Nothing matches this filter.
+    </p>
 
     <div class="mt-12 border-t border-gray-200 pt-4 text-sm text-gray-500 dark:border-slate-700 dark:text-slate-400">
       <p>

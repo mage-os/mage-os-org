@@ -1,10 +1,13 @@
 import { getRssString } from '@astrojs/rss';
 
 import { SITE, I18N } from 'astrowind:config';
+import { getPermalink } from '~/utils/permalinks';
 import { CHANGE_TYPES, changeType, changelogReleases, escapeHtml, type ChangeType } from '~/utils/changelog';
 
 // One item per release: its summary, notices and changes grouped by type, without the unreleased changes.
 export const GET = async () => {
+  // The channel links to the page; item links are absolute.
+  const changelogUrl = new URL(getPermalink('/product/changelog'), import.meta.env.SITE).href;
   const items = changelogReleases()
     .filter((release) => release.version !== 'upcoming' && release.date)
     .map((release) => {
@@ -26,7 +29,7 @@ export const GET = async () => {
 
       return {
         title: `Mage-OS ${release.title} – ${release.kind}`,
-        link: release.notesUrl ?? release.githubUrl ?? '/product/changelog',
+        link: release.notesUrl ?? release.githubUrl ?? changelogUrl,
         pubDate: new Date(`${release.date}T12:00:00Z`),
         description: release.tldr ?? `${release.items.length} changes`,
         content: `${summary}${notices}${groups}`,
@@ -36,7 +39,7 @@ export const GET = async () => {
   const rss = await getRssString({
     title: `${SITE.name} Changelog`,
     description: 'Every change in Mage-OS, one line each, newest release first.',
-    site: import.meta.env.SITE,
+    site: changelogUrl,
     items,
     trailingSlash: SITE.trailingSlash,
     customData: `<language>${I18N?.language || 'en'}</language>`,
