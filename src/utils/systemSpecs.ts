@@ -7,7 +7,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import yaml from 'js-yaml';
-import { z } from 'zod';
+import { z } from 'astro/zod';
 import type { ComponentVersion, ComponentSpecs, VersionSpecs, SystemSpecs } from '~/types';
 
 // GitHub raw URLs for version data

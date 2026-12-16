@@ -29,7 +29,7 @@ src/
 │   ├── partners/           # Partner logos
 │   └── team/               # Team member photos
 ├── components/widgets/     # Reusable page widgets
-├── content/config.ts       # Content collection schemas
+├── content.config.ts       # Content collection schemas
 ├── data/
 │   ├── post/               # Blog posts (*.md, *.mdx)
 │   └── events/             # Events (*.md, *.mdx)

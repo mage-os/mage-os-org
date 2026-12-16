@@ -97,7 +97,7 @@ src/
 │   ├── widgets/          # Page section components
 │   ├── common/           # Shared components (Header, Footer, etc.)
 │   └── blog/             # Blog-specific components
-├── content/              # Astro Content Collections
+├── content.config.ts     # Astro content collections
 ├── data/
 │   ├── post/             # Blog posts (*.md)
 │   └── events/           # Event definitions (*.md)

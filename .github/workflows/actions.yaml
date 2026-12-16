@@ -31,7 +31,8 @@ jobs:
               - '!public/admin/**'
               - 'package.json'
               - 'package-lock.json'
-              - 'astro.config.mjs'
+              - '.node-version'
+              - 'astro.config.ts'
               - 'tailwind.config.js'
               - 'tsconfig.json'
 
@@ -42,7 +43,7 @@ jobs:
       - name: Use Node.js 22
         uses: actions/setup-node@v6
         with:
-          node-version: 22
+          node-version-file: .node-version
           cache: npm
       - run: npm ci
       - run: npm run build
@@ -60,7 +61,7 @@ jobs:
       - name: Use Node.js 22
         uses: actions/setup-node@v6
         with:
-          node-version: 22
+          node-version-file: .node-version
           cache: npm
       - run: npm ci
       - name: Run all checks in parallel

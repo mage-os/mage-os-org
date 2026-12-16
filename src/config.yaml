@@ -16,7 +16,7 @@ metadata:
     index: true
     follow: true
   openGraph:
-    site_name: Mage-OS
+    siteName: Mage-OS
     images:
       - url: '/og/page/home.png'
         width: 1200
