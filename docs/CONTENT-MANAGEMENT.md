@@ -489,6 +489,11 @@ export const footerData = {
    - `src/pages/index.astro`
    - Update any version numbers displayed
 
+6. **Check the Lab guides for the release**
+   - Compare `src/data/lab-guides.ts` with the modules installed on a clean store, including indirect dependencies.
+   - Update `bundledVersion` and the bundle flags together. A graduated project can still be optional.
+   - Verify each guide and section link on DevDocs before publishing the site. The weekly catalogue refresh leaves the guide map in place.
+
 ### System Requirements Update
 
 System requirements are now **automatically fetched** from the authoritative GitHub source at build time. The data source is:
