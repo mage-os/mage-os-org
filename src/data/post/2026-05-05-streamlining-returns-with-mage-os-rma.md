@@ -1,6 +1,6 @@
 ---
 title: Streamlining eCommerce Returns with Mage-OS RMA
-excerpt: The new Mage-OS RMA module brings transparent, flexible returns to merchants and customers alike — with structured workflows, live communication, and room to extend.
+excerpt: The new Mage-OS RMA module brings transparent, flexible returns to merchants and customers, with structured workflows, live communication and room to extend.
 publishDate: 2026-05-05T18:00:00
 draft: false
 category: Initiatives

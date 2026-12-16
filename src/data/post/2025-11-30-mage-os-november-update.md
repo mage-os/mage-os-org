@@ -4,7 +4,7 @@ publishDate: "2025-11-30T00:00:00.000Z"
 category: "Updates"
 author: "anita-miller"
 draft: false
-excerpt: "November has been an exciting and busy month for the Mage-OS community. Between major announcements, global conferences, and hackathon sessions, there’s a lot..."
+excerpt: "The Hyvä Theme is now open source, an online Mage-OS hackathon on December 14, a call for a release manager, and technical highlights such as PHP 8.4 support."
 image: "~/assets/images/blog/2025/mage-os-may-blog-2.jpg"
 ---
 
@@ -15,7 +15,7 @@ November has been an exciting and busy month for the Mage-OS community. Between 
 **Hyvä Theme Goes Open Source**  
 The biggest highlight of the month is that the Hyvä Theme is now [fully open source](https://www.hyva.io/blog/news/hyva-is-free-open-source.html). This means anyone can use, modify, and contribute to the theme without worrying about licensing. For Mage-OS users and developers, it opens new possibilities to customize and streamline storefronts.
 
-![](~/assets/images/blog/2025/Hackathon-Logo.png)
+![Mage-OS Hackathon logo with a wizard in an orange hat holding a staff](~/assets/images/blog/2025/Hackathon-Logo.png)
 
 ### Upcoming Hackathon: December 14
 
@@ -46,40 +46,40 @@ This hackathon is a great opportunity to innovate, collaborate, and level up you
 **[Meet Magento New York](https://meetmagentonyc.com/)**  
 In late October, Meet Magento New York brought together developers and merchants to discuss modern commerce trends, performance optimization, and frontend solutions. Hyvä, Mage-OS, and other community members shared insights and updates, with plenty of opportunities for networking and collaboration.
 
-![](~/assets/images/blog/2025/WhatsApp-Image-2025-11-29-at-22.45.22-1024x682.jpeg)
+![Meet Magento New York attendees posing together at an evening gathering](~/assets/images/blog/2025/WhatsApp-Image-2025-11-29-at-22.45.22-1024x682.jpeg)
 
-![](~/assets/images/blog/2025/WhatsApp-Image-2025-11-29-at-22.45.222-1024x682.jpeg)
+![A speaker addressing the audience in front of two Meet Magento New York 2025 screens](~/assets/images/blog/2025/WhatsApp-Image-2025-11-29-at-22.45.222-1024x682.jpeg)
 
-![](~/assets/images/blog/2025/WhatsApp-Image-2025-11-29-at-22.45.221-1024x682.jpeg)
+![Meet Magento New York award recipients holding their trophies on stage](~/assets/images/blog/2025/WhatsApp-Image-2025-11-29-at-22.45.221-1024x682.jpeg)
 
 **[Meet Magento Netherlands](https://nl.meet-magento.com/)**  
 The Netherlands edition kicked off with a Mage-OS hackathon. Around 15–20 developers worked on UIkit themes, AI modules, and performance tools. The hackathon was a productive space for experimentation, collaboration, and direct feedback from active contributors.
 
-![](~/assets/images/blog/2025/rn_image_picker_lib_temp_436a99e9-75dc-4a58-9fae-81785d37560c-768x1024.jpg)
+![A passport resting on a sticker-covered laptop next to a coffee cup at a window overlooking the water](~/assets/images/blog/2025/rn_image_picker_lib_temp_436a99e9-75dc-4a58-9fae-81785d37560c-768x1024.jpg)
 
-![](~/assets/images/blog/2025/image-1024x768.jpg)
+![Three attendees taking a selfie under red lights at Meet Magento Netherlands](~/assets/images/blog/2025/image-1024x768.jpg)
 
 **[Meet Magento Canada](https://ca.meet-magento.com/)**  
 The first Meet Magento Canada featured a Mage-OS warm-up session. Participants got a chance to explore new ideas, discuss performance improvements, and connect with other community members across North America.
 
-![](~/assets/images/blog/2025/WhatsApp_Image_2025-11-12_at_20.18.34-1024x576.jpeg)
+![The Meet Magento Canada group gathered around a long dinner table](~/assets/images/blog/2025/WhatsApp_Image_2025-11-12_at_20.18.34-1024x576.jpeg)
 
-![](~/assets/images/blog/2025/WhatsApp-Image-2025-11-29-at-22.46.56-1024x682.jpeg)
+![The first Meet Magento Canada opens with “Year One Starts Now” on the screen](~/assets/images/blog/2025/WhatsApp-Image-2025-11-29-at-22.46.56-1024x682.jpeg)
 
-![](~/assets/images/blog/2025/WhatsApp-Image-2025-11-29-at-22.46.561-1024x682.jpeg)
+![Meet Magento Canada participants celebrating with their arms in the air](~/assets/images/blog/2025/WhatsApp-Image-2025-11-29-at-22.46.561-1024x682.jpeg)
 
-![](~/assets/images/blog/2025/WhatsApp-Image-2025-11-29-at-22.46.55-1024x682.jpeg)
+![Attendees posing together in the Meet Magento Canada conference hall](~/assets/images/blog/2025/WhatsApp-Image-2025-11-29-at-22.46.55-1024x682.jpeg)
 
-![](~/assets/images/blog/2025/WhatsApp-Image-2025-11-29-at-22.46.551-1024x682.jpeg)
+![A speaker showing Canada joining the worldwide Meet Magento event calendar](~/assets/images/blog/2025/WhatsApp-Image-2025-11-29-at-22.46.551-1024x682.jpeg)
 
-![](~/assets/images/blog/2025/WhatsApp-Image-2025-11-29-at-22.46.552-1024x682.jpeg)
+![Meet Magento Canada attendees watching a speaker share a conversation on the big screen](~/assets/images/blog/2025/WhatsApp-Image-2025-11-29-at-22.46.552-1024x682.jpeg)
 
 **[Meet Magento Poland](https://meetmagento.pl/)**  
 The Poland conference focused on practical implementations, theme integrations, and modular architecture. Speakers shared case studies and migration experiences, highlighting how Mage-OS and Magento alternatives are shaping European commerce.
 
 ### Join Us: Release Manager Wanted
 
-Mage-OS is currently looking for a part-time **Release Manager**. This role is critical to maintaining release quality, coordinating builds, and supporting the community. If you’re interested in helping shape the next Mage-OS releases, check out the details here: [Join Mage-OS as a part-time Release Manager](https://mage-os.org/updates/join-mage-os-as-a-part-time-release-manager/).
+Mage-OS is currently looking for a part-time **Release Manager**. This role is critical to maintaining release quality, coordinating builds, and supporting the community. If you’re interested in helping shape the next Mage-OS releases, check out the details here: [Join Mage-OS as a part-time Release Manager](https://mage-os.org/updates/2025-11-24-join-mage-os-as-a-part-time-release-manager/).
 
 November has been a month of growth, experimentation, and community engagement. With the open-sourcing of Hyvä, hackathons, and active development on core tools, the Mage-OS ecosystem is stronger and more collaborative than ever.
 

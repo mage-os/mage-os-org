@@ -4,7 +4,7 @@ publishDate: "2023-11-30T00:00:00.000Z"
 category: "Updates"
 author: "vinai-kopp"
 draft: false
-excerpt: "The Mage-OS Association and the Magento Association serve the interests of the broader Magento community. We understand the confusion surrounding the existence..."
+excerpt: "Why there are two associations, the Magento Association and Mage-OS, and how they work together on merchant documentation, the Community Council and more."
 image: "~/assets/images/blog/2023/Mathias-and-Vinai.jpg"
 ---
 

@@ -57,6 +57,7 @@ apps:
     tag:
       isEnabled: true
       pathname: 'tag' # Tag main path /tag/some-tag, you can change this to "topics" (/topics/some-category)
+      # Noindex pages stay out of the sitemap: change the sitemap filter in astro.config.ts with this setting.
       robots:
         index: false
 

@@ -4,7 +4,7 @@ publishDate: "2024-10-01T00:00:00.000Z"
 category: "Updates"
 author: "anita-miller"
 draft: false
-excerpt: "- Welcome to our newest partners and members!     - Ricardo Muñoz Zuñiga\_ - community member          - Michiel Gerritsen - professional member - You too can..."
+excerpt: "New members, Fabrizio Balliano as the first Mage-OS release manager, the first live Mage-OS stores, a nearly finished web installer and admin theme progress."
 image: "~/assets/images/blog/2024/mageos_blog_september-2024-update.jpg"
 ---
 
@@ -35,7 +35,7 @@ We’re excited to announce a special event— Lady Magento, Women in eCommerce 
 
 Also, join us for a Community Hangout with the Mage-OS and Magento Associations the next day! Let’s talk about the future of eCommerce. More info here: [Community Hangout](https://www.linkedin.com/events/communityhangoutwithmage-osandm7243666617304330240/about/).
 
-![](~/assets/images/blog/2024/AD_4nXcUl_bFwvpyscn8SgxTJ5MClK3-KP0USNiwXpjC8Ju6Y4pa3dqYt_g418TeGfS7yMbjHp8pOZNznPaVmagYTj1AJs0XeK16K_Ot8UY-XeF0zpxNuMZ3D3Flj12vZfzCwJ82nAW9E4ofz5jSfYTrQ7K91Tc)
+![Mage-OS and Magento Association Community Hangout at The Perfect Pint in New York, October 11, 2024, from 11 am to 2 pm](~/assets/images/blog/2024/community-hangout-new-york.png)
 
 ### **Tell us about Meet Magento Poland!**
 

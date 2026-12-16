@@ -4,7 +4,7 @@ publishDate: "2025-10-01T00:00:00.000Z"
 category: "Updates"
 author: "anita-miller"
 draft: false
-excerpt: "Meet Magento Italy was attended by several Mage-OS contributors. While the event was more marketing-oriented with fewer technical sessions, the networking..."
+excerpt: "Meet Magento Italy and Ukraine, a demo store that resets every six hours, Mage-OS 1.3.1, work toward Mage-OS 2.0, package generator updates and bfcache support."
 image: "~/assets/images/blog/2025/mage-os-may-blog-2.jpg"
 ---
 

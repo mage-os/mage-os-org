@@ -4,7 +4,7 @@ publishDate: "2025-03-01T00:00:00.000Z"
 category: "Updates"
 author: "anita-miller"
 draft: false
-excerpt: "MageOS is evolving into a tech incubator, focusing on innovation and making development easier for the community. This shift aims to encourage research,..."
+excerpt: "Mage-OS 1.0.6, Mage2TV videos coming free to YouTube, a GrapesJS page builder proposal, the OpenTofu migration, and reservations grid and AI module progress."
 image: "~/assets/images/blog/2025/mageos_blog_february-2024.jpg"
 ---
 
@@ -16,7 +16,7 @@ In other news, an upcoming article featuring **[David Lambauer](https://www.link
 
 ### **Community & Platform Updates**
 
-###### **[MageOS 1.0.6 & Mirror 2.4.7-p4 Released](https://mage-os.org/releases/release-mage-os-distribution-1-0-6/)**
+###### **[MageOS 1.0.6 & Mirror 2.4.7-p4 Released](https://mage-os.org/releases/2025-02-13-release-mage-os-distribution-1-0-6/)**
 
 MageOS 1.0.6 and the latest **Magento Mirror 2.4.7-p4** are now available! Developers should note that **Adobe Payment Services** will need updates in the next release cycle.
 

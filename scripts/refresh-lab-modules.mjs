@@ -259,7 +259,8 @@ const curation = {
       'A guided shell migration that switches a compatible Magento Open Source installation to Mage-OS packages.',
     howToUse:
       'Back up and test on staging, review the migration script, then run the command documented in the repository.',
-    requirements: 'Magento Open Source 2.4.9; developer mode; local or staging environment; shell access',
+    requirements: ({ requiredMagentoVersion }) =>
+      `Magento Open Source ${requiredMagentoVersion}; developer mode; local or staging environment; shell access`,
     install:
       'bash <(curl -s https://raw.githubusercontent.com/mage-os/migrate-m2-to-mageos/refs/heads/main/migrate-to-mage-os.sh)',
   },
@@ -1047,6 +1048,7 @@ const repositoryDetailsFragment = `
     testsUpper: object(expression: "HEAD:Test") { ... on Tree { entries { name } } }
     testsLower: object(expression: "HEAD:tests") { ... on Tree { entries { name } } }
     testsDev: object(expression: "HEAD:dev/tests") { ... on Tree { entries { name } } }
+    migrationScript: object(expression: "HEAD:migrate-to-mage-os.sh") { ... on Blob { text } }
   }
 `;
 
@@ -1129,8 +1131,30 @@ function composerNameIsUsable(name) {
   return Boolean(name && !name.includes(':') && name.includes('/'));
 }
 
+// The migration script accepts one Magento version, and the site's migration pages
+// show it (src/utils/migrationScript.ts). A refresh that can't read the version
+// fails, so the pages never keep showing one the script no longer accepts.
+function readRequiredMagentoVersion(repository, details) {
+  if (repository.name !== 'migrate-m2-to-mageos') return null;
+
+  const version = details.migrationScript?.text?.match(/^REQUIRED_MAGENTO_VERSION="([^"]+)"/m)?.[1];
+  if (!version) {
+    throw new Error(
+      `Could not read REQUIRED_MAGENTO_VERSION from migrate-to-mage-os.sh in ${repository.full_name}. ` +
+        'Update readRequiredMagentoVersion() in scripts/refresh-lab-modules.mjs to match the script.'
+    );
+  }
+
+  return version;
+}
+
 function buildModule(repository, details, contributors) {
   const curated = curation[repository.name] ?? {};
+  const requiredMagentoVersion = readRequiredMagentoVersion(repository, details);
+  const curatedRequirements =
+    typeof curated.requirements === 'function'
+      ? curated.requirements({ requiredMagentoVersion })
+      : curated.requirements;
   const readme = details.readme?.text ?? '';
   const composer = parseJson(details.composer?.text);
   const packageJson = parseJson(details.package?.text);
@@ -1200,8 +1224,9 @@ function buildModule(repository, details, contributors) {
     howToUse: curated.howToUse ?? 'See the repository README for current usage guidance.',
     install,
     requirements:
-      curated.requirements ??
+      curatedRequirements ??
       (composer.require?.php ? `PHP ${composer.require.php}; Mage-OS or Magento 2` : 'See repository documentation'),
+    ...(requiredMagentoVersion ? { requiredMagentoVersion } : {}),
     compatibility:
       curated.compatibility ?? 'Check the package constraints and README against your store version before installing.',
     caveat: curated.note ?? null,

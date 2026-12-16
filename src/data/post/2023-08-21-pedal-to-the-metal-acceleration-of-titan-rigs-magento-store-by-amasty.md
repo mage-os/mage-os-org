@@ -1,14 +1,14 @@
 ---
-title: "Pedal to the Metal: Acceleration of Titan Rig’s Magento Store by Amasty"
+title: "How Amasty Sped Up Titan Rig’s Magento Store"
 publishDate: "2023-08-21T00:00:00.000Z"
 category: "Case Studies"
 author: "sergej-derzap"
 draft: false
-excerpt: "![](images/Screen-2-1024x768.png) A popular US-based provider of PC cooling components, Titan Rig, helps thousands of customers keep their technical equipment..."
+excerpt: "How Amasty cut page loads on Titan Rig's Magento Open Source store from 12-25 seconds to 2-4, added Algolia search and passed Google's Core Web Vitals."
 image: "~/assets/images/blog/2023/Screen-2.png"
 ---
 
-![](~/assets/images/blog/2023/Screen-2-1024x768.png)
+![Titan Rig scores 91 for Best Practices on both mobile and desktop in PageSpeed Insights](~/assets/images/blog/2023/Screen-2-1024x768.png)
 
 A popular US-based provider of PC cooling components, Titan Rig, helps thousands of customers keep their technical equipment at maximum performance with minimum risks via their Magento Open Source store. However, due to poor implementation they were facing multiple technical and performance related challenges. 
 
@@ -54,7 +54,7 @@ The results were already excellent but Amasty knew that Magento could go even fa
 
 With the page load speed raised from 15-25 seconds to 2-4 and Algolia search showing results in just 2-3 seconds, Titan Rig’s desktop Magento store got a definite **‘Passed’** in Core Web Vitals Assessment by Google’s PageSpeed Insights.
 
-![](~/assets/images/blog/2023/Screen-1-1024x768.png)
+![Titan Rig passes the desktop Core Web Vitals assessment with a 2-second Largest Contentful Paint and no layout shift](~/assets/images/blog/2023/Screen-1-1024x768.png)
 
 Kevin Keating, Vice President of Marketing and Sales at Titan Rig, provided more details on the results of the collaboration:
 

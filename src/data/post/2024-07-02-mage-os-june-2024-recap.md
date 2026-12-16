@@ -4,7 +4,7 @@ publishDate: "2024-07-02T00:00:00.000Z"
 category: "Updates"
 author: "mage-os-team"
 draft: false
-excerpt: "- Welcome to our newest partners and members!     - Nikola - community member          - Szymon Niedziela - professional member          - Ryan Sun - community..."
+excerpt: "New members, the annual general assemblies of Mage-OS and Mage-OS Nederland, Mage-OS Live 2024, event recaps, development progress and upcoming events."
 image: "~/assets/images/blog/2024/mage-os-june-2024.jpg"
 ---
 

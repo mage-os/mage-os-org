@@ -4,7 +4,7 @@ publishDate: "2024-04-12T00:00:00.000Z"
 category: "Updates"
 author: "mage-os-team"
 draft: false
-excerpt: "- Welcome to our newest partners and members!              -..."
+excerpt: "New partners and members, Anita Miller as Chief of Staff, work on the new admin theme and the unit tests, a German-language Mage-OS podcast and upcoming events."
 image: "~/assets/images/blog/2024/mage-os-march-2024.jpg"
 ---
 
@@ -12,18 +12,18 @@ image: "~/assets/images/blog/2024/mage-os-march-2024.jpg"
 
 - Welcome to our newest partners and members!  
       
-    - ![](~/assets/images/blog/2024/WMau8Sbt1rghCI6D9wiV44v1uwIT-VlT_c936pnjrE38Opp96vhXl84tAZ-rI3GhS9uQ8SU-YHxTfRxA2SmhkacOuH6Mj-hgiYZeYQtgrTAJjFDgihR9Mqsrtn_qYSYjP2Mb3KZNpjAqPPorYAfrHMg)  
+    - <span class="partner-logo">![Interactiv4 logo](~/assets/images/partners/interactiv4.webp)</span>
         **Interactiv4 - Gold Partner**  
           
         
     
-    - ![](~/assets/images/blog/2024/jFilbRRcbgyoa2Yo0Buxh--JRj3flY6xUwrao2-jgbWeISda8460X6L2fGm9iGles_q8R9XlGx5HQjdgj4DmwbvViWYIOCdCRtdSv_4wbaW9VBPQ_CHE3P1bG35chFHf5RUBe02ToUW8qyZV8JhsKrc)  
+    - <span class="partner-logo">![JetRails logo](~/assets/images/blog/2025/image-8.png)</span>
         JetRails - Bronze Partner  
           
           
         
     
-    - ![](~/assets/images/blog/2024/zPAAxPJ0HwcBDwIgVWpU4Bc8BqlsXW0dD4XtQE3z3NusE58_I_ilZisgrroa1mA_MO4cGMxo74yAba3HpWAIYkCUbJqZE_ZApMjGXxL93nEhE-QVb4kLpl4eEIq4mjIb-efOnD0zRi4Bw3HsuAYX-uc)  
+    - <span class="partner-logo">![Crisp Chat logo](~/assets/images/blog/2024/crisp.png)</span>
         Crisp Chat - Professional Member  
           
         

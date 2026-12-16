@@ -4,7 +4,7 @@ publishDate: "2023-09-12T00:00:00.000Z"
 category: "Updates"
 author: "mage-os-team"
 draft: false
-excerpt: "On Saturday, the 16. September 2023, the checksum of several of the composer packages on\_mirror.mage-os.org\_will change. This will likely lead to warnings..."
+excerpt: "Some mirror.mage-os.org package checksums change on September 16, 2023, as Mage-OS packages adopt Magento's wildcard constraints after an integrity check fix."
 image: "~/assets/images/blog/2023/January-2023-Updates.png"
 ---
 

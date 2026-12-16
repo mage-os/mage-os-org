@@ -4,7 +4,7 @@ publishDate: "2022-09-20T00:00:00.000Z"
 category: "Updates"
 author: "mage-os-team"
 draft: false
-excerpt: "Diversity and Inclusion is an important and complex topic that is close to our heart. We strongly believe that a wide array of perspectives are a key factor in..."
+excerpt: "Our board lacks geographic and gender diversity. How it got this way, our plans for leadership, privilege and local representation, and how you can help."
 ---
 
 Diversity and Inclusion is an important and complex topic that is close to our heart. We strongly believe that a wide array of perspectives are a key factor in the success of any business, and can only bring richer insights and fairer decisions.

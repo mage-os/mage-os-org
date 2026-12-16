@@ -4,7 +4,7 @@ publishDate: "2023-10-27T00:00:00.000Z"
 category: "Events"
 author: "mage-os-team"
 draft: false
-excerpt: "Thank you to all that turned out to Meet Magento 2023 in New York! It was great to connect with so many of you and share in your hopes and dreams. We got a lot..."
+excerpt: "Our answers to the questions we heard at Meet Magento New York 2023, such as why to recommend Mage-OS over Magento and how the two platforms differ today."
 image: "~/assets/images/blog/2023/Merchant-Focused-Content.png"
 ---
 
@@ -88,7 +88,7 @@ What's stopping Mage-OS from getting bought out in the future?
 
 The Mage-OS Distribution and brand are fully owned by the non-profit Mage-OS Association, and the association is owned and run entirely by its members.
 
-This was a major consideration of ours when forming Mage-OS, based on the learned experiences of other open source projects. We believe in open source, and believe in Mage-OS staying truly open source. The Mage-OS Association is bound by the operating rules of its legal statutes, and those include member approval for any sale, transfer, or merging of assets or Mage-OS as a whole (per articles 27 and 30 of the [Mage-OS Association statutes](https://mage-os.org/statutes/)).
+This was a major consideration of ours when forming Mage-OS, based on the learned experiences of other open source projects. We believe in open source, and believe in Mage-OS staying truly open source. The Mage-OS Association is bound by the operating rules of its legal statutes, and those include member approval for any sale, transfer, or merging of assets or Mage-OS as a whole (per articles 27 and 30 of the [Mage-OS Association statutes](https://mage-os.org/about/statutes/)).
 
 Any person can become a member of the Mage-OS Association, for as little as 10 EUR a year.
 

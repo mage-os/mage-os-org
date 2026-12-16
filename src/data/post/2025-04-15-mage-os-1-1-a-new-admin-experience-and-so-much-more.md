@@ -1,10 +1,10 @@
 ---
-title: "Mage-OS 1.1: A new admin experience, and so much more!"
+title: "Mage-OS 1.1: A new admin experience and more"
 publishDate: "2025-04-15T00:00:00.000Z"
 category: "Releases"
 author: "fabrizio-balliano"
 draft: false
-excerpt: "We are excited to announce the release of Mage-OS Distribution 1.1.0, a milestone in the development of our community project! This release packs one huge..."
+excerpt: "Mage-OS 1.1.0 is built on Magento Open Source 2.4.8 and adds a new admin theme by Artem Kozynets and compiled interceptors that cut TTFB by 10% on average."
 tags:
   - "Updates"
 image: "~/assets/images/blog/2025/New-Mage-OS-Website.png"
@@ -41,7 +41,7 @@ The latest recommended software versions are:
 
 Thanks to the hard work of **Artem Kozynets**, one of the members of our community, we're proud to announce that Mage-OS 1.1 includes a completely redesigned theme for the admin panel!
 
-![](~/assets/images/blog/2025/mage-os-110-dashboard-936x1024.png)
+![The Mage-OS 1.1 admin dashboard with a monthly orders chart, sales totals and best-selling products](~/assets/images/blog/2025/mage-os-110-dashboard-936x1024.png)
 
 This is not just a quick style, it's a complete design system inspired by Material Design 3. The design system is [available for you to preview and use on Figma](https://www.figma.com/community/file/1486802857979032188/m137-design-system-and-ui-kit). We would like to extend a huge thank you to Artem for all of his effort and dedication here.
 

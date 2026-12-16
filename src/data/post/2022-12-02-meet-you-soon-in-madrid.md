@@ -4,11 +4,11 @@ publishDate: "2022-12-02T00:00:00.000Z"
 category: "Events"
 author: "mage-os-team"
 draft: false
-excerpt: "Meet Commerce Spain is taking place on Tuesday 13th December, in Madrid, Spain. For a couple of months, the team at Mage-OS has been preparing for this event with much enthusiasm and excitement."
+excerpt: "Mage-OS will be at Meet Commerce Spain in Madrid on December 13 with a booth and a talk by board president Vinai Kopp on the project's vision and progress."
 image: "~/assets/images/blog/2022/Meet-you-soon-in-Madrid.png"
 ---
 
-![](~/assets/images/blog/2022/2022-12-02-meetcommerce-mage-os-talk-bannner-1024x628.jpeg)
+![Vinai Kopp’s Meet Commerce Madrid talk, “Mage-OS – Fork it, Own it, Grow it, Better!”](~/assets/images/blog/2022/2022-12-02-meetcommerce-mage-os-talk-bannner-1024x628.jpeg)
 
 [Meet Commerce Spain](https://meetcommerce.es/) is taking place on Tuesday 13th December, in Madrid, Spain.
 
@@ -22,7 +22,7 @@ Why? Because it felt so good to catch up in person at Meet Magento New York 2022
 
 Vinai Kopp, Board President and founding member of Mage-OS, will be presenting at Meet Commerce Spain: [“Mage-OS: Fork it, Own it, Grow it, Better”](https://www.linkedin.com/feed/update/urn:li:activity:6996423767186923520).
 
-This talk is inspired by all the conversations we’ve had with you, people and friends from the Magento Community, who have been expressing support, giving constructive feedback, and asking questions ([lots of questions](https://mage-os.org/frequently-asked-questions)).
+This talk is inspired by all the conversations we’ve had with you, people and friends from the Magento Community, who have been expressing support, giving constructive feedback, and asking questions ([lots of questions](https://mage-os.org/faq/)).
 
 The talk will cover Mage-OS’s vision and goals, purpose, plans and progress. You won’t want to miss it!
 
@@ -51,7 +51,7 @@ As a nice thank-you gift, Interactiv4 has offered free tickets to individuals wh
 [Join our Mage-OS Discord](https://discord.gg/9xHBTTpa) to find and connect with other attendees!  
   
 
-![](~/assets/images/blog/2022/2022-12-02-meetcommerce-mageos-2-1024x765.jpeg)
+![Community members showing off their Mage-OS button badges](~/assets/images/blog/2022/2022-12-02-meetcommerce-mageos-2-1024x765.jpeg)
 
 ## Meet Commerce Spain: what else is different?
 

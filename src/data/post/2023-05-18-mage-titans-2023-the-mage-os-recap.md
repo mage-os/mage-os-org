@@ -4,7 +4,7 @@ publishDate: "2023-05-18T00:00:00.000Z"
 category: "Events"
 author: "john-hughes"
 draft: false
-excerpt: "Mage Titans returned to Manchester, UK, on April 22nd 2023, for the first time in nearly 4 and half years, and what a comeback it was! Over 150 passionate..."
+excerpt: "John Hughes on Mage Titans in Manchester on April 22, 2023: the Dev Exchange debate, Vinai Kopp's talk on building Mage-OS, and the Future of Magento panel."
 image: "~/assets/images/blog/2023/MageTitans-1.png"
 ---
 
@@ -12,7 +12,7 @@ Mage Titans returned to Manchester, UK, on April 22nd 2023, for the first time i
 
 Over 150 passionate community members attended the event, and while the main focus of any Mage Titans event is aimed at developers, there were also many others from different backgrounds involved. The day itself was an incredible success, with many great speakers, including long-time community members and newcomers to the stage, giving talks on a wide range of topics, from in-depth technical talks to productivity, mental health and well-being.
 
-![](~/assets/images/blog/2023/MageTitans-1.png)
+![Mage Titans Manchester 2023 recap banner over a panel discussion](~/assets/images/blog/2023/MageTitans-1.png)
 
 There was a strong turnout from Mage-OS, including our President, Vinai, Vice President, Thien-Lan, Board Members Alessandro, Peter-Jaap and myself (John), plus many of our incredible contributors from both our technical and content committees, as well as board members from our first local community initiative group: Mage-OS Nederland.
 
@@ -22,7 +22,7 @@ Mage-OS was a hot topic all weekend, starting out on Friday night at the Dev Exc
 
 <figure>
 
-![](~/assets/images/blog/2023/Dev-Exchange-MT23-1024x576.jpg)
+![Developers talking around tables at the Mage Titans Dev Exchange in Manchester](~/assets/images/blog/2023/Dev-Exchange-MT23-1024x576.jpg)
 
 <figcaption>
 
@@ -42,7 +42,7 @@ While the debate and opinions did get a little heated at times, everyone involve
 
 <figure>
 
-![](~/assets/images/blog/2023/The-Dome-MT23-1024x469.jpg)
+![The audience facing the stage under the glass dome at Mage Titans Manchester](~/assets/images/blog/2023/The-Dome-MT23-1024x469.jpg)
 
 <figcaption>
 
@@ -60,7 +60,7 @@ After a handful of engaging talks in the morning, it was time for our President,
 
 <figure>
 
-![](~/assets/images/blog/2023/Vinai-on-Stage-MT23-1024x576.jpg)
+![Vinai Kopp presenting “Building Mage-OS” at Mage Titans](~/assets/images/blog/2023/Vinai-on-Stage-MT23-1024x576.jpg)
 
 <figcaption>
 
@@ -96,7 +96,7 @@ The panel was hosted by longtime Magento community advocate Rebecca Brocton and 
 
 <figure>
 
-![](~/assets/images/blog/2023/Future-of-Magento-Panel-MT23-1024x576.jpg)
+![Rebecca Brocton moderating the Future of Magento panel with four speakers](~/assets/images/blog/2023/Future-of-Magento-Panel-MT23-1024x576.jpg)
 
 <figcaption>
 
@@ -130,7 +130,7 @@ There were further talks through the afternoon, and Mage Titans legend Tadhg Bow
 
 <figure>
 
-![](~/assets/images/blog/2023/Mage-OS-Friends-MT23-768x1024.jpg)
+![Mage Titans attendees posing in novelty hats and oversized glasses](~/assets/images/blog/2023/Mage-OS-Friends-MT23-768x1024.jpg)
 
 <figcaption>
 
@@ -154,6 +154,6 @@ Our key takeaways from the event are:
 
 - We need to continue promoting our openness and desire for collaboration; we recruited a few new folks to our weekly tech and content meetings off the back of the event, and we hope to continue to grow these committees moving forward
 
-On that note, if you’d like to get more involved, whether by simply joining the discussion on our Discord Server or by joining one of our committees, please visit our [Get Involved page](/community/contributing). And, if you want to feel the passion of the community first-hand, then check out our [events page](https://mage-os.org/community/events/) for what is upcoming next.
+On that note, if you’d like to get more involved, whether by simply joining the discussion on our Discord Server or by joining one of our committees, please visit our [Get Involved page](/community/contributing). And, if you want to feel the passion of the community first-hand, then check out our [events page](https://mage-os.org/events/) for what is upcoming next.
 
 Finally, we’d like to express our thanks to Gareth, Rob, Molly, Jon and the rest of the Space 48 team for bringing back Mage Titans and putting on an incredible event. We look forward to the next edition!

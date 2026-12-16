@@ -4,11 +4,9 @@ publishDate: "2026-10-07T00:00:00.000Z"
 category: "Updates"
 author: "mage-os-team"
 draft: false
-excerpt: "September was packed with Mage-OS community activity, hackathons in Bologna and the Netherlands, 50+ pull requests in a single day, new projects in Mage-OS Lab, and upcoming Meet Magento events across Europe. Plus, we’re asking the community to help shape the future of AI in Mage-OS 4.0."
+excerpt: "Hackathons in Bologna and the Netherlands, 50+ pull requests in a day, new Mage-OS Lab projects, Meet Magento events and a call to help shape AI in Mage-OS 4.0."
 image: "~/assets/images/blog/2026/mageos_blog_sept-update.jpg"
 ---
-
-# Mage-OS Monthly Update 
 
 October is here, and there is plenty happening across the Mage-OS community. Two recent hackathons turned ideas into working code, several new projects have landed in Mage-OS Lab, and the autumn event calendar is filling up quickly.
 

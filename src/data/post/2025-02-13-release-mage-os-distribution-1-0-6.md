@@ -4,7 +4,7 @@ publishDate: "2025-02-13T00:00:00.000Z"
 category: "Releases"
 author: "fabrizio-balliano"
 draft: false
-excerpt: "We are excited to announce the release of Mage-OS Distribution 1.0.6! This release achieves full parity with Magento Open Source 2.4.7-p4, which incorporates..."
+excerpt: "Mage-OS 1.0.6 brings parity with Magento Open Source 2.4.7-p4, splits the Magento and Mage-OS versions in ProductMetadata and adds a Sansec eComscan workflow."
 tags:
   - "Updates"
 image: "~/assets/images/blog/2025/New-Mage-OS-Website.png"

@@ -4,7 +4,7 @@ publishDate: "2022-11-02T00:00:00.000Z"
 category: "Updates"
 author: "mage-os-team"
 draft: false
-excerpt: "As we all are busy bees, a lot has been happening! New faces are joining the meetings and more and more people are eager to contribute. Very exciting! Please..."
+excerpt: "Mage-OS distribution repositories now merge upstream changes automatically, Terraform manages GitHub permissions, and the goal: pull requests by December 2022."
 image: "~/assets/images/blog/2022/Going-beyond-the-Mirror-–-Mage-OS-Nightlies.png"
 ---
 

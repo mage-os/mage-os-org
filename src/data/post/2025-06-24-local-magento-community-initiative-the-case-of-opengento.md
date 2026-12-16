@@ -1,10 +1,10 @@
 ---
-title: "Local Magento Community initiative: the case of Opengento"
+title: "Local Magento Community initiative: Opengento"
 publishDate: "2025-06-24T00:00:00.000Z"
 category: "Updates"
 author: "thien-lan-weber"
 draft: false
-excerpt: "On 25th March, a couple of Mage-OS active members attended the first ever Meet Magento France, and since many recaps have already been published online, we..."
+excerpt: "Opengento, the French nonprofit behind the first Meet Magento France: its history, its modules, and how it fits with Adobe, the Magento Association and Mage-OS."
 image: "~/assets/images/blog/2025/250325_VIP_BOX-351-scaled.jpg"
 ---
 
@@ -14,7 +14,7 @@ On 25th March, a couple of Mage-OS active members attended the first ever [Meet 
 
 They took on the responsibility of being the legal entity behind all the paperwork, be it legal or financial, including budget and taking financial risk for this very first edition, which turned out to be 10 times bigger than their usual week-ends. 
 
-# What is Opengento’s story?
+## What is Opengento’s story?
 
 Opengento is a non for profit organization (French law of 1901) whose purpose is to organize open-source events for the French-speaking developer community.
 
@@ -26,9 +26,9 @@ Since the first Opengento event, which took place in 2015 in Toulouse, seven oth
 
 To put it briefly, Opengento is an association that publishes POCs & modules during its hackathons (our famous Opengento weekends) in order to support innovation within the e-commerce developer community.
 
-![](~/assets/images/blog/2025/Opengento-weekend-1024x576.jpeg)
+![Opengento weekend participants gathered around a long table for dinner](~/assets/images/blog/2025/Opengento-weekend-1024x576.jpeg)
 
-# Who is Opengento 
+## Who is Opengento 
 
 The board is renewed every year and is currently represented by
 
@@ -53,9 +53,9 @@ Their mission is to 
 
 - Share knowledge & expertise (events, Slack)
 
-![](~/assets/images/blog/2025/groupe-drone-1.jpg)
+![Opengento developers posing together in a courtyard](~/assets/images/blog/2025/groupe-drone-1.jpg)
 
-# What innovation has been brought by Opengento?
+## What innovation has been brought by Opengento?
 
 Opengento came up with a variety of modules that allow you to add several types of loggers (GELF, Slack, and others), or access Magento without a password ([Hoodoor](https://hoodoor.com/))
 
@@ -93,9 +93,9 @@ Other functionalities developed over Opengento Hackathons include:
 
 [VIsit Opengento Github Repository here](https://github.com/opengento)
 
-# How does Opengento fit with Adobe, the Magento Association or Mage-OS?
+## How does Opengento fit with Adobe, the Magento Association or Mage-OS?
 
-![](~/assets/images/blog/2025/20241010_095502-1024x768.jpg)
+![An Adobe speaker presenting “Collaborate, Innovate and Shape the Future” at Meet Magento New York](~/assets/images/blog/2025/20241010_095502-1024x768.jpg)
 
 ### Adobe
 
@@ -117,7 +117,7 @@ You can meet them at key Meet Magento events in North America, and together, the
 
 - **Showcasing Magento Open Source** and how it helps SMB merchants scale their eCommerce stores and capabilities at their own pace. 
 
-![](~/assets/images/blog/2025/20250206_093356-1024x768.jpg)
+![ParkingZone’s Magento Open Source case study showing fourfold revenue growth in four years and over 1,700 products](~/assets/images/blog/2025/20250206_093356-1024x768.jpg)
 
 _Presentation of Parking Zone case study by Ritesh at Meet Magento Florida 2025_
 
@@ -155,7 +155,7 @@ Here are their 2025 big priorities and [board members’ roles and responsibilit
 
 10\. Adobe’s Vision for the Future
 
-![](~/assets/images/blog/2025/Screenshot-2025-06-19-095835.png)
+![The Magento Association’s LinkedIn post calling on the Magento Open Source community to “Shape the future together”](~/assets/images/blog/2025/Screenshot-2025-06-19-095835.png)
 
 What has been quite visible so far is how their Marketing task force, led by Laura Folco staffed up big times with high profile members such as Emily Sturges, Rebecca Brocton and Ola Czapiewska , and you can already see the momentum they are gaining, starting with their [LinkedIn activities](https://www.linkedin.com/company/magentoassociation/posts/?feedView=all).
 

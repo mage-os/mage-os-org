@@ -4,7 +4,7 @@ publishDate: "2023-09-19T00:00:00.000Z"
 category: "Events"
 author: "ryan-hoerr"
 draft: false
-excerpt: "In case you missed the news, Meet Magento New York 2023 is coming up! If you can make your way to New York City on October 10th and 11th, you should. Mage-OS..."
+excerpt: "Mage-OS at Meet Magento New York, October 10 and 11, 2023: a booth, sessions with Damien Retzinger, David Lambauer, John Hughes, Ryan Hoerr and others."
 image: "~/assets/images/blog/2023/Mage-OS-MM23NYC.jpg"
 ---
 

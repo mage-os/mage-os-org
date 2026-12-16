@@ -4,7 +4,7 @@ publishDate: "2023-12-06T00:00:00.000Z"
 category: "Updates"
 author: "mage-os-team"
 draft: false
-excerpt: "We hope that everyone in the Community had a successful Black Friday and Cyber Monday. In the meantime, while it might already be snowing in your part of the..."
+excerpt: "Membership opens with the first partners, a Meet Magento Netherlands recap, how Mage-OS and the Magento Association divide their roles, and upcoming meetups."
 image: "~/assets/images/blog/2023/mageos_blog_november-update.jpg"
 ---
 
@@ -12,7 +12,7 @@ We hope that everyone in the Community had a successful Black Friday and Cyber M
 
 ## Membership is open!
 
-[![](~/assets/images/blog/2023/Parter-Tiers-1024x391.png)](https://mage-os.org/about/mage-os-membership/)
+[![Annual Mage-OS partner fees of €1,250 for Bronze, €4,000 for Silver, €10,000 for Gold and €25,000 for Platinum](~/assets/images/blog/2023/Parter-Tiers-1024x391.png)](https://mage-os.org/community/)
 
 You can become a member or partner of Mage-OS now! Companies can back us as partners, and individuals as members.
 
@@ -34,14 +34,14 @@ Sincere thank you to the following businesses for being the first to partner wit
 
 #### Silver Partners
 
-- [![ParadoxLabs](~/assets/images/blog/2023/paradoxlabs.com)ParadoxLabs](https://opencollective.com/paradoxlabs "ParadoxLabs")
-- [![webvisum GmbH](~/assets/images/blog/2023/logoweb450x450.png)webvisum GmbH](https://opencollective.com/webvisum-gmbh "webvisum GmbH")
-- [![Vendic](~/assets/images/blog/2023/vendic-logo-new.jpg)Vendic](https://opencollective.com/vendic "Vendic")
-- [![Hyvä](~/assets/images/blog/2023/hyva.io)Hyvä](https://opencollective.com/hyva-themes "Hyvä")
+- [<span class="partner-logo" aria-hidden="true">![ParadoxLabs](~/assets/images/blog/2023/paradoxlabs.png)</span> ParadoxLabs](https://opencollective.com/paradoxlabs "ParadoxLabs")
+- [<span class="partner-logo" aria-hidden="true">![webvisum GmbH](~/assets/images/blog/2023/logoweb450x450.png)</span> webvisum GmbH](https://opencollective.com/webvisum-gmbh "webvisum GmbH")
+- [<span class="partner-logo" aria-hidden="true">![Vendic](~/assets/images/blog/2023/vendic-logo-new.jpg)</span> Vendic](https://opencollective.com/vendic "Vendic")
+- [<span class="partner-logo" aria-hidden="true">![Hyvä](~/assets/images/blog/2023/hyva.png)</span> Hyvä](https://opencollective.com/hyva-themes "Hyvä")
 
 #### Bronze Partners
 
-- [![FindCanary](~/assets/images/blog/2023/BIrd%20Copy-BIrd.png)FindCanary](https://opencollective.com/canary "FindCanary")
+- [<span class="partner-logo" aria-hidden="true">![FindCanary](~/assets/images/blog/2023/BIrd%20Copy-BIrd.png)</span> FindCanary](https://opencollective.com/canary "FindCanary")
 
 If you want to help us shape the future of the Magento ecosystem, join us!
 
@@ -51,7 +51,7 @@ If you want to help us shape the future of the Magento ecosystem, join us!
 
 <figure>
 
-![](~/assets/images/blog/2023/Nov-23-update-MM23NL-picture-1024x502.png)
+![Meet Magento Netherlands 2023 speakers and attendees in conversation between sessions](~/assets/images/blog/2023/Nov-23-update-MM23NL-picture-1024x502.png)
 
 <figcaption>
 
@@ -126,7 +126,7 @@ The long-running Polish Magento Meetup is back in Poznań before the end of the 
 
 ### Europe: Webvinkelvagdaag Mage OS NL drinks, January 23rd 2024
 
-![](~/assets/images/blog/2023/WWVD-Mage-OS-NL-1024x451.jpg)
+![The Dutch Magento community gathering for drinks during Webwinkel Vakdagen in Utrecht](~/assets/images/blog/2023/WWVD-Mage-OS-NL-1024x451.jpg)
 
 In 2024, the Webwinkel Vakdagen (Dutch eCommerce days) takes place in Utrecht on January 23 and 24. After the first day, on January 23rd, 17:00, [Mage-OS Netherlands](https://nl.mage-os.org/en/) is organizing New Year's drinks for the Magento community, together with sponsors at Uncle Jim, Utrecht ([https://uncle-jim.nl/](https://uncle-jim.nl/)).
 
@@ -134,7 +134,7 @@ You are welcome to attend and cheer the new year with us!
 
 ### Europe: Magento Meetup Rhein-Main, January 24th 2024
 
-![](~/assets/images/blog/2023/rhein-modified.png)
+![Magento Stammtisch Rhein-Main logo over a bridge lit up at night](~/assets/images/blog/2023/rhein-modified.png)
 
 The new year kicks off in Germany with the return of the Magento Meetup Rhein-Main. This new years edition focuses on product data, and in particular PIMs (Product Information Management) systems. Don't miss it!
 

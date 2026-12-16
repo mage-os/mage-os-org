@@ -4,7 +4,7 @@ publishDate: "2026-04-01T00:00:00.000Z"
 category: "Updates"
 author: "mage-os-team"
 draft: false
-excerpt: "March was a focused and productive month for Mage-OS, marked by the release of versions 2.2 and 2.2.1..."
+excerpt: "Mage-OS 2.2 on Magento Open Source 2.4.8-p4 and the 2.2.1 fixes, Mage-OS 3.0 planned for mid-May, a new Release Manager and website, and new Lab modules."
 image: "~/assets/images/blog/2026/mage-os-march-blog-2.jpg"
 ---
 
@@ -39,7 +39,7 @@ To improve release consistency and reliability, [Marcel Martinez](https://www.li
 
 ## **New Mage-OS website**
 
-You may have noticed: Thanks to [Ryan Hoerr](https://www.linkedin.com/in/rhoerr/), [mage-os.org](http://mage-os.org) got a fresh new look! The new website went live in February and gives the project a more polished and welcoming home. The code is open source, so if you spot something that could be improved, pull requests are welcome. We're continuing to improve it and working on getting installation options, devdocs, and other resources more prominently documented there as well.
+You may have noticed: Thanks to [Ryan Hoerr](https://www.linkedin.com/in/rhoerr/), [mage-os.org](https://mage-os.org/) got a fresh new look! The new website went live in February and gives the project a more polished and welcoming home. The code is open source, so if you spot something that could be improved, pull requests are welcome. We're continuing to improve it and working on getting installation options, devdocs, and other resources more prominently documented there as well.
 
 ## **Hackathon**
 

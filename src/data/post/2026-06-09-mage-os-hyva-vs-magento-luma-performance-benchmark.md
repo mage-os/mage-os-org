@@ -1,5 +1,5 @@
 ---
-title: "Mage-OS + Hyvä vs. Magento + Luma: Real Performance Numbers"
+title: "Mage-OS + Hyvä vs. Magento + Luma: A Load Test"
 publishDate: "2026-06-09T00:00:00.000Z"
 category: "eCommerce Insights"
 author: "david-lambauer"

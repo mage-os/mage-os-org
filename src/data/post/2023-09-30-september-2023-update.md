@@ -4,7 +4,7 @@ publishDate: "2023-09-30T00:00:00.000Z"
 category: "Updates"
 author: "john-hughes"
 draft: false
-excerpt: "A big step was made thanks to our first-ever Mage-OS Hackathon! Huge thanks to David Lambauer and the Run As Root team for putting that on, and for everyone..."
+excerpt: "The first Mage-OS Hackathon moves the Mage-OS Distribution toward release, plus DevDocs, memberships on Open Collective, the swag store and upcoming events."
 image: "~/assets/images/blog/2023/mageos_blog_september-update.jpg"
 ---
 

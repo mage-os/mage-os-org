@@ -4,7 +4,7 @@ publishDate: "2022-10-11T00:00:00.000Z"
 category: "Releases"
 author: "mage-os-team"
 draft: false
-excerpt: "Adobe has released updates to Magento Open Source today, versions 2.4.5-p1 and 2.4.4-p2. Those same updates are now also available if you’re using our Magento..."
+excerpt: "Magento Open Source 2.4.5-p1 and 2.4.4-p2 are out, and are also on the Mage-OS mirror at mirror.mage-os.org, verified to match the official releases."
 tags:
   - "Updates"
 ---

@@ -4,7 +4,7 @@ publishDate: "2023-10-09T00:00:00.000Z"
 category: "Releases"
 author: "mage-os-team"
 draft: false
-excerpt: "We are proud to announce version 1 of the Mage-OS Distribution! This release is based on Magento 2.4.6-p3, plus additional contributions including a refreshed..."
+excerpt: "Version 1 of the Mage-OS Distribution is out, built on Magento Open Source 2.4.6 with a refreshed admin panel: how to install it, how to switch and what's next."
 tags:
   - "Updates"
 image: "~/assets/images/blog/2023/New-Mage-OS-Website.png"

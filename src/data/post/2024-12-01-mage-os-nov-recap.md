@@ -4,7 +4,7 @@ publishDate: "2024-12-01T00:00:00.000Z"
 category: "Updates"
 author: "mage-os-team"
 draft: false
-excerpt: "- Welcome to our newest partners and members!     - Jeanmarcos\_ - community member          - Kyle\_ - community member          - Ben Wake - community member  ..."
+excerpt: "New members, a compatibility badge page, a case studies directory, and progress on the admin theme, web installer, AI tools and shared Page Builder templates."
 image: "~/assets/images/blog/2024/mageos_blog_november-2024-update.jpg"
 ---
 

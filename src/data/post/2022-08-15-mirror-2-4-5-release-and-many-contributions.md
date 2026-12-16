@@ -4,7 +4,7 @@ publishDate: "2022-08-15T00:00:00.000Z"
 category: "Releases"
 author: "mage-os-team"
 draft: false
-excerpt: "Work has been progressing nicely, and we celebrate that more people are getting involved! Here is an overview of what has been happening since the last blog..."
+excerpt: "The Mage-OS mirror now offers Magento Open Source 2.4.5, 2.4.4-p1, 2.4.3-p3 and 2.3.7-p4, with GitHub Actions for parallel build tests and integrity checks."
 tags:
   - "Updates"
 ---
@@ -27,7 +27,7 @@ Many thanks to [Damien](https://github.com/damienwebdev) and [Daniel](https:/
 
 ### Mage-OS Magento® Mirror Nightly Builds
 
-The new versioning scheme for the nightly build packages, as discussed in the [previous post](https://mage-os.org/blog/mage-os-update-2022-week-30), has been implemented, and is currently being evaluated, if it indeed serves the desired purpose.  
+The new versioning scheme for the nightly build packages, as discussed in the [previous post](https://mage-os.org/updates/2022-07-26-new-website-mirror-distribution-nightly-builds-content-and-community-updates-week-30/), has been implemented, and is currently being evaluated, if it indeed serves the desired purpose.  
 We expect the nightly builds to be available soon.
 
 ### Contributing

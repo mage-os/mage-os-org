@@ -43,6 +43,7 @@ const description =
 const metadata = {
   title: currentPage > 1 ? `Blog — Page ${currentPage}` : 'Blog: News, Releases and Community Updates',
   description: currentPage > 1 ? `${description} Page ${currentPage} of ${page.lastPage}.` : description,
+  // Pages after the first are noindex and left out of the sitemap (filter in astro.config.ts).
   robots: {
     index: blogListRobots?.index && currentPage === 1,
     follow: blogListRobots?.follow,

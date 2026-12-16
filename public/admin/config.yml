@@ -66,8 +66,18 @@ collections:
       - label: By Category
         field: category
     fields:
-      - { label: 'Title', name: 'title', widget: 'string', required: true }
-      - { label: 'Excerpt', name: 'excerpt', widget: 'text', required: true }
+      - label: 'Title'
+        name: 'title'
+        widget: 'string'
+        required: true
+        maxlength: 50
+        hint: "Up to 50 characters; ' | Mage-OS' is added. Monthly updates: include month and year."
+      - label: 'Excerpt'
+        name: 'excerpt'
+        widget: 'text'
+        required: true
+        maxlength: 160
+        hint: '150–160 characters. Shown in search results, link previews and post listings.'
       - { label: 'Publish Date', name: 'publishDate', widget: 'datetime', required: true }
       - { label: 'Draft', name: 'draft', widget: 'boolean', default: false, required: false }
       - label: 'Category'
@@ -95,7 +105,7 @@ collections:
           name: 'imageAlt',
           widget: 'string',
           required: false,
-          hint: 'Describe the image for accessibility',
+          hint: 'Describe the cover image here. For images in the post, use `![what the image shows](path)` in the content.',
         }
       - label: 'Author'
         name: 'author'
@@ -106,7 +116,12 @@ collections:
         display_fields: ['name']
         default: 'mage-os-team'
         required: false
-      - { label: 'Content', name: 'body', widget: 'markdown' }
+      - {
+          label: 'Content',
+          name: 'body',
+          widget: 'markdown',
+          hint: "Start sections with ##; the title is the page's main heading.",
+        }
 
   # Events
   - name: 'event'

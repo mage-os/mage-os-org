@@ -4,7 +4,7 @@ publishDate: "2023-09-15T00:00:00.000Z"
 category: "Events"
 author: "david-lambauer"
 draft: false
-excerpt: "Hallo everyone! I have much excitement to share about our latest adventure in the world of coding and camaraderie. Our team came together for a hackathon that..."
+excerpt: "Recap of the Mage-OS hackathon in Würzburg on September 7-8, 2023: 14 people worked on TypeSense, async events, the release process, DevDocs and more."
 image: "~/assets/images/blog/2023/First_ever_Hackathon.jpg"
 ---
 
@@ -50,7 +50,7 @@ We had lovely dinner in a Würzburg biergarten. Laughs, food, and good memories.
 
 <figure>
 
-![](~/assets/images/blog/2023/team-1-1024x768.jpg)
+![Mage-OS contributors working side by side on laptops at the Würzburg hackathon](~/assets/images/blog/2023/team-1-1024x768.jpg)
 
 <figcaption>
 
@@ -62,7 +62,7 @@ Go Team
 
 <figure>
 
-![](~/assets/images/blog/2023/Bonding-1-1024x768.jpg)
+![Hackathon participants sharing a long outdoor table at a Würzburg beer garden](~/assets/images/blog/2023/Bonding-1-1024x768.jpg)
 
 <figcaption>
 
@@ -74,7 +74,7 @@ Mage-OS bonding
 
 <figure>
 
-![](~/assets/images/blog/2023/Hackathon-1-1-1024x768.jpg)
+![Group selfie of the hackathon team at the run_as_root office in Würzburg](~/assets/images/blog/2023/Hackathon-1-1-1024x768.jpg)
 
 <figcaption>
 
@@ -86,7 +86,7 @@ Ready for action
 
 <figure>
 
-![](~/assets/images/blog/2023/Coffee-tutorial-1-1024x768.jpg)
+![A hackathon participant demonstrating how to use the espresso machine in Würzburg](~/assets/images/blog/2023/Coffee-tutorial-1-1024x768.jpg)
 
 <figcaption>
 

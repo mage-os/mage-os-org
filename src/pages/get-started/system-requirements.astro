@@ -15,9 +15,10 @@ import { getLatestSpecs } from '~/utils/systemSpecs';
 const specs = await getLatestSpecs();
 
 const metadata = {
-  title: 'System Requirements',
+  title: `System Requirements for Mage-OS ${specs.mageosVersion} (Magento ${specs.magentoBase})`,
+  ignoreTitleTemplate: true,
   description:
-    'Complete technical requirements for Mage-OS including PHP versions, database specifications, and server configuration.',
+    'Check the PHP, MySQL, MariaDB and OpenSearch requirements for Mage-OS. Compare supported versions in the compatibility matrix for each Mage-OS release line.',
   openGraph: {
     images: [{ url: '/og/page/system-requirements.png', width: 1200, height: 630 }],
   },

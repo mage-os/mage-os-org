@@ -4,7 +4,7 @@ publishDate: "2024-05-07T00:00:00.000Z"
 category: "Updates"
 author: "mage-os-team"
 draft: false
-excerpt: "- Welcome to our newest members!              - Kliment Ognianov - Community Member          - Cainan Senra - Community Member          - Ryan Grippeling -..."
+excerpt: "New members, Taiga project boards, progress on the new admin theme, async events and an AI catalog data module, and a Mage-OS panel at Meet Magento Romania."
 image: "~/assets/images/blog/2024/mage-os-april-2024.jpg"
 ---
 

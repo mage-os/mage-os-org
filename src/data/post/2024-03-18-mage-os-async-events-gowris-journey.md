@@ -4,7 +4,7 @@ publishDate: "2024-03-18T00:00:00.000Z"
 category: "Updates"
 author: "gowri-sankar"
 draft: false
-excerpt: "Gowri Sankar is a DevOps engineer from down under with a lot of interest in distributed systems and programming and solving problems at scale. Gowri is a..."
+excerpt: "Gowri Sankar on Mage-OS Async Events: event-driven integrations, webhooks with retries and subscriptions, and his talk at Meet Magento NL in Amsterdam."
 image: "~/assets/images/blog/2024/gowri-1.jpg"
 ---
 

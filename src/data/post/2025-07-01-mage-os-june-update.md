@@ -4,7 +4,7 @@ publishDate: "2025-07-01T00:00:00.000Z"
 category: "Updates"
 author: "mage-os-team"
 draft: false
-excerpt: "- Welcome to our newest partners and members!     - Carl – community member          - Jacqueline Gerritsen – community member          - Ben – community..."
+excerpt: "New members, the General Assembly and new board, 2024 finances, Mage-OS 1.2, a Community Modules Directory, a new frontend theme and PCI-DSS checkout work."
 image: "~/assets/images/blog/2025/mage-os-may-blog.jpg"
 ---
 

@@ -4,7 +4,7 @@ publishDate: "2025-08-15T00:00:00.000Z"
 category: "Releases"
 author: "fabrizio-balliano"
 draft: false
-excerpt: "We are excited to announce the release of Mage-OS Distribution 1.3.0, another step in the building of the definitive open source e-commerce platform! Mage-OS..."
+excerpt: "Mage-OS Distribution 1.3.0 is built on Magento Open Source 2.4.8-p2, with admin theme updates to icons, data grids, modals and media galleries, plus bug fixes."
 tags:
   - "Updates"
 image: "~/assets/images/blog/2025/New-Mage-OS-Website.png"

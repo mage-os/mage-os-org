@@ -4,7 +4,7 @@ publishDate: "2023-02-28T00:00:00.000Z"
 category: "Updates"
 author: "mage-os-team"
 draft: false
-excerpt: "See\_Adam Crossland’s NX demo for a sneak peek of where Mage-OS tech is headed. Adam Crossland and Damien Retzinger have been working on using a tool called NX..."
+excerpt: "Adam Crossland and Damien Retzinger map the Mage-OS code with NX so tests run only for what a change affects. Plus the new website and the association's status."
 image: "~/assets/images/blog/2023/Dependency-Graphs-Website-and-more.png"
 ---
 

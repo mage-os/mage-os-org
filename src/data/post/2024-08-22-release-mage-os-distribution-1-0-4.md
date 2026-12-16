@@ -4,7 +4,7 @@ publishDate: "2024-08-22T00:00:00.000Z"
 category: "Releases"
 author: "mage-os-team"
 draft: false
-excerpt: "We are proud to announce Mage-OS Distribution version 1.0.4 is now available! This Mage-OS update brings parity with Magento Open Source 2.4.7-p2, which was..."
+excerpt: "Mage-OS Distribution 1.0.4 brings parity with Magento Open Source 2.4.7-p2 and its security fixes, and the Magento mirror adds 2.4.4-p10, 2.4.5-p9 and 2.4.6-p7."
 tags:
   - "Updates"
 image: "~/assets/images/blog/2024/New-Mage-OS-Website.png"

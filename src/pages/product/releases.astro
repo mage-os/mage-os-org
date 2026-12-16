@@ -9,16 +9,19 @@ import { Icon } from 'astro-icon/components';
 import CodeBlock from '~/components/ui/CodeBlock.astro';
 import Callout from '~/components/ui/Callout.astro';
 import { getLatestSpecs } from '~/utils/systemSpecs';
+import { migrationScriptCommand, migrationScriptMagentoVersion } from '~/utils/migrationScript';
 
 const releasePosts = await findReleasePosts();
 const latestRelease = releasePosts.length > 0 ? releasePosts[0] : null;
 
 // The upgrade steps name the exact latest release: require-commerce warns about version ranges.
-const { mageosVersion: latestVersion } = await getLatestSpecs();
+const { mageosVersion: latestVersion, magentoBase } = await getLatestSpecs();
 
 const metadata = {
-  title: 'Releases',
-  description: 'Download the latest Mage-OS release and view the complete version history with release notes.',
+  title: 'Mage-OS Releases and Migration from Magento Open Source',
+  ignoreTitleTemplate: true,
+  description:
+    'Find the latest Mage-OS release and the Magento Open Source version it builds on. Browse release notes and learn how to install or upgrade your store.',
   openGraph: {
     images: [{ url: '/og/page/releases.png', width: 1200, height: 630 }],
   },
@@ -46,6 +49,15 @@ const metadata = {
             <time datetime={String(latestRelease.publishDate)}>
               Released {getFormattedDate(latestRelease.publishDate)}
             </time>
+            {latestRelease.title.includes(latestVersion) && (
+              <span class="block sm:inline">
+                <span class="hidden sm:inline" aria-hidden="true">
+                  {' '}
+                  ·{' '}
+                </span>
+                Built on Magento Open Source {magentoBase}
+              </span>
+            )}
           </div>
           {latestRelease.excerpt && <p class="mt-4 text-muted dark:text-slate-300">{latestRelease.excerpt}</p>}
           <a
@@ -73,11 +85,10 @@ const metadata = {
       </p>
 
       <h2>Migrate from Magento Open Source</h2>
-      <p>Switch your existing Magento 2.4.8+ store to Mage-OS with our automated migration script:</p>
-      <CodeBlock
-        code="bash <(curl -s https://raw.githubusercontent.com/mage-os-lab/migrate-m2-to-mageos/refs/heads/main/migrate-to-mage-os.sh)"
-        lang="bash"
-      />
+      <p>
+        Switch your existing Magento {migrationScriptMagentoVersion} store to Mage-OS with our automated migration script:
+      </p>
+      <CodeBlock code={migrationScriptCommand} lang="bash" />
       <Callout type="warning" title="Important">
         Run in developer mode on a local or staging environment only. See the{' '}
         <a href="/get-started/migration-guide/" class="underline">Migration Guide</a> for full requirements and manual migration
@@ -271,7 +282,7 @@ composer create-project --repository-url=https://upstream-nightly.mage-os.org/ m
         lang="bash"
       />
 
-      <h3>Magento Mirrors</h3>
+      <h3 id="magento-mirrors">Magento Mirrors</h3>
       <p>
         Mage-OS provides public Magento Open Source mirrors for installing Magento without Adobe Marketplace
         authentication:
