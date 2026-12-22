@@ -1,4 +1,5 @@
-import { z, defineCollection } from 'astro:content';
+import { defineCollection } from 'astro:content';
+import { z } from 'astro/zod';
 import { glob } from 'astro/loaders';
 
 const metadataDefinition = () =>
@@ -7,7 +8,7 @@ const metadataDefinition = () =>
       title: z.string().optional(),
       ignoreTitleTemplate: z.boolean().optional(),
 
-      canonical: z.string().url().optional(),
+      canonical: z.url().optional(),
 
       robots: z
         .object({
@@ -53,7 +54,7 @@ const authorCollection = defineCollection({
     slug: z.string(),
     avatar: z.string().optional(),
     bio: z.string().optional(),
-    website: z.string().url().optional(),
+    website: z.url().optional(),
     social: z
       .object({
         github: z.string().optional(),
@@ -93,7 +94,7 @@ const eventCollection = defineCollection({
     endDate: z.coerce.date().optional(),
     location: z.string().optional(),
     venue: z.string().optional(),
-    url: z.string().url().optional(),
+    url: z.url().optional(),
     excerpt: z.string().optional(),
     image: z.string().optional(),
     imageAlt: z.string().optional(),
