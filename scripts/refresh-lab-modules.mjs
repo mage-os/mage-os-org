@@ -51,10 +51,18 @@ const excludedRepositories = new Set([
 const excludedGraduatedRepositories = new Set(['module-demo-package']);
 
 // Install steps for a Lab module that is on neither Packagist nor
-// repo.mage-os.org: Composer needs its GitHub repository as a source first.
-const installFromGitHub = (repository) =>
-  `composer config repositories.${repository.replace(/^module-/, 'mageos-')} vcs https://github.com/${ORGANISATION}/${repository}\n` +
-  `composer require mage-os/${repository}`;
+// repo.mage-os.org: Composer needs its GitHub repository as a source first, and
+// those of the unpublished Lab modules it depends on. Set `packages` when the
+// Composer name differs from the repository's, or when the module has no release
+// yet and needs `:dev-main`.
+const installFromGitHub = (repository, { dependencies = [], packages = `mage-os/${repository}` } = {}) =>
+  [
+    ...[...dependencies, repository].map(
+      (name) =>
+        `composer config repositories.${name.replace(/^module-/, 'mageos-')} vcs https://github.com/${ORGANISATION}/${name}`
+    ),
+    `composer require ${packages}`,
+  ].join('\n');
 
 const curation = {
   'module-admin-activity-log': {
@@ -173,6 +181,23 @@ const curation = {
       'Install the admin module to browse compatibility and quality signals under System → Extensions → Extension Directory, or use the public directory site.',
     requirements: 'PHP 8.1+; Mage-OS or Magento 2.4',
   },
+  'e2e-tests': {
+    title: 'End-to-End Tests',
+    category: 'Developer tools',
+    kind: 'Test suite',
+    summary:
+      'Playwright tests that check a Mage-OS release can be browsed, take an order, and be managed in the admin.',
+    howToUse:
+      'Copy .env.example to .env, set PLAYWRIGHT_BASE_URL to a test store, seed the catalog with the fixture profile, then run npm test.',
+    requirements: 'Node.js; a Mage-OS or Magento 2 test store with an admin account',
+    install: [
+      'git clone https://github.com/mage-os-lab/e2e-tests',
+      'cd e2e-tests',
+      'npm ci',
+      'npx playwright install --with-deps chromium',
+    ].join('\n'),
+    note: 'Never point it at a live store: it creates customers, products, and orders. The admin tests need MageOS_PasskeyAuth and Magento_TwoFactorAuth disabled.',
+  },
   'graphql-playground': {
     title: 'GraphQL Playground',
     category: 'Developer tools',
@@ -180,6 +205,7 @@ const curation = {
     summary: 'An in-store GraphiQL workspace for exploring Mage-OS and Magento GraphQL queries and mutations.',
     howToUse: 'Enable the module, then open /graphiql while the store is in developer mode.',
     requirements: 'PHP 8.1+; Mage-OS or Magento 2 with GraphQL',
+    install: installFromGitHub('graphql-playground', { packages: 'mageos/graphql-playground' }),
     status: 'Experimental',
     note: 'The maintainers explicitly state that this module is not intended for production use.',
   },
@@ -248,6 +274,12 @@ const curation = {
     howToUse:
       'Evaluate it in development, build a workflow from a trigger, conditions, and actions, then test it in dry-run mode before activation.',
     requirements: 'Mage-OS or Magento 2; currently pre-alpha',
+    install: [
+      'git clone https://github.com/mage-os-lab/magento-workflows',
+      "composer config repositories.mageos-workflows path 'magento-workflows/src/*'",
+      'composer config minimum-stability dev',
+      'composer require mage-os/workflows-suite:dev-main',
+    ].join('\n'),
     status: 'Experimental',
     note: 'The project is pre-alpha and should not yet be used in production.',
   },
@@ -302,6 +334,7 @@ const curation = {
     summary: 'Lets each admin user view backend dates and times in their own time zone.',
     howToUse: 'Install the module, run setup:upgrade, and choose a time zone in each admin user profile.',
     requirements: 'PHP 8.1+; Mage-OS or Magento 2',
+    install: installFromGitHub('module-admin-user-time-zone'),
   },
   'module-advanced-report': {
     title: 'Advanced Report',
@@ -450,6 +483,7 @@ const curation = {
     howToUse:
       'Install alongside Blog and SEO, then configure the organisation under Marketing → SEO → Organization; no extra bridge settings are required.',
     requirements: 'PHP 8.3–8.5; Magento 2.4.7+ or Mage-OS; Blog ^1.3; SEO ^2.0',
+    install: installFromGitHub('module-blog-seo'),
   },
   'module-catalog-image-cleanup': {
     title: 'Catalog Image Cleanup',
@@ -460,6 +494,7 @@ const curation = {
     howToUse:
       'Run mageos:catalog-images:cleanup with --dry-run first, review the report, then use --backup to move unused files before enabling automatic cleanup.',
     requirements: 'PHP 8.1+; Mage-OS or Magento 2; local media filesystem',
+    install: installFromGitHub('module-catalog-image-cleanup'),
     note: 'Back up media before cleanup. The CLI does not scan remote storage such as S3.',
   },
   'module-catalog-data-ai': {
@@ -479,6 +514,7 @@ const curation = {
     howToUse:
       'Configure the payment routes used by the storefront and set failure limits, then monitor blocked requests before tightening enforcement.',
     requirements: 'Mage-OS or Magento 2; Magewire or headless checkout',
+    install: installFromGitHub('module-checkout-guard', { packages: 'mage-os/module-checkout-guard:dev-main' }),
   },
   'module-content-schedule': {
     title: 'Content Schedule',
@@ -504,6 +540,32 @@ const curation = {
     install: installFromGitHub('module-content-versions'),
     note: 'Each update changes a single page or block; there are no campaigns that group several.',
   },
+  'module-customer-custom-attributes': {
+    title: 'Customer Custom Attributes',
+    category: 'Storefront',
+    kind: 'Commerce module',
+    summary:
+      'Adds your own customer and address fields to the account forms and Hyvä Checkout, and keeps every answer on the order.',
+    howToUse:
+      'Create a field under Stores → Attributes → Customer Attributes or Customer Address Attributes, choose where it appears under Show in Forms, then flush the cache.',
+    requirements: 'PHP 8.3–8.5; Mage-OS or Magento Open Source 2.4.9; built for Hyvä Theme and Hyvä Checkout',
+    install: installFromGitHub('module-customer-custom-attributes'),
+    note: 'Luma shows the fields in the account and address forms only, not in customer sections of the checkout. GraphQL is not supported.',
+  },
+  'module-customer-custom-attributes-hyva-checkout': {
+    title: 'Customer Custom Attributes for Hyvä Checkout',
+    category: 'Storefront',
+    kind: 'Compatibility module',
+    summary:
+      'Shows Customer Custom Attributes in Hyvä Checkout, and hides or reveals fields as the customer fills in the form.',
+    howToUse:
+      'Install the same version as the main module, tick Hyvä Checkout under Show in Forms on a customer attribute, then set its position in the checkout.',
+    requirements: 'PHP 8.3–8.5; Customer Custom Attributes; Hyvä Checkout 1.3.15+ or 3.x',
+    install: installFromGitHub('module-customer-custom-attributes-hyva-checkout', {
+      dependencies: ['module-customer-custom-attributes'],
+    }),
+    note: 'Hyvä Checkout is a licensed product, so set up access to its Composer repository first.',
+  },
   'module-customer-two-factor-auth': {
     title: 'Customer Two-Factor Authentication',
     category: 'Security & access',
@@ -513,6 +575,7 @@ const curation = {
     howToUse:
       'Install the module, enable customer two-factor authentication, and let customers enrol an authenticator from their account.',
     requirements: 'Mage-OS or Magento 2; Luma or Hyvä',
+    install: installFromGitHub('module-customer-two-factor-auth', { packages: 'mage-os/module-login-two-factor-auth' }),
   },
   'module-dashboard-chart': {
     title: 'Dashboard Charts',
@@ -531,6 +594,21 @@ const curation = {
     summary: 'Builds order contract PDFs and sends them to an external provider for digital signature.',
     howToUse: 'Configure a signature provider and PDF template, then initiate and track signing for eligible orders.',
     requirements: 'PHP 8.1–8.5; Mage-OS or Magento 2; supported signature provider',
+    install: installFromGitHub('module-digital-signature'),
+  },
+  'module-digital-signature-hyva': {
+    title: 'Digital Signature for Hyvä',
+    category: 'Admin & operations',
+    kind: 'Compatibility module',
+    summary:
+      'Hyvä templates for Digital Signature: the opt-in in the cart and cart drawer, and signed documents on the order page.',
+    howToUse:
+      'Install it with Digital Signature, run bin/magento hyva:config:generate, and rebuild your theme’s Tailwind CSS. Providers and PDF templates are set up in the main module.',
+    requirements: 'PHP 8.1–8.5; Digital Signature; Hyvä Theme',
+    install: installFromGitHub('module-digital-signature-hyva', {
+      dependencies: ['module-digital-signature'],
+      packages: 'mage-os/module-digital-signature mage-os/module-digital-signature-hyva',
+    }),
   },
   'module-eav-debug-views': {
     title: 'EAV Debug Views',
@@ -604,6 +682,7 @@ const curation = {
     howToUse:
       'Install the module, enable Inline Documentation under Stores → Configuration → Advanced, then use the help markers beside configuration fields.',
     requirements: 'Mage-OS or Magento 2; no external documentation service required',
+    install: installFromGitHub('module-inline-docs', { packages: 'mage-os-lab/module-inline-docs:dev-main' }),
   },
   'module-js-replacement': {
     title: 'JavaScript Replacement',
@@ -668,6 +747,7 @@ const curation = {
     howToUse:
       'Enable it on a development store, configure the semantic model, and compare ranked results against the native search fallback.',
     requirements: 'Mage-OS 3.5; OpenSearch; embedding model',
+    install: installFromGitHub('module-opensearch-hybrid', { packages: 'mage-os/module-opensearch-hybrid:dev-main' }),
     status: 'Experimental',
     note: 'The repository describes the current implementation as an engineering pilot.',
   },
@@ -680,6 +760,9 @@ const curation = {
     howToUse:
       'Create a candidate in the admin workbench, run guided result reviews, then activate it only after the evidence is accepted.',
     requirements: 'Mage-OS or Magento 2; OpenSearch',
+    install: installFromGitHub('module-opensearch-relevance-workbench', {
+      packages: 'mage-os/module-opensearch-relevance-workbench:dev-main',
+    }),
     status: 'Experimental',
   },
   'module-opentelemetry': {
@@ -701,6 +784,9 @@ const curation = {
     howToUse:
       'Install the module and request Page Builder content through its GraphQL fields instead of consuming rendered HTML.',
     requirements: 'Mage-OS or Magento 2 with Page Builder and GraphQL',
+    install: installFromGitHub('module-page-builder-graph-ql', {
+      packages: 'mage-os/module-page-builder-graph-ql:dev-main',
+    }),
   },
   'module-page-builder-improved': {
     title: 'Page Builder Improved',
@@ -711,6 +797,7 @@ const curation = {
     howToUse:
       'Install the package, then enable the modules you want: components, example components, the editor panel, and layout settings.',
     requirements: 'PHP 8.3–8.5; Mage-OS 1.3–3.x or Magento Open Source 2.4.8–2.4.9; Page Builder 2.2.6 or 2.2.7',
+    install: installFromGitHub('module-page-builder-improved'),
     note: 'Pinned to Page Builder 2.2.6 and 2.2.7, because it overrides private Page Builder APIs.',
   },
   'module-passkey-auth': {
@@ -752,6 +839,28 @@ const curation = {
     install: installFromGitHub('module-quick-order'),
     note: 'Visitors who are not logged in are sent to the login page unless their group is allowed. Bundles are ordered from their product page, and Hyvä themes need a Tailwind rebuild after installing.',
   },
+  'module-redirect': {
+    title: 'Redirect Manager',
+    category: 'SEO & discovery',
+    kind: 'Commerce module',
+    summary:
+      'Manages exact and wildcard redirects per store, rules that apply only on a 404, and redirects for removed products.',
+    howToUse:
+      'Add rules under Marketing → SEO → Redirects, or import them as CSV, then use Test a URL to see which rule answers.',
+    requirements: 'PHP 8.3–8.5; Magento 2.4.7+ or Mage-OS; SEO ^2.0',
+    note: 'Automatic redirects for disabled and removed products are off by default. Keep the Redirect Rules cache type enabled, or every storefront request rebuilds the rule index.',
+  },
+  'module-redirect-graphql': {
+    title: 'Redirect Manager GraphQL',
+    category: 'SEO & discovery',
+    kind: 'Headless module',
+    summary:
+      'Applies Redirect Manager rules to the GraphQL route query, so headless storefronts redirect like Luma and Hyvä.',
+    howToUse:
+      'Install it with Redirect Manager, then read redirect_code and relative_url from the route query in your storefront.',
+    requirements: 'PHP 8.3–8.5; Magento 2.4.7+ or Mage-OS; Redirect Manager',
+    note: 'URLs that match a rule are never page-cached, and the deprecated urlResolver query is not covered.',
+  },
   'module-require-js-optimizer': {
     title: 'RequireJS Optimizer',
     category: 'Performance & runtime',
@@ -760,6 +869,7 @@ const curation = {
     howToUse:
       'Evaluate on a development store, configure replacement rules, and verify every affected storefront flow.',
     requirements: 'PHP 8.1+; Mage-OS or Magento 2 with RequireJS storefront assets',
+    install: installFromGitHub('module-require-js-optimizer'),
     status: 'Experimental',
     note: 'The README describes this as a proof of concept with incomplete controller handling.',
   },
@@ -802,6 +912,7 @@ const curation = {
     howToUse:
       'Create stores in the admin, choose Google Maps or OpenStreetMap, then link the locator page from the storefront.',
     requirements: 'PHP 8.1+; Mage-OS or Magento 2; map provider configuration',
+    install: installFromGitHub('module-store-locator'),
   },
   'module-template-parser': {
     title: 'Template Parser',
@@ -822,6 +933,39 @@ const curation = {
     howToUse: 'Install it with theme-frontend-uikit, then use its asset compilation and theme utility features.',
     requirements: 'PHP 8.1+; Mage-OS or Magento 2; UIkit frontend theme',
   },
+  'module-turnstile': {
+    title: 'Turnstile',
+    category: 'Security & access',
+    kind: 'Security concept',
+    summary: 'A reserved Lab project for Cloudflare Turnstile as a captcha type in the reCAPTCHA settings.',
+    howToUse: 'Not installable yet; follow the open pull request in the repository for the first implementation.',
+    requirements: 'Not yet documented',
+    install: 'Not installable yet',
+    status: 'Incubating',
+    note: 'The repository does not yet contain an implementation.',
+  },
+  'module-turnstile-graph-ql': {
+    title: 'Turnstile GraphQL',
+    category: 'Security & access',
+    kind: 'Security concept',
+    summary: 'A reserved Lab project that gives headless storefronts the Turnstile configuration through GraphQL.',
+    howToUse: 'Not installable yet; follow the open pull request in the repository for the first implementation.',
+    requirements: 'Not yet documented',
+    install: 'Not installable yet',
+    status: 'Incubating',
+    note: 'The repository does not yet contain an implementation.',
+  },
+  'module-turnstile-hyva': {
+    title: 'Turnstile for Hyvä',
+    category: 'Security & access',
+    kind: 'Security concept',
+    summary: 'A reserved Lab project for the Turnstile captcha on Hyvä storefronts.',
+    howToUse: 'Not installable yet; follow the open pull request in the repository for the first implementation.',
+    requirements: 'Not yet documented',
+    install: 'Not installable yet',
+    status: 'Incubating',
+    note: 'The repository does not yet contain an implementation.',
+  },
   'module-uikit-js-replacement': {
     title: 'UIkit JavaScript Replacement',
     category: 'Developer tools',
@@ -829,6 +973,7 @@ const curation = {
     summary: 'Removes selected unnecessary JavaScript dependencies from UIkit-based storefront themes.',
     howToUse: 'Test with the UIkit theme in development and verify affected customer journeys before wider use.',
     requirements: 'PHP 8.1+; UIkit frontend theme',
+    install: installFromGitHub('module-uikit-js-replacement', { dependencies: ['module-require-js-optimizer'] }),
     status: 'Experimental',
     note: 'The README labels this a proof of concept and notes incomplete controller handling.',
   },
@@ -839,6 +984,7 @@ const curation = {
     summary: 'Provides the storefront navigation implementation for the Mage-OS UIkit theme.',
     howToUse: 'Install it with the UIkit theme and configure the standard catalog navigation.',
     requirements: 'PHP 8.1+; UIkit frontend theme',
+    install: installFromGitHub('module-uikit-menu', { dependencies: ['module-require-js-optimizer'] }),
   },
   'module-uikit-product-page': {
     title: 'UIkit Product Page',
@@ -848,6 +994,7 @@ const curation = {
     howToUse:
       'Install it with the UIkit theme and validate product configuration, media, pricing, and cart interactions.',
     requirements: 'PHP 8.1+; UIkit frontend theme',
+    install: installFromGitHub('module-uikit-product-page', { dependencies: ['module-require-js-optimizer'] }),
   },
   'module-vanilla-core': {
     title: 'Vanilla Core',
