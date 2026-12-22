@@ -1,7 +1,7 @@
 {
   "schemaVersion": 4,
   "organisation": "mage-os-lab",
-  "catalogueUpdatedAt": "2026-12-21T14:16:15.797Z",
+  "catalogueUpdatedAt": "2026-12-22T11:32:50.205Z",
   "methodology": {
     "label": "Repository quality signals",
     "totalSignals": 6,
@@ -34,7 +34,7 @@
       "archived": false,
       "sourceUpdatedAt": "2026-10-25T17:30:34Z",
       "sourceCommit": "5f8f337f6c1fb0d330d0f20ff3b9a9b948feb54c",
-      "dataCheckedAt": "2026-12-21T14:16:15.797Z",
+      "dataCheckedAt": "2026-12-22T11:32:50.205Z",
       "latestRelease": null,
       "language": "Python",
       "license": "OSL-3.0",
@@ -66,23 +66,23 @@
     },
     {
       "slug": "e2e-tests",
-      "title": "E2e Tests",
+      "title": "End-to-End Tests",
       "repository": "e2e-tests",
       "url": "https://github.com/mage-os-lab/e2e-tests",
       "issuesUrl": "https://github.com/mage-os-lab/e2e-tests/issues",
-      "summary": "Browser-based end-to-end tests for Mage-OS, run as a release gate",
-      "category": "Other",
-      "kind": "Lab project",
-      "howToUse": "See the repository README for current usage guidance.",
-      "install": "See the repository for installation guidance",
-      "requirements": "See repository documentation",
+      "summary": "Playwright tests that check a Mage-OS release can be browsed, take an order, and be managed in the admin.",
+      "category": "Developer tools",
+      "kind": "Test suite",
+      "howToUse": "Copy .env.example to .env, set PLAYWRIGHT_BASE_URL to a test store, seed the catalog with the fixture profile, then run npm test.",
+      "install": "git clone https://github.com/mage-os-lab/e2e-tests\ncd e2e-tests\nnpm ci\nnpx playwright install --with-deps chromium",
+      "requirements": "Node.js; a Mage-OS or Magento 2 test store with an admin account",
       "compatibility": "Check the package constraints and README against your store version before installing.",
-      "caveat": null,
+      "caveat": "Never point it at a live store: it creates customers, products, and orders. The admin tests need MageOS_PasskeyAuth and Magento_TwoFactorAuth disabled.",
       "package": null,
       "archived": false,
       "sourceUpdatedAt": "2026-12-19T00:39:40Z",
       "sourceCommit": "3dd77e767d91a9f97eeb1958522c8209c6a0be12",
-      "dataCheckedAt": "2026-12-21T14:16:15.797Z",
+      "dataCheckedAt": "2026-12-22T11:32:50.205Z",
       "latestRelease": null,
       "language": "TypeScript",
       "license": null,
@@ -104,12 +104,12 @@
         }
       ],
       "quality": {
-        "score": 3,
+        "score": 4,
         "total": 6,
         "label": "Developing",
         "signals": {
           "documentation": true,
-          "installable": false,
+          "installable": true,
           "release": false,
           "tests": true,
           "automation": false,
@@ -127,7 +127,7 @@
       "category": "Developer tools",
       "kind": "Developer module",
       "howToUse": "Enable the module, then open /graphiql while the store is in developer mode.",
-      "install": "composer require mageos/graphql-playground",
+      "install": "composer config repositories.graphql-playground vcs https://github.com/mage-os-lab/graphql-playground\ncomposer require mageos/graphql-playground",
       "requirements": "PHP 8.1+; Mage-OS or Magento 2 with GraphQL",
       "compatibility": "Check the package constraints and README against your store version before installing.",
       "caveat": "The maintainers explicitly state that this module is not intended for production use.",
@@ -135,7 +135,7 @@
       "archived": false,
       "sourceUpdatedAt": "2026-12-17T02:56:41Z",
       "sourceCommit": "24242db64502086122972188cbe2ada4d6cc8af8",
-      "dataCheckedAt": "2026-12-21T14:16:15.797Z",
+      "dataCheckedAt": "2026-12-22T11:32:50.205Z",
       "latestRelease": {
         "tag": "0.1.0",
         "date": "2023-12-17T17:39:51Z"
@@ -191,7 +191,7 @@
       "archived": false,
       "sourceUpdatedAt": "2026-12-05T18:36:36Z",
       "sourceCommit": "ed9b40715177ac6aad193030d235a38ce2bb2fdd",
-      "dataCheckedAt": "2026-12-21T14:16:15.797Z",
+      "dataCheckedAt": "2026-12-22T11:32:50.205Z",
       "latestRelease": {
         "tag": "1.0.1",
         "date": "2026-10-25T18:53:22Z"
@@ -247,7 +247,7 @@
       "archived": false,
       "sourceUpdatedAt": "2026-12-05T18:36:38Z",
       "sourceCommit": "70c653f63ff5addedb7059aa886a1c6dcc1b1e3f",
-      "dataCheckedAt": "2026-12-21T14:16:15.797Z",
+      "dataCheckedAt": "2026-12-22T11:32:50.205Z",
       "latestRelease": {
         "tag": "1.0.1",
         "date": "2026-10-25T18:53:20Z"
@@ -303,7 +303,7 @@
       "archived": false,
       "sourceUpdatedAt": "2026-12-01T10:19:53Z",
       "sourceCommit": "66cc57c054625739d42760534514cd5db102ae3a",
-      "dataCheckedAt": "2026-12-21T14:16:15.797Z",
+      "dataCheckedAt": "2026-12-22T11:32:50.205Z",
       "latestRelease": {
         "tag": "0.2.2",
         "date": "2026-07-08T16:00:25Z"
@@ -376,7 +376,7 @@
       "category": "AI & automation",
       "kind": "Automation suite",
       "howToUse": "Evaluate it in development, build a workflow from a trigger, conditions, and actions, then test it in dry-run mode before activation.",
-      "install": "composer require mage-os/workflows-monorepo",
+      "install": "git clone https://github.com/mage-os-lab/magento-workflows\ncomposer config repositories.mageos-workflows path 'magento-workflows/src/*'\ncomposer config minimum-stability dev\ncomposer require mage-os/workflows-suite:dev-main",
       "requirements": "Mage-OS or Magento 2; currently pre-alpha",
       "compatibility": "Check the package constraints and README against your store version before installing.",
       "caveat": "The project is pre-alpha and should not yet be used in production.",
@@ -384,7 +384,7 @@
       "archived": false,
       "sourceUpdatedAt": "2026-12-05T18:08:01Z",
       "sourceCommit": "5938f3284bebcf3ec525b3294927958f55d8f85b",
-      "dataCheckedAt": "2026-12-21T14:16:15.797Z",
+      "dataCheckedAt": "2026-12-22T11:32:50.205Z",
       "latestRelease": null,
       "language": "PHP",
       "license": "OSL-3.0",
@@ -440,9 +440,9 @@
       "caveat": null,
       "package": "@mage-os/magento2-lsp",
       "archived": false,
-      "sourceUpdatedAt": "2026-12-01T09:21:42Z",
-      "sourceCommit": "13bb8454de562038a1e50dbbab9942d0b460205a",
-      "dataCheckedAt": "2026-12-21T14:16:15.797Z",
+      "sourceUpdatedAt": "2026-12-22T10:29:28Z",
+      "sourceCommit": "f113935574031e4c6b11281bb902cc582ba4455c",
+      "dataCheckedAt": "2026-12-22T11:32:50.205Z",
       "latestRelease": {
         "tag": "1.0.1",
         "date": "2026-04-14T13:49:44Z"
@@ -451,9 +451,9 @@
       "license": "MIT",
       "stars": 31,
       "forks": 8,
-      "openIssues": 6,
+      "openIssues": 4,
       "defaultBranch": "main",
-      "commitCount": 98,
+      "commitCount": 104,
       "contributors": [
         {
           "login": "Vinai",
@@ -463,6 +463,11 @@
         {
           "login": "DavidLambauer",
           "url": "https://github.com/DavidLambauer",
+          "contributions": 6
+        },
+        {
+          "login": "SilinMykola",
+          "url": "https://github.com/SilinMykola",
           "contributions": 5
         },
         {
@@ -513,7 +518,7 @@
       "archived": true,
       "sourceUpdatedAt": "2023-10-06T08:10:55Z",
       "sourceCommit": "ec2a26ee2f4d98eafc307678c5321b279debab49",
-      "dataCheckedAt": "2026-12-21T14:16:15.797Z",
+      "dataCheckedAt": "2026-12-22T11:32:50.205Z",
       "latestRelease": null,
       "language": null,
       "license": null,
@@ -564,9 +569,9 @@
       "caveat": "Off by default, and it only emails newsletter subscribers unless set otherwise. On the Luma checkout, guests are reminded only after the shipping step; Hyvä Checkout has not been verified.",
       "package": "mage-os/module-abandoned-cart",
       "archived": false,
-      "sourceUpdatedAt": "2026-12-17T07:27:19Z",
+      "sourceUpdatedAt": "2026-12-22T00:44:16Z",
       "sourceCommit": "3f19d16eb0ee59c694586f3dbccfaf84b8fe7d28",
-      "dataCheckedAt": "2026-12-21T14:16:15.797Z",
+      "dataCheckedAt": "2026-12-22T11:32:50.205Z",
       "latestRelease": {
         "tag": "1.5.0",
         "date": "2026-11-28T16:44:19Z"
@@ -575,7 +580,7 @@
       "license": "OSL-3.0",
       "stars": 0,
       "forks": 0,
-      "openIssues": 0,
+      "openIssues": 1,
       "defaultBranch": "main",
       "commitCount": 25,
       "contributors": [
@@ -627,7 +632,7 @@
       "archived": false,
       "sourceUpdatedAt": "2026-10-26T03:01:16Z",
       "sourceCommit": null,
-      "dataCheckedAt": "2026-12-21T14:16:15.797Z",
+      "dataCheckedAt": "2026-12-22T11:32:50.205Z",
       "latestRelease": null,
       "language": null,
       "license": null,
@@ -669,7 +674,7 @@
       "archived": false,
       "sourceUpdatedAt": "2026-07-21T14:21:57Z",
       "sourceCommit": "0ab87073c770c500c972197485b1370b68ed48c3",
-      "dataCheckedAt": "2026-12-21T14:16:15.797Z",
+      "dataCheckedAt": "2026-12-22T11:32:50.205Z",
       "latestRelease": {
         "tag": "0.9.3",
         "date": "2026-07-21T14:21:57Z"
@@ -717,7 +722,7 @@
       "category": "Admin & operations",
       "kind": "Admin module",
       "howToUse": "Install the module, run setup:upgrade, and choose a time zone in each admin user profile.",
-      "install": "composer require mage-os/module-admin-user-time-zone",
+      "install": "composer config repositories.mageos-admin-user-time-zone vcs https://github.com/mage-os-lab/module-admin-user-time-zone\ncomposer require mage-os/module-admin-user-time-zone",
       "requirements": "PHP 8.1+; Mage-OS or Magento 2",
       "compatibility": "Check the package constraints and README against your store version before installing.",
       "caveat": null,
@@ -725,7 +730,7 @@
       "archived": false,
       "sourceUpdatedAt": "2026-12-05T19:45:21Z",
       "sourceCommit": "b238b2e47577fa90de0aa48351258edd1820b76f",
-      "dataCheckedAt": "2026-12-21T14:16:15.797Z",
+      "dataCheckedAt": "2026-12-22T11:32:50.205Z",
       "latestRelease": null,
       "language": "PHP",
       "license": "MIT",
@@ -773,7 +778,7 @@
       "archived": false,
       "sourceUpdatedAt": "2026-12-19T16:47:38Z",
       "sourceCommit": "f22261d452296a104b715b3a7a1e7fc89c4b4b19",
-      "dataCheckedAt": "2026-12-21T14:16:15.797Z",
+      "dataCheckedAt": "2026-12-22T11:32:50.205Z",
       "latestRelease": {
         "tag": "1.0.2",
         "date": "2026-12-09T16:20:10Z"
@@ -839,7 +844,7 @@
       "archived": false,
       "sourceUpdatedAt": "2026-12-05T19:45:23Z",
       "sourceCommit": "2d0341b85fa8cde77818432c136f8b7f429f7bc6",
-      "dataCheckedAt": "2026-12-21T14:16:15.797Z",
+      "dataCheckedAt": "2026-12-22T11:32:50.205Z",
       "latestRelease": {
         "tag": "1.2.5",
         "date": "2026-07-28T02:40:34Z"
@@ -910,7 +915,7 @@
       "archived": false,
       "sourceUpdatedAt": "2026-12-05T18:08:11Z",
       "sourceCommit": "3175160388d0593bef472af90a538cd4e70392de",
-      "dataCheckedAt": "2026-12-21T14:16:15.797Z",
+      "dataCheckedAt": "2026-12-22T11:32:50.205Z",
       "latestRelease": {
         "tag": "1.0.0",
         "date": "2026-11-28T23:09:38Z"
@@ -971,7 +976,7 @@
       "archived": false,
       "sourceUpdatedAt": "2026-11-06T18:37:03Z",
       "sourceCommit": "b3c95e8d6e52c0ab37e128dd88c7dff4fb28810f",
-      "dataCheckedAt": "2026-12-21T14:16:15.797Z",
+      "dataCheckedAt": "2026-12-22T11:32:50.205Z",
       "latestRelease": {
         "tag": "2.0.0",
         "date": "2026-10-10T16:00:47Z"
@@ -1022,7 +1027,7 @@
       "archived": false,
       "sourceUpdatedAt": "2026-12-14T19:25:35Z",
       "sourceCommit": "653b73d56159a4fab73a257e379de379d9a3ff7e",
-      "dataCheckedAt": "2026-12-21T14:16:15.797Z",
+      "dataCheckedAt": "2026-12-22T11:32:50.205Z",
       "latestRelease": null,
       "language": "HTML",
       "license": "MIT",
@@ -1080,7 +1085,7 @@
       "archived": false,
       "sourceUpdatedAt": "2026-12-14T19:25:55Z",
       "sourceCommit": "c267a91c975a5437e29307efbc57e17c5848f765",
-      "dataCheckedAt": "2026-12-21T14:16:15.797Z",
+      "dataCheckedAt": "2026-12-22T11:32:50.205Z",
       "latestRelease": null,
       "language": "JavaScript",
       "license": null,
@@ -1133,7 +1138,7 @@
       "archived": false,
       "sourceUpdatedAt": "2026-12-14T19:26:13Z",
       "sourceCommit": "f5803367af06c2051e8f45469b7103685428a15b",
-      "dataCheckedAt": "2026-12-21T14:16:15.797Z",
+      "dataCheckedAt": "2026-12-22T11:32:50.205Z",
       "latestRelease": null,
       "language": "JavaScript",
       "license": null,
@@ -1186,7 +1191,7 @@
       "archived": false,
       "sourceUpdatedAt": "2026-12-14T19:26:27Z",
       "sourceCommit": "99a5cba54cbe2ca80f5bdd4a71ada416699f3828",
-      "dataCheckedAt": "2026-12-21T14:16:15.797Z",
+      "dataCheckedAt": "2026-12-22T11:32:50.205Z",
       "latestRelease": {
         "tag": "0.0.1",
         "date": "2026-11-26T13:56:45Z"
@@ -1240,15 +1245,15 @@
       "caveat": "The repository was created recently and is still empty.",
       "package": "mage-os/module-b2b",
       "archived": false,
-      "sourceUpdatedAt": "2026-12-20T21:49:25Z",
+      "sourceUpdatedAt": "2026-12-21T16:39:11Z",
       "sourceCommit": "6e75849a08587a8ff70293c6831ed738749f05bd",
-      "dataCheckedAt": "2026-12-21T14:16:15.797Z",
+      "dataCheckedAt": "2026-12-22T11:32:50.205Z",
       "latestRelease": null,
       "language": "PHP",
       "license": null,
       "stars": 0,
       "forks": 0,
-      "openIssues": 13,
+      "openIssues": 14,
       "defaultBranch": "main",
       "commitCount": 39,
       "contributors": [
@@ -1295,7 +1300,7 @@
       "archived": false,
       "sourceUpdatedAt": "2026-12-21T02:13:02Z",
       "sourceCommit": "2a35e73a90f336656aa3adb2627554b7973a2795",
-      "dataCheckedAt": "2026-12-21T14:16:15.797Z",
+      "dataCheckedAt": "2026-12-22T11:32:50.205Z",
       "latestRelease": {
         "tag": "v2.0.0",
         "date": "2026-12-16T08:39:23Z"
@@ -1396,7 +1401,7 @@
       "archived": false,
       "sourceUpdatedAt": "2026-12-20T17:03:21Z",
       "sourceCommit": "afec89f11aee4a352dc96e3880e17385fcf4c348",
-      "dataCheckedAt": "2026-12-21T14:16:15.797Z",
+      "dataCheckedAt": "2026-12-22T11:32:50.205Z",
       "latestRelease": {
         "tag": "v1.0.0",
         "date": "2026-09-01T06:53:54Z"
@@ -1459,7 +1464,7 @@
       "category": "SEO & discovery",
       "kind": "Integration module",
       "howToUse": "Install alongside Blog and SEO, then configure the organisation under Marketing → SEO → Organization; no extra bridge settings are required.",
-      "install": "composer require mage-os/module-blog-seo",
+      "install": "composer config repositories.mageos-blog-seo vcs https://github.com/mage-os-lab/module-blog-seo\ncomposer require mage-os/module-blog-seo",
       "requirements": "PHP 8.3–8.5; Magento 2.4.7+ or Mage-OS; Blog ^1.3; SEO ^2.0",
       "compatibility": "Check the package constraints and README against your store version before installing.",
       "caveat": null,
@@ -1467,7 +1472,7 @@
       "archived": false,
       "sourceUpdatedAt": "2026-12-20T06:03:31Z",
       "sourceCommit": "7c3ee75ddf7eb6d11b5f138b42daadf2ba3f9c65",
-      "dataCheckedAt": "2026-12-21T14:16:15.797Z",
+      "dataCheckedAt": "2026-12-22T11:32:50.205Z",
       "latestRelease": {
         "tag": "v1.0.0",
         "date": "2026-10-12T06:43:54Z"
@@ -1523,7 +1528,7 @@
       "archived": false,
       "sourceUpdatedAt": "2026-12-19T17:32:16Z",
       "sourceCommit": "7b4124a15ebb5a70749213a223471eb44d5bc8b6",
-      "dataCheckedAt": "2026-12-21T14:16:15.797Z",
+      "dataCheckedAt": "2026-12-22T11:32:50.205Z",
       "latestRelease": {
         "tag": "2.0.7",
         "date": "2026-12-14T19:50:11Z"
@@ -1616,7 +1621,7 @@
       "category": "Admin & operations",
       "kind": "Maintenance module",
       "howToUse": "Run mageos:catalog-images:cleanup with --dry-run first, review the report, then use --backup to move unused files before enabling automatic cleanup.",
-      "install": "composer require mage-os/module-catalog-image-cleanup",
+      "install": "composer config repositories.mageos-catalog-image-cleanup vcs https://github.com/mage-os-lab/module-catalog-image-cleanup\ncomposer require mage-os/module-catalog-image-cleanup",
       "requirements": "PHP 8.1+; Mage-OS or Magento 2; local media filesystem",
       "compatibility": "Check the package constraints and README against your store version before installing.",
       "caveat": "Back up media before cleanup. The CLI does not scan remote storage such as S3.",
@@ -1624,7 +1629,7 @@
       "archived": false,
       "sourceUpdatedAt": "2026-12-05T19:45:27Z",
       "sourceCommit": "a751b4b3ddd1ec94a778aa00f74b48a3bc276011",
-      "dataCheckedAt": "2026-12-21T14:16:15.797Z",
+      "dataCheckedAt": "2026-12-22T11:32:50.205Z",
       "latestRelease": null,
       "language": "PHP",
       "license": "MIT",
@@ -1664,7 +1669,7 @@
       "category": "Security & access",
       "kind": "Security module",
       "howToUse": "Configure the payment routes used by the storefront and set failure limits, then monitor blocked requests before tightening enforcement.",
-      "install": "composer require mage-os/module-checkout-guard",
+      "install": "composer config repositories.mageos-checkout-guard vcs https://github.com/mage-os-lab/module-checkout-guard\ncomposer require mage-os/module-checkout-guard:dev-main",
       "requirements": "Mage-OS or Magento 2; Magewire or headless checkout",
       "compatibility": "Check the package constraints and README against your store version before installing.",
       "caveat": null,
@@ -1672,7 +1677,7 @@
       "archived": false,
       "sourceUpdatedAt": "2026-09-28T13:06:32Z",
       "sourceCommit": "aa602353bab1cd05f46974d811f58242699bd381",
-      "dataCheckedAt": "2026-12-21T14:16:15.797Z",
+      "dataCheckedAt": "2026-12-22T11:32:50.205Z",
       "latestRelease": null,
       "language": "PHP",
       "license": "OSL-3.0",
@@ -1712,9 +1717,9 @@
       "caveat": "It schedules whether a page or block is enabled, not changes to its content. Content Versions does that.",
       "package": "mage-os/module-content-schedule",
       "archived": false,
-      "sourceUpdatedAt": "2026-12-16T20:57:36Z",
+      "sourceUpdatedAt": "2026-12-22T04:34:12Z",
       "sourceCommit": "81284f122b5a6e4a655d2c1e801d364ac6ccd9e0",
-      "dataCheckedAt": "2026-12-21T14:16:15.797Z",
+      "dataCheckedAt": "2026-12-22T11:32:50.205Z",
       "latestRelease": {
         "tag": "1.3.0",
         "date": "2026-11-28T16:44:23Z"
@@ -1723,7 +1728,7 @@
       "license": "OSL-3.0",
       "stars": 0,
       "forks": 0,
-      "openIssues": 0,
+      "openIssues": 2,
       "defaultBranch": "main",
       "commitCount": 22,
       "contributors": [
@@ -1775,7 +1780,7 @@
       "archived": false,
       "sourceUpdatedAt": "2026-12-16T20:57:38Z",
       "sourceCommit": "3a77fe4be0f5c6ba0e6a4100e6150119697c788f",
-      "dataCheckedAt": "2026-12-21T14:16:15.797Z",
+      "dataCheckedAt": "2026-12-22T11:32:50.205Z",
       "latestRelease": {
         "tag": "1.2.0",
         "date": "2026-11-28T16:44:28Z"
@@ -1824,19 +1829,19 @@
       "repository": "module-customer-custom-attributes",
       "url": "https://github.com/mage-os-lab/module-customer-custom-attributes",
       "issuesUrl": "https://github.com/mage-os-lab/module-customer-custom-attributes/issues",
-      "summary": "A Mage-OS Lab project.",
-      "category": "Other",
-      "kind": "Lab project",
-      "howToUse": "See the repository README for current usage guidance.",
-      "install": "composer require mage-os/module-customer-custom-attributes",
-      "requirements": "PHP ~8.3.0||~8.4.0||~8.5.0; Mage-OS or Magento 2",
+      "summary": "Adds your own customer and address fields to the account forms and Hyvä Checkout, and keeps every answer on the order.",
+      "category": "Storefront",
+      "kind": "Commerce module",
+      "howToUse": "Create a field under Stores → Attributes → Customer Attributes or Customer Address Attributes, choose where it appears under Show in Forms, then flush the cache.",
+      "install": "composer config repositories.mageos-customer-custom-attributes vcs https://github.com/mage-os-lab/module-customer-custom-attributes\ncomposer require mage-os/module-customer-custom-attributes",
+      "requirements": "PHP 8.3–8.5; Mage-OS or Magento Open Source 2.4.9; built for Hyvä Theme and Hyvä Checkout",
       "compatibility": "Check the package constraints and README against your store version before installing.",
-      "caveat": null,
+      "caveat": "Luma shows the fields in the account and address forms only, not in customer sections of the checkout. GraphQL is not supported.",
       "package": "mage-os/module-customer-custom-attributes",
       "archived": false,
       "sourceUpdatedAt": "2026-12-19T10:32:27Z",
       "sourceCommit": "0776bdc1c770554ec98cb451d97fbfd21f618729",
-      "dataCheckedAt": "2026-12-21T14:16:15.797Z",
+      "dataCheckedAt": "2026-12-22T11:32:50.205Z",
       "latestRelease": {
         "tag": "v0.1.3",
         "date": "2026-12-14T12:30:49Z"
@@ -1886,23 +1891,23 @@
     },
     {
       "slug": "module-customer-custom-attributes-hyva-checkout",
-      "title": "Customer Custom Attributes Hyva Checkout",
+      "title": "Customer Custom Attributes for Hyvä Checkout",
       "repository": "module-customer-custom-attributes-hyva-checkout",
       "url": "https://github.com/mage-os-lab/module-customer-custom-attributes-hyva-checkout",
       "issuesUrl": "https://github.com/mage-os-lab/module-customer-custom-attributes-hyva-checkout/issues",
-      "summary": "A Mage-OS Lab project.",
-      "category": "Other",
-      "kind": "Lab project",
-      "howToUse": "See the repository README for current usage guidance.",
-      "install": "composer require mage-os/module-customer-custom-attributes-hyva-checkout",
-      "requirements": "PHP ~8.3.0||~8.4.0||~8.5.0; Mage-OS or Magento 2",
+      "summary": "Shows Customer Custom Attributes in Hyvä Checkout, and hides or reveals fields as the customer fills in the form.",
+      "category": "Storefront",
+      "kind": "Compatibility module",
+      "howToUse": "Install the same version as the main module, tick Hyvä Checkout under Show in Forms on a customer attribute, then set its position in the checkout.",
+      "install": "composer config repositories.mageos-customer-custom-attributes vcs https://github.com/mage-os-lab/module-customer-custom-attributes\ncomposer config repositories.mageos-customer-custom-attributes-hyva-checkout vcs https://github.com/mage-os-lab/module-customer-custom-attributes-hyva-checkout\ncomposer require mage-os/module-customer-custom-attributes-hyva-checkout",
+      "requirements": "PHP 8.3–8.5; Customer Custom Attributes; Hyvä Checkout 1.3.15+ or 3.x",
       "compatibility": "Check the package constraints and README against your store version before installing.",
-      "caveat": null,
+      "caveat": "Hyvä Checkout is a licensed product, so set up access to its Composer repository first.",
       "package": "mage-os/module-customer-custom-attributes-hyva-checkout",
       "archived": false,
       "sourceUpdatedAt": "2026-12-14T12:30:54Z",
       "sourceCommit": "76e31c02232e7a9c3d16cedc914fb47e439aa15b",
-      "dataCheckedAt": "2026-12-21T14:16:15.797Z",
+      "dataCheckedAt": "2026-12-22T11:32:50.205Z",
       "latestRelease": {
         "tag": "v0.1.3",
         "date": "2026-12-14T12:30:56Z"
@@ -1945,7 +1950,7 @@
       "category": "Security & access",
       "kind": "Customer security module",
       "howToUse": "Install the module, enable customer two-factor authentication, and let customers enrol an authenticator from their account.",
-      "install": "composer require mage-os/module-login-two-factor-auth",
+      "install": "composer config repositories.mageos-customer-two-factor-auth vcs https://github.com/mage-os-lab/module-customer-two-factor-auth\ncomposer require mage-os/module-login-two-factor-auth",
       "requirements": "Mage-OS or Magento 2; Luma or Hyvä",
       "compatibility": "Check the package constraints and README against your store version before installing.",
       "caveat": null,
@@ -1953,7 +1958,7 @@
       "archived": false,
       "sourceUpdatedAt": "2026-12-05T19:45:29Z",
       "sourceCommit": "f59c5694629361d8600dc916f0af652752916ad1",
-      "dataCheckedAt": "2026-12-21T14:16:15.797Z",
+      "dataCheckedAt": "2026-12-22T11:32:50.205Z",
       "latestRelease": null,
       "language": "PHP",
       "license": "MIT",
@@ -2001,7 +2006,7 @@
       "archived": false,
       "sourceUpdatedAt": "2026-11-13T14:47:20Z",
       "sourceCommit": "09535aece017be333331247a3e526b880a220c9b",
-      "dataCheckedAt": "2026-12-21T14:16:15.797Z",
+      "dataCheckedAt": "2026-12-22T11:32:50.205Z",
       "latestRelease": {
         "tag": "1.0.0",
         "date": "2026-11-04T14:24:27Z"
@@ -2049,31 +2054,31 @@
       "category": "Admin & operations",
       "kind": "Commerce module",
       "howToUse": "Configure a signature provider and PDF template, then initiate and track signing for eligible orders.",
-      "install": "composer require mage-os/module-digital-signature",
+      "install": "composer config repositories.mageos-digital-signature vcs https://github.com/mage-os-lab/module-digital-signature\ncomposer require mage-os/module-digital-signature",
       "requirements": "PHP 8.1–8.5; Mage-OS or Magento 2; supported signature provider",
       "compatibility": "Check the package constraints and README against your store version before installing.",
       "caveat": null,
       "package": "mage-os/module-digital-signature",
       "archived": false,
-      "sourceUpdatedAt": "2026-12-21T13:57:36Z",
-      "sourceCommit": "e6e81a152844529b29ef446a1ea9e25b3ed5d850",
-      "dataCheckedAt": "2026-12-21T14:16:15.797Z",
+      "sourceUpdatedAt": "2026-12-22T09:59:36Z",
+      "sourceCommit": "ab2eadb72ff97782a01478d7395e07e58a7b781b",
+      "dataCheckedAt": "2026-12-22T11:32:50.205Z",
       "latestRelease": {
-        "tag": "v0.7.7",
-        "date": "2026-12-21T13:57:37Z"
+        "tag": "v0.7.13",
+        "date": "2026-12-21T15:01:20Z"
       },
       "language": "PHP",
       "license": "MIT",
       "stars": 2,
       "forks": 1,
-      "openIssues": 0,
+      "openIssues": 1,
       "defaultBranch": "main",
-      "commitCount": 35,
+      "commitCount": 40,
       "contributors": [
         {
           "login": "cavalier79",
           "url": "https://github.com/cavalier79",
-          "contributions": 30
+          "contributions": 35
         },
         {
           "login": "gianporta",
@@ -2102,39 +2107,39 @@
     },
     {
       "slug": "module-digital-signature-hyva",
-      "title": "Digital Signature Hyva",
+      "title": "Digital Signature for Hyvä",
       "repository": "module-digital-signature-hyva",
       "url": "https://github.com/mage-os-lab/module-digital-signature-hyva",
       "issuesUrl": "https://github.com/mage-os-lab/module-digital-signature-hyva/issues",
-      "summary": "A Mage-OS Lab project.",
-      "category": "Other",
-      "kind": "Lab project",
-      "howToUse": "See the repository README for current usage guidance.",
-      "install": "composer require mage-os/module-digital-signature-hyva",
-      "requirements": "PHP ~8.1.0||~8.2.0||~8.3.0||~8.4.0||~8.5.0; Mage-OS or Magento 2",
+      "summary": "Hyvä templates for Digital Signature: the opt-in in the cart and cart drawer, and signed documents on the order page.",
+      "category": "Admin & operations",
+      "kind": "Compatibility module",
+      "howToUse": "Install it with Digital Signature, run bin/magento hyva:config:generate, and rebuild your theme’s Tailwind CSS. Providers and PDF templates are set up in the main module.",
+      "install": "composer config repositories.mageos-digital-signature vcs https://github.com/mage-os-lab/module-digital-signature\ncomposer config repositories.mageos-digital-signature-hyva vcs https://github.com/mage-os-lab/module-digital-signature-hyva\ncomposer require mage-os/module-digital-signature mage-os/module-digital-signature-hyva",
+      "requirements": "PHP 8.1–8.5; Digital Signature; Hyvä Theme",
       "compatibility": "Check the package constraints and README against your store version before installing.",
       "caveat": null,
       "package": "mage-os/module-digital-signature-hyva",
       "archived": false,
-      "sourceUpdatedAt": "2026-12-21T13:58:30Z",
-      "sourceCommit": "0910884f61066a6951d6c29ce727e23c4903ac45",
-      "dataCheckedAt": "2026-12-21T14:16:15.797Z",
+      "sourceUpdatedAt": "2026-12-22T09:57:55Z",
+      "sourceCommit": "39681e40c500f28fc19dc59f9cc837a3f3ab9ead",
+      "dataCheckedAt": "2026-12-22T11:32:50.205Z",
       "latestRelease": {
-        "tag": "v0.7.7",
-        "date": "2026-12-21T13:57:41Z"
+        "tag": "v0.7.13",
+        "date": "2026-12-21T15:01:26Z"
       },
       "language": "HTML",
       "license": "MIT",
       "stars": 0,
       "forks": 0,
-      "openIssues": 1,
+      "openIssues": 2,
       "defaultBranch": "main",
-      "commitCount": 1,
+      "commitCount": 6,
       "contributors": [
         {
           "login": "cavalier79",
           "url": "https://github.com/cavalier79",
-          "contributions": 1
+          "contributions": 6
         }
       ],
       "quality": {
@@ -2169,7 +2174,7 @@
       "archived": false,
       "sourceUpdatedAt": "2026-04-19T20:56:23Z",
       "sourceCommit": "31be8fa4a9d8af3405895de694950d20d027e6d5",
-      "dataCheckedAt": "2026-12-21T14:16:15.797Z",
+      "dataCheckedAt": "2026-12-22T11:32:50.205Z",
       "latestRelease": {
         "tag": "1.1.0",
         "date": "2026-04-19T20:56:24Z"
@@ -2225,7 +2230,7 @@
       "archived": false,
       "sourceUpdatedAt": "2026-08-02T18:40:47Z",
       "sourceCommit": null,
-      "dataCheckedAt": "2026-12-21T14:16:15.797Z",
+      "dataCheckedAt": "2026-12-22T11:32:50.205Z",
       "latestRelease": null,
       "language": null,
       "license": null,
@@ -2267,7 +2272,7 @@
       "archived": false,
       "sourceUpdatedAt": "2026-12-16T20:57:41Z",
       "sourceCommit": "bf02582f281c004e50d849d950cc6527f7111829",
-      "dataCheckedAt": "2026-12-21T14:16:15.797Z",
+      "dataCheckedAt": "2026-12-22T11:32:50.205Z",
       "latestRelease": {
         "tag": "2.2.0",
         "date": "2026-11-28T16:44:32Z"
@@ -2323,7 +2328,7 @@
       "archived": false,
       "sourceUpdatedAt": "2026-10-23T13:57:18Z",
       "sourceCommit": null,
-      "dataCheckedAt": "2026-12-21T14:16:15.797Z",
+      "dataCheckedAt": "2026-12-22T11:32:50.205Z",
       "latestRelease": null,
       "language": null,
       "license": null,
@@ -2365,7 +2370,7 @@
       "archived": false,
       "sourceUpdatedAt": "2026-12-05T19:29:00Z",
       "sourceCommit": "4c24661e720e9fb20215d0ee233727e811a2b50f",
-      "dataCheckedAt": "2026-12-21T14:16:15.797Z",
+      "dataCheckedAt": "2026-12-22T11:32:50.205Z",
       "latestRelease": {
         "tag": "1.3.0",
         "date": "2026-06-13T08:48:09Z"
@@ -2408,7 +2413,7 @@
       "category": "Admin & operations",
       "kind": "Admin module",
       "howToUse": "Install the module, enable Inline Documentation under Stores → Configuration → Advanced, then use the help markers beside configuration fields.",
-      "install": "composer require mage-os-lab/module-inline-docs",
+      "install": "composer config repositories.mageos-inline-docs vcs https://github.com/mage-os-lab/module-inline-docs\ncomposer require mage-os-lab/module-inline-docs:dev-main",
       "requirements": "Mage-OS or Magento 2; no external documentation service required",
       "compatibility": "Check the package constraints and README against your store version before installing.",
       "caveat": null,
@@ -2416,7 +2421,7 @@
       "archived": false,
       "sourceUpdatedAt": "2026-10-21T14:18:43Z",
       "sourceCommit": "50d5aa61ce2f74e3b734de4f8396655ee76177b6",
-      "dataCheckedAt": "2026-12-21T14:16:15.797Z",
+      "dataCheckedAt": "2026-12-22T11:32:50.205Z",
       "latestRelease": null,
       "language": "JavaScript",
       "license": "MIT",
@@ -2464,7 +2469,7 @@
       "archived": false,
       "sourceUpdatedAt": "2026-12-16T20:57:43Z",
       "sourceCommit": "50a3fcd67b1edd3b20ff2116af9cff4436053ff6",
-      "dataCheckedAt": "2026-12-21T14:16:15.797Z",
+      "dataCheckedAt": "2026-12-22T11:32:50.205Z",
       "latestRelease": {
         "tag": "1.2.0",
         "date": "2026-11-28T16:44:37Z"
@@ -2520,7 +2525,7 @@
       "archived": false,
       "sourceUpdatedAt": "2026-11-23T10:49:32Z",
       "sourceCommit": "c0a4e67c8c7888b485801efbcd63145b248e2b8f",
-      "dataCheckedAt": "2026-12-21T14:16:15.797Z",
+      "dataCheckedAt": "2026-12-22T11:32:50.205Z",
       "latestRelease": null,
       "language": "PHP",
       "license": "MIT",
@@ -2593,7 +2598,7 @@
       "archived": false,
       "sourceUpdatedAt": "2026-12-05T19:45:31Z",
       "sourceCommit": "aea6059e3b0334d53017588fce4502e26fac54c5",
-      "dataCheckedAt": "2026-12-21T14:16:15.797Z",
+      "dataCheckedAt": "2026-12-22T11:32:50.205Z",
       "latestRelease": null,
       "language": "PHP",
       "license": "OSL-3.0",
@@ -2646,7 +2651,7 @@
       "archived": false,
       "sourceUpdatedAt": "2026-05-19T04:31:42Z",
       "sourceCommit": "82f1dedf22c41cdd6e1c91ea391aa852be4b41d6",
-      "dataCheckedAt": "2026-12-21T14:16:15.797Z",
+      "dataCheckedAt": "2026-12-22T11:32:50.205Z",
       "latestRelease": {
         "tag": "1.1.0",
         "date": "2026-05-19T04:31:42Z"
@@ -2704,7 +2709,7 @@
       "category": "SEO & discovery",
       "kind": "Search module",
       "howToUse": "Enable it on a development store, configure the semantic model, and compare ranked results against the native search fallback.",
-      "install": "composer require mage-os/module-opensearch-hybrid",
+      "install": "composer config repositories.mageos-opensearch-hybrid vcs https://github.com/mage-os-lab/module-opensearch-hybrid\ncomposer require mage-os/module-opensearch-hybrid:dev-main",
       "requirements": "Mage-OS 3.5; OpenSearch; embedding model",
       "compatibility": "Check the package constraints and README against your store version before installing.",
       "caveat": "The repository describes the current implementation as an engineering pilot.",
@@ -2712,7 +2717,7 @@
       "archived": false,
       "sourceUpdatedAt": "2026-12-01T10:15:35Z",
       "sourceCommit": "1cc1e1f3265551a12bfb6f96307a1468169738b1",
-      "dataCheckedAt": "2026-12-21T14:16:15.797Z",
+      "dataCheckedAt": "2026-12-22T11:32:50.205Z",
       "latestRelease": null,
       "language": "Python",
       "license": "OSL-3.0",
@@ -2757,7 +2762,7 @@
       "category": "SEO & discovery",
       "kind": "Admin search tool",
       "howToUse": "Create a candidate in the admin workbench, run guided result reviews, then activate it only after the evidence is accepted.",
-      "install": "composer require mage-os/module-opensearch-relevance-workbench",
+      "install": "composer config repositories.mageos-opensearch-relevance-workbench vcs https://github.com/mage-os-lab/module-opensearch-relevance-workbench\ncomposer require mage-os/module-opensearch-relevance-workbench:dev-main",
       "requirements": "Mage-OS or Magento 2; OpenSearch",
       "compatibility": "Check the package constraints and README against your store version before installing.",
       "caveat": null,
@@ -2765,7 +2770,7 @@
       "archived": false,
       "sourceUpdatedAt": "2026-12-01T09:57:47Z",
       "sourceCommit": "c7b06921e91c9ad6edb619b34cfbc0a6ce9723b5",
-      "dataCheckedAt": "2026-12-21T14:16:15.797Z",
+      "dataCheckedAt": "2026-12-22T11:32:50.205Z",
       "latestRelease": null,
       "language": "PHP",
       "license": "OSL-3.0",
@@ -2818,7 +2823,7 @@
       "archived": false,
       "sourceUpdatedAt": "2026-08-11T14:13:24Z",
       "sourceCommit": null,
-      "dataCheckedAt": "2026-12-21T14:16:15.797Z",
+      "dataCheckedAt": "2026-12-22T11:32:50.205Z",
       "latestRelease": null,
       "language": null,
       "license": null,
@@ -2852,7 +2857,7 @@
       "category": "Content & merchandising",
       "kind": "Headless module",
       "howToUse": "Install the module and request Page Builder content through its GraphQL fields instead of consuming rendered HTML.",
-      "install": "composer require mage-os/module-page-builder-graph-ql",
+      "install": "composer config repositories.mageos-page-builder-graph-ql vcs https://github.com/mage-os-lab/module-page-builder-graph-ql\ncomposer require mage-os/module-page-builder-graph-ql:dev-main",
       "requirements": "Mage-OS or Magento 2 with Page Builder and GraphQL",
       "compatibility": "Check the package constraints and README against your store version before installing.",
       "caveat": null,
@@ -2860,7 +2865,7 @@
       "archived": false,
       "sourceUpdatedAt": "2025-12-04T16:18:33Z",
       "sourceCommit": "5d071ac7c9901144ac997845f3912aefcb8b8ebd",
-      "dataCheckedAt": "2026-12-21T14:16:15.797Z",
+      "dataCheckedAt": "2026-12-22T11:32:50.205Z",
       "latestRelease": null,
       "language": "PHP",
       "license": null,
@@ -2900,7 +2905,7 @@
       "category": "Content & merchandising",
       "kind": "Commerce module",
       "howToUse": "Install the package, then enable the modules you want: components, example components, the editor panel, and layout settings.",
-      "install": "composer require mage-os/module-page-builder-improved",
+      "install": "composer config repositories.mageos-page-builder-improved vcs https://github.com/mage-os-lab/module-page-builder-improved\ncomposer require mage-os/module-page-builder-improved",
       "requirements": "PHP 8.3–8.5; Mage-OS 1.3–3.x or Magento Open Source 2.4.8–2.4.9; Page Builder 2.2.6 or 2.2.7",
       "compatibility": "Check the package constraints and README against your store version before installing.",
       "caveat": "Pinned to Page Builder 2.2.6 and 2.2.7, because it overrides private Page Builder APIs.",
@@ -2908,7 +2913,7 @@
       "archived": false,
       "sourceUpdatedAt": "2026-12-05T18:41:37Z",
       "sourceCommit": "9dedcc8cbb35f5804ff3061705acc5105c67f77d",
-      "dataCheckedAt": "2026-12-21T14:16:15.797Z",
+      "dataCheckedAt": "2026-12-22T11:32:50.205Z",
       "latestRelease": {
         "tag": "v1.0.0",
         "date": "2026-12-03T12:48:49Z"
@@ -2964,7 +2969,7 @@
       "archived": false,
       "sourceUpdatedAt": "2026-12-05T18:41:39Z",
       "sourceCommit": "13b8c41ffd279f669a0f16ef717fcd2cd3dd8a61",
-      "dataCheckedAt": "2026-12-21T14:16:15.797Z",
+      "dataCheckedAt": "2026-12-22T11:32:50.205Z",
       "latestRelease": {
         "tag": "1.0.0",
         "date": "2026-08-31T15:56:11Z"
@@ -3020,7 +3025,7 @@
       "archived": false,
       "sourceUpdatedAt": "2026-12-05T18:41:42Z",
       "sourceCommit": "1f1be40b8c7f6acc3da9a5501226fc9db05cb4df",
-      "dataCheckedAt": "2026-12-21T14:16:15.797Z",
+      "dataCheckedAt": "2026-12-22T11:32:50.205Z",
       "latestRelease": {
         "tag": "1.0.0",
         "date": "2026-09-01T05:50:39Z"
@@ -3076,7 +3081,7 @@
       "archived": false,
       "sourceUpdatedAt": "2026-12-21T07:56:38Z",
       "sourceCommit": "f37a64f8b3e0cd0547e5212c302ce029b31cab31",
-      "dataCheckedAt": "2026-12-21T14:16:15.797Z",
+      "dataCheckedAt": "2026-12-22T11:32:50.205Z",
       "latestRelease": {
         "tag": "1.3.0",
         "date": "2026-11-28T16:44:42Z"
@@ -3116,23 +3121,23 @@
     },
     {
       "slug": "module-redirect",
-      "title": "Redirect",
+      "title": "Redirect Manager",
       "repository": "module-redirect",
       "url": "https://github.com/mage-os-lab/module-redirect",
       "issuesUrl": "https://github.com/mage-os-lab/module-redirect/issues",
-      "summary": "Redirect manager: exact and wildcard rules, rules that apply only on a 404, automatic redirects for removed products, expiry and hit counts, a REST API and CSV import/export; keeps redirected URLs out of MageOS_Seo's sitemap and hreflang",
-      "category": "Other",
-      "kind": "Lab project",
-      "howToUse": "See the repository README for current usage guidance.",
+      "summary": "Manages exact and wildcard redirects per store, rules that apply only on a 404, and redirects for removed products.",
+      "category": "SEO & discovery",
+      "kind": "Commerce module",
+      "howToUse": "Add rules under Marketing → SEO → Redirects, or import them as CSV, then use Test a URL to see which rule answers.",
       "install": "composer require mage-os/module-redirect",
-      "requirements": "PHP ~8.3.0 || ~8.4.0 || ~8.5.0; Mage-OS or Magento 2",
+      "requirements": "PHP 8.3–8.5; Magento 2.4.7+ or Mage-OS; SEO ^2.0",
       "compatibility": "Check the package constraints and README against your store version before installing.",
-      "caveat": null,
+      "caveat": "Automatic redirects for disabled and removed products are off by default. Keep the Redirect Rules cache type enabled, or every storefront request rebuilds the rule index.",
       "package": "mage-os/module-redirect",
       "archived": false,
       "sourceUpdatedAt": "2026-12-20T13:12:26Z",
       "sourceCommit": "274ac2028b8b852e870134a58d8166a14b266ab2",
-      "dataCheckedAt": "2026-12-21T14:16:15.797Z",
+      "dataCheckedAt": "2026-12-22T11:32:50.205Z",
       "latestRelease": {
         "tag": "1.0.0",
         "date": "2026-12-04T19:52:41Z"
@@ -3177,23 +3182,23 @@
     },
     {
       "slug": "module-redirect-graphql",
-      "title": "Redirect Graphql",
+      "title": "Redirect Manager GraphQL",
       "repository": "module-redirect-graphql",
       "url": "https://github.com/mage-os-lab/module-redirect-graphql",
       "issuesUrl": "https://github.com/mage-os-lab/module-redirect-graphql/issues",
-      "summary": "Answers GraphQL's route query from MageOS_Redirect's rules, so headless storefronts redirect as the Luma and Hyvä storefronts do",
-      "category": "Other",
-      "kind": "Lab project",
-      "howToUse": "See the repository README for current usage guidance.",
+      "summary": "Applies Redirect Manager rules to the GraphQL route query, so headless storefronts redirect like Luma and Hyvä.",
+      "category": "SEO & discovery",
+      "kind": "Headless module",
+      "howToUse": "Install it with Redirect Manager, then read redirect_code and relative_url from the route query in your storefront.",
       "install": "composer require mage-os/module-redirect-graphql",
-      "requirements": "PHP ~8.3.0 || ~8.4.0 || ~8.5.0; Mage-OS or Magento 2",
+      "requirements": "PHP 8.3–8.5; Magento 2.4.7+ or Mage-OS; Redirect Manager",
       "compatibility": "Check the package constraints and README against your store version before installing.",
-      "caveat": null,
+      "caveat": "URLs that match a rule are never page-cached, and the deprecated urlResolver query is not covered.",
       "package": "mage-os/module-redirect-graphql",
       "archived": false,
       "sourceUpdatedAt": "2026-12-20T17:03:22Z",
       "sourceCommit": "821bc3caea87877421e04fdf4368770fef779ec4",
-      "dataCheckedAt": "2026-12-21T14:16:15.797Z",
+      "dataCheckedAt": "2026-12-22T11:32:50.205Z",
       "latestRelease": {
         "tag": "1.0.0",
         "date": "2026-12-04T19:51:27Z"
@@ -3246,7 +3251,7 @@
       "category": "Performance & runtime",
       "kind": "Frontend module",
       "howToUse": "Evaluate on a development store, configure replacement rules, and verify every affected storefront flow.",
-      "install": "composer require mage-os/module-require-js-optimizer",
+      "install": "composer config repositories.mageos-require-js-optimizer vcs https://github.com/mage-os-lab/module-require-js-optimizer\ncomposer require mage-os/module-require-js-optimizer",
       "requirements": "PHP 8.1+; Mage-OS or Magento 2 with RequireJS storefront assets",
       "compatibility": "Check the package constraints and README against your store version before installing.",
       "caveat": "The README describes this as a proof of concept with incomplete controller handling.",
@@ -3254,7 +3259,7 @@
       "archived": false,
       "sourceUpdatedAt": "2026-02-26T04:51:12Z",
       "sourceCommit": "1e268b312821a199f133bf75480c76d9c017c20e",
-      "dataCheckedAt": "2026-12-21T14:16:15.797Z",
+      "dataCheckedAt": "2026-12-22T11:32:50.205Z",
       "latestRelease": null,
       "language": "PHP",
       "license": "MIT",
@@ -3307,7 +3312,7 @@
       "archived": false,
       "sourceUpdatedAt": "2026-12-05T18:09:02Z",
       "sourceCommit": "d839c88e5cbeb4046ca7df22698d062c8d24e204",
-      "dataCheckedAt": "2026-12-21T14:16:15.797Z",
+      "dataCheckedAt": "2026-12-22T11:32:50.205Z",
       "latestRelease": {
         "tag": "v0.4.0",
         "date": "2026-11-11T18:01:45Z"
@@ -3355,7 +3360,7 @@
       "category": "Storefront",
       "kind": "Commerce module",
       "howToUse": "Create stores in the admin, choose Google Maps or OpenStreetMap, then link the locator page from the storefront.",
-      "install": "composer require mage-os/module-store-locator",
+      "install": "composer config repositories.mageos-store-locator vcs https://github.com/mage-os-lab/module-store-locator\ncomposer require mage-os/module-store-locator",
       "requirements": "PHP 8.1+; Mage-OS or Magento 2; map provider configuration",
       "compatibility": "Check the package constraints and README against your store version before installing.",
       "caveat": null,
@@ -3363,7 +3368,7 @@
       "archived": false,
       "sourceUpdatedAt": "2026-12-05T19:45:34Z",
       "sourceCommit": "c39f057a3aaa6d242ae86ac7feeac8ef8ac6c6ee",
-      "dataCheckedAt": "2026-12-21T14:16:15.797Z",
+      "dataCheckedAt": "2026-12-22T11:32:50.205Z",
       "latestRelease": null,
       "language": "PHP",
       "license": null,
@@ -3411,7 +3416,7 @@
       "archived": false,
       "sourceUpdatedAt": "2026-12-01T14:01:47Z",
       "sourceCommit": "8faa8821f2b3df92053c22247bc47035df3f9a0d",
-      "dataCheckedAt": "2026-12-21T14:16:15.797Z",
+      "dataCheckedAt": "2026-12-22T11:32:50.205Z",
       "latestRelease": {
         "tag": "v0.4.0",
         "date": "2026-12-01T14:02:05Z"
@@ -3462,7 +3467,7 @@
       "archived": false,
       "sourceUpdatedAt": "2025-11-02T10:14:29Z",
       "sourceCommit": "8d9011da395faf8415d555447c1472c3b485bf2e",
-      "dataCheckedAt": "2026-12-21T14:16:15.797Z",
+      "dataCheckedAt": "2026-12-22T11:32:50.205Z",
       "latestRelease": null,
       "language": "PHP",
       "license": "MIT",
@@ -3503,19 +3508,19 @@
       "repository": "module-turnstile",
       "url": "https://github.com/mage-os-lab/module-turnstile",
       "issuesUrl": "https://github.com/mage-os-lab/module-turnstile/issues",
-      "summary": "A Mage-OS Lab project.",
-      "category": "Other",
-      "kind": "Lab project",
-      "howToUse": "See the repository README for current usage guidance.",
-      "install": "composer require mage-os/module-turnstile",
-      "requirements": "PHP ~8.2.0||~8.3.0||~8.4.0||~8.5.0; Mage-OS or Magento 2",
+      "summary": "A reserved Lab project for Cloudflare Turnstile as a captcha type in the reCAPTCHA settings.",
+      "category": "Security & access",
+      "kind": "Security concept",
+      "howToUse": "Not installable yet; follow the open pull request in the repository for the first implementation.",
+      "install": "Not installable yet",
+      "requirements": "Not yet documented",
       "compatibility": "Check the package constraints and README against your store version before installing.",
-      "caveat": null,
+      "caveat": "The repository does not yet contain an implementation.",
       "package": "mage-os/module-turnstile",
       "archived": false,
       "sourceUpdatedAt": "2026-12-05T18:41:47Z",
       "sourceCommit": "411d7fed6f85ec9f8c945424f3aa931fef3dd10b",
-      "dataCheckedAt": "2026-12-21T14:16:15.797Z",
+      "dataCheckedAt": "2026-12-22T11:32:50.205Z",
       "latestRelease": null,
       "language": "PHP",
       "license": "OSL-3.0",
@@ -3532,12 +3537,12 @@
         }
       ],
       "quality": {
-        "score": 4,
+        "score": 3,
         "total": 6,
-        "label": "Developing",
+        "label": "Incubating",
         "signals": {
           "documentation": false,
-          "installable": true,
+          "installable": false,
           "release": false,
           "tests": true,
           "automation": true,
@@ -3547,23 +3552,23 @@
     },
     {
       "slug": "module-turnstile-graph-ql",
-      "title": "Turnstile Graph Ql",
+      "title": "Turnstile GraphQL",
       "repository": "module-turnstile-graph-ql",
       "url": "https://github.com/mage-os-lab/module-turnstile-graph-ql",
       "issuesUrl": "https://github.com/mage-os-lab/module-turnstile-graph-ql/issues",
-      "summary": "A Mage-OS Lab project.",
-      "category": "Other",
-      "kind": "Lab project",
-      "howToUse": "See the repository README for current usage guidance.",
-      "install": "composer require mage-os/module-turnstile-graph-ql",
-      "requirements": "PHP ~8.2.0||~8.3.0||~8.4.0||~8.5.0; Mage-OS or Magento 2",
+      "summary": "A reserved Lab project that gives headless storefronts the Turnstile configuration through GraphQL.",
+      "category": "Security & access",
+      "kind": "Security concept",
+      "howToUse": "Not installable yet; follow the open pull request in the repository for the first implementation.",
+      "install": "Not installable yet",
+      "requirements": "Not yet documented",
       "compatibility": "Check the package constraints and README against your store version before installing.",
-      "caveat": null,
+      "caveat": "The repository does not yet contain an implementation.",
       "package": "mage-os/module-turnstile-graph-ql",
       "archived": false,
       "sourceUpdatedAt": "2026-12-05T18:41:49Z",
       "sourceCommit": "d639d16c09f3a735de84cfb2dd45a0b639706136",
-      "dataCheckedAt": "2026-12-21T14:16:15.797Z",
+      "dataCheckedAt": "2026-12-22T11:32:50.205Z",
       "latestRelease": null,
       "language": "PHP",
       "license": "OSL-3.0",
@@ -3580,12 +3585,12 @@
         }
       ],
       "quality": {
-        "score": 3,
+        "score": 2,
         "total": 6,
-        "label": "Developing",
+        "label": "Incubating",
         "signals": {
           "documentation": false,
-          "installable": true,
+          "installable": false,
           "release": false,
           "tests": false,
           "automation": true,
@@ -3595,23 +3600,23 @@
     },
     {
       "slug": "module-turnstile-hyva",
-      "title": "Turnstile Hyva",
+      "title": "Turnstile for Hyvä",
       "repository": "module-turnstile-hyva",
       "url": "https://github.com/mage-os-lab/module-turnstile-hyva",
       "issuesUrl": "https://github.com/mage-os-lab/module-turnstile-hyva/issues",
-      "summary": "A Mage-OS Lab project.",
-      "category": "Other",
-      "kind": "Lab project",
-      "howToUse": "See the repository README for current usage guidance.",
-      "install": "composer require mage-os/module-turnstile-hyva",
-      "requirements": "PHP ~8.2.0||~8.3.0||~8.4.0||~8.5.0; Mage-OS or Magento 2",
+      "summary": "A reserved Lab project for the Turnstile captcha on Hyvä storefronts.",
+      "category": "Security & access",
+      "kind": "Security concept",
+      "howToUse": "Not installable yet; follow the open pull request in the repository for the first implementation.",
+      "install": "Not installable yet",
+      "requirements": "Not yet documented",
       "compatibility": "Check the package constraints and README against your store version before installing.",
-      "caveat": null,
+      "caveat": "The repository does not yet contain an implementation.",
       "package": "mage-os/module-turnstile-hyva",
       "archived": false,
       "sourceUpdatedAt": "2026-12-05T18:41:51Z",
       "sourceCommit": "bbc6f3d485f1f3491406a26acc2d6977825066f7",
-      "dataCheckedAt": "2026-12-21T14:16:15.797Z",
+      "dataCheckedAt": "2026-12-22T11:32:50.205Z",
       "latestRelease": null,
       "language": "PHP",
       "license": "OSL-3.0",
@@ -3628,12 +3633,12 @@
         }
       ],
       "quality": {
-        "score": 3,
+        "score": 2,
         "total": 6,
-        "label": "Developing",
+        "label": "Incubating",
         "signals": {
           "documentation": false,
-          "installable": true,
+          "installable": false,
           "release": false,
           "tests": false,
           "automation": true,
@@ -3651,7 +3656,7 @@
       "category": "Developer tools",
       "kind": "Theme module",
       "howToUse": "Test with the UIkit theme in development and verify affected customer journeys before wider use.",
-      "install": "composer require mage-os/module-uikit-js-replacement",
+      "install": "composer config repositories.mageos-require-js-optimizer vcs https://github.com/mage-os-lab/module-require-js-optimizer\ncomposer config repositories.mageos-uikit-js-replacement vcs https://github.com/mage-os-lab/module-uikit-js-replacement\ncomposer require mage-os/module-uikit-js-replacement",
       "requirements": "PHP 8.1+; UIkit frontend theme",
       "compatibility": "Check the package constraints and README against your store version before installing.",
       "caveat": "The README labels this a proof of concept and notes incomplete controller handling.",
@@ -3659,7 +3664,7 @@
       "archived": false,
       "sourceUpdatedAt": "2025-11-05T14:15:12Z",
       "sourceCommit": "01c3c200e7e07dcd86a4361f90f7f9c0bc139b45",
-      "dataCheckedAt": "2026-12-21T14:16:15.797Z",
+      "dataCheckedAt": "2026-12-22T11:32:50.205Z",
       "latestRelease": null,
       "language": "HTML",
       "license": "MIT",
@@ -3704,7 +3709,7 @@
       "category": "Developer tools",
       "kind": "Theme module",
       "howToUse": "Install it with the UIkit theme and configure the standard catalog navigation.",
-      "install": "composer require mage-os/module-uikit-menu",
+      "install": "composer config repositories.mageos-require-js-optimizer vcs https://github.com/mage-os-lab/module-require-js-optimizer\ncomposer config repositories.mageos-uikit-menu vcs https://github.com/mage-os-lab/module-uikit-menu\ncomposer require mage-os/module-uikit-menu",
       "requirements": "PHP 8.1+; UIkit frontend theme",
       "compatibility": "Check the package constraints and README against your store version before installing.",
       "caveat": null,
@@ -3712,7 +3717,7 @@
       "archived": false,
       "sourceUpdatedAt": "2025-10-24T12:56:26Z",
       "sourceCommit": "c77eeb6147d761283848c74560b2810c108295fe",
-      "dataCheckedAt": "2026-12-21T14:16:15.797Z",
+      "dataCheckedAt": "2026-12-22T11:32:50.205Z",
       "latestRelease": null,
       "language": "HTML",
       "license": "MIT",
@@ -3752,7 +3757,7 @@
       "category": "Developer tools",
       "kind": "Theme module",
       "howToUse": "Install it with the UIkit theme and validate product configuration, media, pricing, and cart interactions.",
-      "install": "composer require mage-os/module-uikit-product-page",
+      "install": "composer config repositories.mageos-require-js-optimizer vcs https://github.com/mage-os-lab/module-require-js-optimizer\ncomposer config repositories.mageos-uikit-product-page vcs https://github.com/mage-os-lab/module-uikit-product-page\ncomposer require mage-os/module-uikit-product-page",
       "requirements": "PHP 8.1+; UIkit frontend theme",
       "compatibility": "Check the package constraints and README against your store version before installing.",
       "caveat": null,
@@ -3760,7 +3765,7 @@
       "archived": false,
       "sourceUpdatedAt": "2025-10-24T12:58:22Z",
       "sourceCommit": "be8690a78986b9ce1420338aa805985a752eb3c2",
-      "dataCheckedAt": "2026-12-21T14:16:15.797Z",
+      "dataCheckedAt": "2026-12-22T11:32:50.205Z",
       "latestRelease": null,
       "language": "HTML",
       "license": "MIT",
@@ -3808,7 +3813,7 @@
       "archived": false,
       "sourceUpdatedAt": "2026-09-15T09:59:58Z",
       "sourceCommit": "ffe08061cae00ea737ebde9302b7971b2d197d6a",
-      "dataCheckedAt": "2026-12-21T14:16:15.797Z",
+      "dataCheckedAt": "2026-12-22T11:32:50.205Z",
       "latestRelease": {
         "tag": "2.2.0",
         "date": "2026-09-15T10:00:22Z"
@@ -3869,7 +3874,7 @@
       "archived": false,
       "sourceUpdatedAt": "2026-10-21T21:19:14Z",
       "sourceCommit": "65b38751f921388905c7dfa7e88b35bd0359cc79",
-      "dataCheckedAt": "2026-12-21T14:16:15.797Z",
+      "dataCheckedAt": "2026-12-22T11:32:50.205Z",
       "latestRelease": {
         "tag": "v1.0.6",
         "date": "2026-10-21T21:19:15Z"
@@ -3925,7 +3930,7 @@
       "archived": false,
       "sourceUpdatedAt": "2026-10-21T21:25:34Z",
       "sourceCommit": "273f368f3769632cc70cfc41983b6ea6153156d9",
-      "dataCheckedAt": "2026-12-21T14:16:15.797Z",
+      "dataCheckedAt": "2026-12-22T11:32:50.205Z",
       "latestRelease": {
         "tag": "v1.0.4",
         "date": "2026-10-21T21:25:34Z"
@@ -3976,7 +3981,7 @@
       "archived": false,
       "sourceUpdatedAt": "2025-11-21T12:38:58Z",
       "sourceCommit": "edac494ecb5734baaf6c07aacaa84a213750f39c",
-      "dataCheckedAt": "2026-12-21T14:16:15.797Z",
+      "dataCheckedAt": "2026-12-22T11:32:50.205Z",
       "latestRelease": null,
       "language": null,
       "license": null,
@@ -4024,7 +4029,7 @@
       "archived": false,
       "sourceUpdatedAt": "2026-10-26T03:03:17Z",
       "sourceCommit": null,
-      "dataCheckedAt": "2026-12-21T14:16:15.797Z",
+      "dataCheckedAt": "2026-12-22T11:32:50.205Z",
       "latestRelease": null,
       "language": null,
       "license": null,
@@ -4066,7 +4071,7 @@
       "archived": false,
       "sourceUpdatedAt": "2025-11-02T10:25:43Z",
       "sourceCommit": "e21d8602c3b0e7ba0f98d3ed7617ed22dd778cc1",
-      "dataCheckedAt": "2026-12-21T14:16:15.797Z",
+      "dataCheckedAt": "2026-12-22T11:32:50.205Z",
       "latestRelease": null,
       "language": "Less",
       "license": "MIT",
@@ -4119,7 +4124,7 @@
       "archived": true,
       "sourceUpdatedAt": "2025-08-13T09:45:00Z",
       "sourceCommit": "890c79fc3b42e1a2a0151037639a9ab483d0d9b5",
-      "dataCheckedAt": "2026-12-21T14:16:15.797Z",
+      "dataCheckedAt": "2026-12-22T11:32:50.205Z",
       "latestRelease": null,
       "language": "PHP",
       "license": null,
@@ -4177,7 +4182,7 @@
       "archived": false,
       "sourceUpdatedAt": "2026-06-14T13:01:29Z",
       "sourceCommit": "207df1496a111bec6e47e9246be45041936c2692",
-      "dataCheckedAt": "2026-12-21T14:16:15.797Z",
+      "dataCheckedAt": "2026-12-22T11:32:50.205Z",
       "latestRelease": null,
       "language": null,
       "license": "MIT",
@@ -4230,7 +4235,7 @@
       "archived": false,
       "sourceUpdatedAt": "2026-12-14T16:34:25Z",
       "sourceCommit": "431b927974ab71afee66705ad4b579a4b2790b8c",
-      "dataCheckedAt": "2026-12-21T14:16:15.797Z",
+      "dataCheckedAt": "2026-12-22T11:32:50.205Z",
       "latestRelease": {
         "tag": "1.1.0",
         "date": "2026-10-29T17:17:05Z"
@@ -4294,7 +4299,7 @@
       "archived": false,
       "sourceUpdatedAt": "2026-12-14T16:31:32Z",
       "sourceCommit": "5467933bf30a02ae689cfb2442e6eec143f809bc",
-      "dataCheckedAt": "2026-12-21T14:16:15.797Z",
+      "dataCheckedAt": "2026-12-22T11:32:50.205Z",
       "latestRelease": {
         "tag": "0.2.0",
         "date": "2026-11-10T15:07:53Z"
@@ -4364,7 +4369,7 @@
       "archived": false,
       "sourceUpdatedAt": "2026-12-15T09:21:18Z",
       "sourceCommit": "b489c1bbb92c60f34e64a8bf3fee1c289f9cb930",
-      "dataCheckedAt": "2026-12-21T14:16:15.797Z",
+      "dataCheckedAt": "2026-12-22T11:32:50.205Z",
       "latestRelease": null,
       "language": "Shell",
       "license": null,
@@ -4435,7 +4440,7 @@
       "archived": false,
       "sourceUpdatedAt": "2026-12-17T02:36:09Z",
       "sourceCommit": "17f038053e952ff15c5cd27bc4d4072aab07f5ca",
-      "dataCheckedAt": "2026-12-21T14:16:15.797Z",
+      "dataCheckedAt": "2026-12-22T11:32:50.205Z",
       "latestRelease": {
         "tag": "2.0.4",
         "date": "2026-10-29T16:07:13Z"
@@ -4542,9 +4547,9 @@
       "caveat": "Included in Mage-OS 4.0 with every feature off by default.",
       "package": "mage-os/module-aeo",
       "archived": false,
-      "sourceUpdatedAt": "2026-12-20T21:45:50Z",
-      "sourceCommit": "3e28fd389600de90338ab1855590874753f8bd1f",
-      "dataCheckedAt": "2026-12-21T14:16:15.797Z",
+      "sourceUpdatedAt": "2026-12-22T10:01:07Z",
+      "sourceCommit": "0b49cbdb32450818a25832a3a2d0e64e5a887481",
+      "dataCheckedAt": "2026-12-22T11:32:50.205Z",
       "latestRelease": {
         "tag": "1.1.2",
         "date": "2026-10-29T08:27:26Z"
@@ -4553,9 +4558,9 @@
       "license": "OSL-3.0",
       "stars": 1,
       "forks": 4,
-      "openIssues": 11,
+      "openIssues": 12,
       "defaultBranch": "main",
-      "commitCount": 38,
+      "commitCount": 42,
       "contributors": [
         {
           "login": "Sental",
@@ -4573,9 +4578,14 @@
           "contributions": 3
         },
         {
+          "login": "mlparthtrivedi",
+          "url": "https://github.com/mlparthtrivedi",
+          "contributions": 3
+        },
+        {
           "login": "DavidLambauer",
           "url": "https://github.com/DavidLambauer",
-          "contributions": 1
+          "contributions": 2
         }
       ],
       "quality": {
@@ -4613,7 +4623,7 @@
       "archived": false,
       "sourceUpdatedAt": "2026-12-18T13:36:24Z",
       "sourceCommit": "5c6bdcb1961569bb80a3cce3046c9b84d6204812",
-      "dataCheckedAt": "2026-12-21T14:16:15.797Z",
+      "dataCheckedAt": "2026-12-22T11:32:50.205Z",
       "latestRelease": {
         "tag": "v1.1.0",
         "date": "2026-10-27T12:01:08Z"
@@ -4712,7 +4722,7 @@
       "archived": false,
       "sourceUpdatedAt": "2026-12-15T12:49:43Z",
       "sourceCommit": "bf09f118fd0799240d56deb8c7eddca9676d7570",
-      "dataCheckedAt": "2026-12-21T14:16:15.797Z",
+      "dataCheckedAt": "2026-12-22T11:32:50.205Z",
       "latestRelease": {
         "tag": "2.4.4",
         "date": "2026-12-15T12:49:43Z"
@@ -4821,7 +4831,7 @@
       "archived": false,
       "sourceUpdatedAt": "2026-12-20T13:34:13Z",
       "sourceCommit": "02928cc1f5790898a73d817648da234fee1f2fa8",
-      "dataCheckedAt": "2026-12-21T14:16:15.797Z",
+      "dataCheckedAt": "2026-12-22T11:32:50.205Z",
       "latestRelease": {
         "tag": "v1.1.0",
         "date": "2026-10-12T06:56:27Z"
@@ -4890,7 +4900,7 @@
       "archived": false,
       "sourceUpdatedAt": "2026-12-14T16:32:21Z",
       "sourceCommit": "945c18f1f55d5862d8dd6aa1484d7a159b4b2ee6",
-      "dataCheckedAt": "2026-12-21T14:16:15.797Z",
+      "dataCheckedAt": "2026-12-22T11:32:50.205Z",
       "latestRelease": {
         "tag": "1.0.5",
         "date": "2026-05-09T03:32:25Z"
@@ -4989,7 +4999,7 @@
       "archived": false,
       "sourceUpdatedAt": "2026-12-16T12:03:16Z",
       "sourceCommit": "474af5581bc4cca1d705011c5444fc23797e12fa",
-      "dataCheckedAt": "2026-12-21T14:16:15.797Z",
+      "dataCheckedAt": "2026-12-22T11:32:50.205Z",
       "latestRelease": {
         "tag": "1.3.0",
         "date": "2026-12-16T12:03:16Z"
@@ -5068,7 +5078,7 @@
       "archived": false,
       "sourceUpdatedAt": "2026-12-15T09:22:58Z",
       "sourceCommit": "b52891a4f30973ec25caa20cf01c2bdc6f5a03ba",
-      "dataCheckedAt": "2026-12-21T14:16:15.797Z",
+      "dataCheckedAt": "2026-12-22T11:32:50.205Z",
       "latestRelease": {
         "tag": "1.5.0",
         "date": "2026-05-15T00:45:13Z"
@@ -5162,7 +5172,7 @@
       "archived": false,
       "sourceUpdatedAt": "2026-12-14T16:32:32Z",
       "sourceCommit": "cbf4dc16369da6b587abbe270d1c63c55b5db6dc",
-      "dataCheckedAt": "2026-12-21T14:16:15.797Z",
+      "dataCheckedAt": "2026-12-22T11:32:50.205Z",
       "latestRelease": {
         "tag": "1.9.1",
         "date": "2026-10-27T03:22:07Z"
@@ -5241,7 +5251,7 @@
       "archived": false,
       "sourceUpdatedAt": "2026-12-19T08:51:51Z",
       "sourceCommit": "0b4bed350224b6b810c517cf8b037349d382ad08",
-      "dataCheckedAt": "2026-12-21T14:16:15.797Z",
+      "dataCheckedAt": "2026-12-22T11:32:50.205Z",
       "latestRelease": {
         "tag": "1.1.0",
         "date": "2026-12-17T02:24:31Z"
@@ -5325,7 +5335,7 @@
       "archived": false,
       "sourceUpdatedAt": "2026-12-20T14:33:04Z",
       "sourceCommit": "507a7bfb324dd89e0f845397b68f047e8f209c5d",
-      "dataCheckedAt": "2026-12-21T14:16:15.797Z",
+      "dataCheckedAt": "2026-12-22T11:32:50.205Z",
       "latestRelease": {
         "tag": "2.7.0",
         "date": "2026-12-16T12:24:15Z"
@@ -5429,7 +5439,7 @@
       "archived": false,
       "sourceUpdatedAt": "2026-12-16T20:01:36Z",
       "sourceCommit": "29591f97e87b44973a72fe2e15bc9d68f8403820",
-      "dataCheckedAt": "2026-12-21T14:16:15.797Z",
+      "dataCheckedAt": "2026-12-22T11:32:50.205Z",
       "latestRelease": {
         "tag": "2.2.1",
         "date": "2026-10-29T08:31:10Z"
@@ -5438,7 +5448,7 @@
       "license": "OSL-3.0",
       "stars": 9,
       "forks": 8,
-      "openIssues": 14,
+      "openIssues": 15,
       "defaultBranch": "main",
       "commitCount": 245,
       "contributors": [
@@ -5511,9 +5521,9 @@
       "caveat": "The OpenAI preset is in beta and does not yet match OpenAI’s current feed specification; validate a sample before relying on it.",
       "package": "mage-os/module-shopping-feed",
       "archived": false,
-      "sourceUpdatedAt": "2026-12-16T12:14:55Z",
-      "sourceCommit": "d15f04e94c972b976e5b6edbb2f25cf08d56a81e",
-      "dataCheckedAt": "2026-12-21T14:16:15.797Z",
+      "sourceUpdatedAt": "2026-12-22T09:51:57Z",
+      "sourceCommit": "68d5149e90a01bc982e915daf16dea63834939a4",
+      "dataCheckedAt": "2026-12-22T11:32:50.205Z",
       "latestRelease": {
         "tag": "v1.2.5",
         "date": "2026-10-22T05:12:06Z"
@@ -5524,7 +5534,7 @@
       "forks": 4,
       "openIssues": 5,
       "defaultBranch": "main",
-      "commitCount": 94,
+      "commitCount": 98,
       "contributors": [
         {
           "login": "mattmacrocket",
@@ -5534,7 +5544,7 @@
         {
           "login": "DavidLambauer",
           "url": "https://github.com/DavidLambauer",
-          "contributions": 5
+          "contributions": 7
         },
         {
           "login": "mage-os-ci",
@@ -5587,7 +5597,7 @@
       "archived": false,
       "sourceUpdatedAt": "2026-12-14T16:31:36Z",
       "sourceCommit": "2c700c01f139e1a97f6310933d69c46e80ff3228",
-      "dataCheckedAt": "2026-12-21T14:16:15.797Z",
+      "dataCheckedAt": "2026-12-22T11:32:50.205Z",
       "latestRelease": {
         "tag": "1.2.1",
         "date": "2026-05-01T02:30:12Z"
@@ -5674,9 +5684,9 @@
       "caveat": "Back/forward cache support may require extra Varnish or Fastly configuration; prerendering can affect analytics and dynamic UI.",
       "package": "mage-os/module-theme-optimization",
       "archived": false,
-      "sourceUpdatedAt": "2026-12-17T12:32:17Z",
-      "sourceCommit": "c6bc0bf07613b5aded51069ea8f56b5fcfd9abed",
-      "dataCheckedAt": "2026-12-21T14:16:15.797Z",
+      "sourceUpdatedAt": "2026-12-22T09:53:42Z",
+      "sourceCommit": "fafbbab8b4cb19b4d8a83d4fdf387b29f3f3d0d4",
+      "dataCheckedAt": "2026-12-22T11:32:50.205Z",
       "latestRelease": {
         "tag": "2.4.0",
         "date": "2026-10-27T02:52:51Z"
@@ -5687,7 +5697,7 @@
       "forks": 11,
       "openIssues": 2,
       "defaultBranch": "main",
-      "commitCount": 45,
+      "commitCount": 47,
       "contributors": [
         {
           "login": "rhoerr",
@@ -5712,6 +5722,11 @@
         {
           "login": "damienwebdev",
           "url": "https://github.com/damienwebdev",
+          "contributions": 1
+        },
+        {
+          "login": "DavidLambauer",
+          "url": "https://github.com/DavidLambauer",
           "contributions": 1
         },
         {
