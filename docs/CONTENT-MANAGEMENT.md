@@ -477,9 +477,9 @@ export const footerData = {
    - `src/pages/get-started/system-requirements.astro`
    - Update version tables
 
-3. **Update releases page:**
-   - `src/pages/product/releases.astro`
-   - Add to release history table
+3. **Check the release history on `/product/releases/`:**
+   - The build generates the table from the system requirements feed.
+   - Verify the newest row shows the correct Magento Open Source version, release date, and release notes link.
 
 4. **Update get-started pages (if installation changes):**
    - `src/pages/get-started/quick-start.astro`
