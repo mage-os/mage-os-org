@@ -17,8 +17,7 @@ const specs = await getLatestSpecs();
 const metadata = {
   title: `System Requirements for Mage-OS ${specs.mageosVersion} (Magento ${specs.magentoBase})`,
   ignoreTitleTemplate: true,
-  description:
-    'Check the PHP, MySQL, MariaDB and OpenSearch requirements for Mage-OS. Compare supported versions in the compatibility matrix for each Mage-OS release line.',
+  description: `Mage-OS ${specs.mageosVersion}, built on Magento Open Source ${specs.magentoBase}, runs on PHP ${specs.php.minimum}–${specs.php.recommended}, MySQL ${specs.mysql.minimum} or MariaDB ${specs.mariadb.minimum}+ and OpenSearch ${specs.opensearch.minimum} or ${specs.opensearch.recommended}. Older releases in the matrix.`,
   openGraph: {
     images: [{ url: '/og/page/system-requirements.png', width: 1200, height: 630 }],
   },
@@ -29,8 +28,9 @@ const metadata = {
   <PageHero tagline="Get Started" variant="default">
     <Fragment slot="title">System Requirements</Fragment>
     <Fragment slot="subtitle">
-      Complete technical requirements for running Mage-OS in development and production environments. Verify your server
-      meets these specifications before beginning installation.
+      Mage-OS {specs.mageosVersion} is built on Magento Open Source {specs.magentoBase}. Complete technical requirements
+      for running Mage-OS in development and production environments. Verify your server meets these specifications
+      before beginning installation.
     </Fragment>
   </PageHero>
 
@@ -570,7 +570,10 @@ max_connections = 150`}</code></pre>
   <!-- Compatibility Matrix Section -->
   <section class="bg-gray-50 dark:bg-slate-800/50 py-16">
     <div class="px-4 sm:px-6 mx-auto lg:px-8 max-w-5xl">
-      <Headline title="Compatibility Matrix" subtitle="Component requirements for every Mage-OS release" />
+      <Headline
+        title="Compatibility Matrix"
+        subtitle="Component requirements and Magento Open Source base for every Mage-OS release"
+      />
 
       <SpecsMatrix />
 
