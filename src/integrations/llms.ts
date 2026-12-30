@@ -124,7 +124,7 @@ function prepare(element: Element, base: URL): void {
 
     const { properties } = child;
     if (DROPPED_TAGS.has(child.tagName)) return false;
-    if (properties.ariaHidden === true || properties.ariaHidden === 'true') return false;
+    if (properties.ariaHidden === 'true') return false;
     if (properties.dataLlmsIgnore !== undefined) return false;
 
     if (child.tagName === 'img') {

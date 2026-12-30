@@ -1,12 +1,12 @@
 # AGENTS.md
 
-Marketing website for Mage-OS (https://mage-os.org): a static Astro 5 site on the AstroWind theme with Tailwind CSS 3 and TypeScript. No frontend framework; client code is plain TypeScript in `<script>` tags.
+The Mage-OS marketing website (https://mage-os.org) is a static Astro 7 site on the AstroWind theme with Tailwind CSS 3 and TypeScript. Client code is plain TypeScript in `<script>` tags.
 
 Cloudflare Pages deploys every push to `main`, gives each pull request a preview URL and rebuilds daily. Editors also commit content to `main` through Sveltia CMS (`/admin`, configured in `public/admin/config.yml`).
 
 ## Commands
 
-Node.js 22 and npm.
+Use the Node.js version in `.node-version` and npm.
 
 - `npm ci`: install. If `sharp` fails to install, rerun with `SHARP_IGNORE_GLOBAL_LIBVIPS=1`.
 - `npm run dev`: dev server at http://localhost:4321.
@@ -20,7 +20,7 @@ Node.js 22 and npm.
 
 - `src/pages/`: file-based routes; `[...blog]/` renders posts and listings.
 - `src/components/`: `ui/` (building blocks), `widgets/` (page sections), `blog/`, `common/` (head tags, analytics, consent).
-- `src/data/`: `post/`, `events/`, `authors/`, plus generated and settings files. Schemas are in `src/content/config.ts`.
+- `src/data/`: `post/`, `events/`, `authors/`, plus generated and settings files. Schemas are in `src/content.config.ts`.
 - `src/navigation.ts`: header and footer menus. `src/config.yaml`: site URL, SEO defaults, blog settings.
 - `src/integrations/`: build steps that run on the finished HTML.
 - `public/`: served as-is (`_headers`, `_redirects`, `robots.txt`, `admin/`).
@@ -50,7 +50,7 @@ Full guide, including the checklist for a new Mage-OS release: `docs/CONTENT-MAN
 - Moving or removing a page needs a 301 in `public/_redirects` (exact paths).
 - Don't edit `src/data/lab-modules.json` by hand; `npm run refresh:labs` generates it.
 - System requirements and the latest Mage-OS version are fetched from mage-os/github-actions at build time. `src/data/system-specs-config.yaml` overrides minimum and recommended versions.
-- A schema change in `src/content/config.ts` needs the same change in `public/admin/config.yml`.
+- A schema change in `src/content.config.ts` needs the same change in `public/admin/config.yml`.
 - Write US English, plainly, for an international audience.
 
 ## Pull requests

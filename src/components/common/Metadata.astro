@@ -1,68 +1,50 @@
 ---
-import merge from 'lodash.merge';
-import { AstroSeo } from '@astrolib/seo';
-
-import type { Props as AstroSeoProps } from '@astrolib/seo';
-
 import { SITE, METADATA, I18N } from 'astrowind:config';
 import type { MetaData } from '~/types';
+import { adaptOpenGraphImages } from '~/utils/images';
 import { getCanonical } from '~/utils/permalinks';
 
-import { adaptOpenGraphImages } from '~/utils/images';
-
-export interface Props extends MetaData {
-  dontUseTitleTemplate?: boolean;
-}
+type Props = MetaData;
 
 const {
-  title,
+  title = METADATA.title?.default ?? SITE.name,
   ignoreTitleTemplate = false,
-  canonical = String(getCanonical(String(Astro.url.pathname))),
-  robots = {},
-  description,
-  openGraph = {},
-  twitter = {},
+  canonical = String(getCanonical(Astro.url.pathname)),
+  description = METADATA.description,
+  robots,
+  openGraph,
+  twitter,
 } = Astro.props;
 
-const seoProps: AstroSeoProps = merge(
-  {
-    title: '',
-    titleTemplate: '%s',
-    canonical: canonical,
-    noindex: true,
-    nofollow: true,
-    description: undefined,
-    openGraph: {
-      url: canonical,
-      site_name: SITE?.name,
-      images: [],
-      locale: I18N?.language || 'en',
-      type: 'website',
-    },
-    twitter: {
-      cardType: openGraph?.images?.length ? 'summary_large_image' : 'summary',
-    },
-  },
-  {
-    title: METADATA?.title?.default,
-    titleTemplate: METADATA?.title?.template,
-    noindex: typeof METADATA?.robots?.index !== 'undefined' ? !METADATA.robots.index : undefined,
-    nofollow: typeof METADATA?.robots?.follow !== 'undefined' ? !METADATA.robots.follow : undefined,
-    description: METADATA?.description,
-    openGraph: METADATA?.openGraph,
-    twitter: METADATA?.twitter,
-  },
-  {
-    title: title,
-    titleTemplate: ignoreTitleTemplate ? '%s' : undefined,
-    canonical: canonical,
-    noindex: typeof robots?.index !== 'undefined' ? !robots.index : undefined,
-    nofollow: typeof robots?.follow !== 'undefined' ? !robots.follow : undefined,
-    description: description,
-    openGraph: { url: canonical, ...openGraph },
-    twitter: twitter,
-  }
-);
+const template = METADATA.title?.template ?? '%s';
+const pageTitle = ignoreTitleTemplate ? title : template.replace('%s', () => title);
+const index = robots?.index ?? METADATA.robots?.index;
+const follow = robots?.follow ?? METADATA.robots?.follow;
+const graph = await adaptOpenGraphImages({ ...METADATA.openGraph, ...openGraph }, Astro.site);
+const card = { ...METADATA.twitter, ...twitter };
 ---
 
-<AstroSeo {...{ ...seoProps, openGraph: await adaptOpenGraphImages(seoProps?.openGraph, Astro.site) }} />
+<title>{pageTitle}</title>
+{description && <meta name="description" content={description} />}
+<meta name="robots" content={`${index ? 'index' : 'noindex'},${follow ? 'follow' : 'nofollow'}`} />
+<link rel="canonical" href={canonical} />
+
+<meta property="og:title" content={title} />
+{description && <meta property="og:description" content={description} />}
+<meta property="og:url" content={graph.url ?? canonical} />
+<meta property="og:type" content={graph.type ?? 'website'} />
+{
+  graph.images?.map((image) => (
+    <>
+      <meta property="og:image" content={image.url} />
+      {image.width && <meta property="og:image:width" content={String(image.width)} />}
+      {image.height && <meta property="og:image:height" content={String(image.height)} />}
+    </>
+  ))
+}
+<meta property="og:locale" content={graph.locale ?? I18N.language} />
+<meta property="og:site_name" content={graph.siteName ?? SITE.name} />
+
+<meta name="twitter:card" content={card.cardType ?? (graph.images?.length ? 'summary_large_image' : 'summary')} />
+{card.site && <meta name="twitter:site" content={card.site} />}
+{card.handle && <meta name="twitter:creator" content={card.handle} />}

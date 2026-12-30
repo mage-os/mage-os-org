@@ -1,8 +1,7 @@
 import satori from 'satori';
 import sharp from 'sharp';
-import { readFileSync } from 'fs';
-import { fileURLToPath } from 'url';
-import { dirname, join } from 'path';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 
 // Define our own type for Satori's expected input (React-like node structure)
 type SatoriNode =
@@ -15,17 +14,14 @@ type SatoriNode =
     }
   | string;
 
-// Get the directory of the current module
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = dirname(__filename);
-
 // Load fonts once at module level for efficiency
 let interBold: Buffer | null = null;
 let interRegular: Buffer | null = null;
 
 function loadFonts() {
   if (!interBold || !interRegular) {
-    const fontsDir = join(__dirname, '../../public/fonts');
+    // Astro runs this module from a generated chunk during prerendering.
+    const fontsDir = join(process.cwd(), 'public', 'fonts');
     interBold = readFileSync(join(fontsDir, 'Inter-Bold.ttf'));
     interRegular = readFileSync(join(fontsDir, 'Inter-Regular.ttf'));
   }
