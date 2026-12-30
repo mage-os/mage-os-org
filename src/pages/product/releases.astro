@@ -8,14 +8,28 @@ import { getFormattedDate } from '~/utils/utils';
 import { Icon } from 'astro-icon/components';
 import CodeBlock from '~/components/ui/CodeBlock.astro';
 import Callout from '~/components/ui/Callout.astro';
-import { getLatestSpecs } from '~/utils/systemSpecs';
+import { getSystemSpecs } from '~/utils/systemSpecs';
 import { migrationScriptCommand, migrationScriptMagentoVersion } from '~/utils/migrationScript';
 
 const releasePosts = await findReleasePosts();
 const latestRelease = releasePosts.length > 0 ? releasePosts[0] : null;
 
 // The upgrade steps name the exact latest release: require-commerce warns about version ranges.
-const { mageosVersion: latestVersion, magentoBase } = await getLatestSpecs();
+const { latest, versions } = await getSystemSpecs();
+const { mageosVersion: latestVersion, magentoBase } = latest;
+const releases = Object.values(versions).sort((a, b) => Date.parse(b.releaseDate) - Date.parse(a.releaseDate));
+
+// Older announcements use short versions like "Mage-OS 3" and "Mage-OS 2.2".
+const notesByVersion = new Map<string, string>();
+for (const post of releasePosts) {
+  const version = post.title.match(/Mage-OS (?:Distribution )?(\d+(?:\.\d+){0,2})\b/)?.[1];
+  if (version) {
+    const fullVersion = [...version.split('.'), '0', '0'].slice(0, 3).join('.');
+    notesByVersion.set(fullVersion, getPermalink(post.permalink, 'post'));
+  } else if (post.title === 'Introducing the Mage-OS Distribution') {
+    notesByVersion.set('1.0.0', getPermalink(post.permalink, 'post'));
+  }
+}
 
 const metadata = {
   title: 'Mage-OS Releases and Migration from Magento Open Source',
@@ -72,6 +86,69 @@ const metadata = {
     }
 
     <div class="prose dark:prose-invert prose-headings:font-heading prose-headings:font-bold max-w-none">
+      <h2 id="version-history">Mage-OS and Magento Open Source version history</h2>
+      <p>The latest release is Mage-OS {latestVersion}, built on Magento Open Source {magentoBase}.</p>
+      <div class="overflow-x-auto">
+        <table aria-labelledby="version-history" class="my-0 tabular-nums">
+          <thead>
+            <tr>
+              <th scope="col" class="whitespace-nowrap">Mage-OS</th>
+              <th scope="col">Magento Open Source</th>
+              <th scope="col">Release date</th>
+              <th scope="col">Release notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              releases.map(({ mageosVersion, magentoBase, releaseDate }) => {
+                const notes = notesByVersion.get(mageosVersion);
+                return (
+                  <tr>
+                    <th scope="row" class="py-2 text-left align-top font-semibold">
+                      {mageosVersion}
+                    </th>
+                    <td>{magentoBase}</td>
+                    <td>
+                      <time class="whitespace-nowrap" datetime={releaseDate.slice(0, 10)}>
+                        {getFormattedDate(new Date(releaseDate))}
+                      </time>
+                    </td>
+                    <td>
+                      {notes ? (
+                        <a href={notes}>
+                          Notes<span class="sr-only"> for Mage-OS {mageosVersion}</span>
+                        </a>
+                      ) : (
+                        '—'
+                      )}
+                    </td>
+                  </tr>
+                );
+              })
+            }
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Version Support</h2>
+      <p>
+        As a community-run organization, Mage-OS provides security patches and updates for the
+        <strong>latest release branch only</strong>. Older releases receive no fixes, so upgrading promptly is essential
+        to keep your store secure.
+      </p>
+
+      <h3>Security Patch Schedule</h3>
+      <p>
+        Adobe releases security patches on the second Tuesday of each month ("Patch Tuesday"). Mage-OS typically
+        publishes corresponding updates within days of each Adobe release to incorporate the latest security fixes.
+      </p>
+      <Callout type="tip" title="Why upgrade regularly?">
+        Security patches address vulnerabilities that could put your store and customer data at risk. Staying current is
+        the best way to protect your business.
+      </Callout>
+
+      <hr />
+
       <!-- Quick Install Section -->
       <h2>Quick Install (New Project)</h2>
       <p>Create a fresh Mage-OS installation with a single command:</p>
@@ -105,25 +182,6 @@ const metadata = {
     {releasePosts.length > 0 && <ReleasePostsGrid posts={releasePosts} />}
 
     <div class="prose dark:prose-invert prose-headings:font-heading prose-headings:font-bold max-w-none mt-12">
-      <hr />
-
-      <h2>Version Support</h2>
-      <p>
-        As a community-run organization, Mage-OS provides security patches and updates for the
-        <strong>latest release branch only</strong>. Older releases receive no fixes, so upgrading promptly is essential
-        to keep your store secure.
-      </p>
-
-      <h3>Security Patch Schedule</h3>
-      <p>
-        Adobe releases security patches on the second Tuesday of each month ("Patch Tuesday"). Mage-OS typically
-        publishes corresponding updates within days of each Adobe release to incorporate the latest security fixes.
-      </p>
-      <Callout type="tip" title="Why upgrade regularly?">
-        Security patches address vulnerabilities that could put your store and customer data at risk. Staying current is
-        the best way to protect your business.
-      </Callout>
-
       <hr />
 
       <h2>Upgrading</h2>
