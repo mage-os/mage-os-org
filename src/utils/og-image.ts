@@ -238,6 +238,10 @@ export const staticPagesMeta: Record<string, { title: string; description: strin
     title: 'Mage-OS Releases',
     description: 'Stay up to date with the latest Mage-OS releases and security updates.',
   },
+  changelog: {
+    title: 'Mage-OS Changelog',
+    description: 'Every change in Mage-OS, one line each, newest release first.',
+  },
   'get-started': {
     title: 'Get Started with Mage-OS',
     description: 'Everything you need to start using Mage-OS for your ecommerce project.',
