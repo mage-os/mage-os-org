@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import vm from 'node:vm';
 import ts from 'typescript';
+import * as analytics from '../src/utils/analytics.ts';
 
 const source = readFileSync(new URL('../src/utils/donationTracking.ts', import.meta.url), 'utf8');
 const compiled = ts.transpileModule(source, {
@@ -81,6 +82,10 @@ function harness({ consent = true, debug = false, random = 0.25, search = '' } =
   const exports = {};
   vm.runInNewContext(compiled, {
     exports,
+    require(name) {
+      assert.equal(name, '~/utils/analytics');
+      return analytics;
+    },
     window,
     document,
     Element,

@@ -52,12 +52,39 @@ import { Icon } from 'astro-icon/components';
 </style>
 
 <script>
+  import { createSearchTracker } from '~/utils/analytics';
+
   type PagefindUIConstructor = new (options: Record<string, unknown>) => unknown;
 
   const BUNDLE_PATH = '/pagefind/';
   let loaded: Promise<void> | undefined;
 
   const getDialog = () => document.getElementById('site-search') as HTMLDialogElement | null;
+
+  const trackSearch = createSearchTracker(window);
+  let escapeTerm: string | undefined;
+
+  function rememberEscapeTerm(this: HTMLDialogElement, event: KeyboardEvent) {
+    if (event.key !== 'Escape' || !(event.target instanceof HTMLInputElement)) return;
+
+    // Pagefind clears the input on Escape. Discard the snapshot if the dialog stays open.
+    escapeTerm = event.target.value;
+    requestAnimationFrame(() => {
+      if (this.open) escapeTerm = undefined;
+    });
+  }
+
+  function trackFinalTerm(this: HTMLDialogElement) {
+    const term = this.querySelector<HTMLInputElement>('input')?.value || escapeTerm;
+    escapeTerm = undefined;
+    if (term) trackSearch(term);
+  }
+
+  document.addEventListener('astro:page-load', () => {
+    const dialog = getDialog();
+    dialog?.addEventListener('keydown', rememberEscapeTerm, true);
+    dialog?.addEventListener('close', trackFinalTerm);
+  });
 
   function loadSearchUI(container: HTMLElement): Promise<void> {
     loaded ??= new Promise<void>((resolve, reject) => {

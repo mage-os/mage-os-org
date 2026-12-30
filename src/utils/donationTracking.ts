@@ -1,8 +1,8 @@
+import { emitAnalyticsEvent } from '~/utils/analytics';
+
 const trackedDocuments = new WeakSet<Document>();
 const variants = new Set(['full_cta', 'minimal', 'modal', 'slide_in', 'in_page', 'top_overlay']);
 const actions = new Set(['join', 'explore_impact']);
-// The existing site container initializes this Mage-OS web stream.
-const GA4_DESTINATION = 'G-SHPYWZSV00';
 const TIMING_KEY = 'mage-os:donation-ad:timing-v1';
 const START_KEY = `${TIMING_KEY}:start`;
 const ASSIGNED_KEY = `${TIMING_KEY}:reported`;
@@ -13,33 +13,18 @@ type DonationEvent =
   | { event: 'donation_ad_click'; ad_action: string; link_url: string }
   | { event: 'donation_ad_impression' | 'donation_ad_dismiss' | 'donation_ad_assigned' };
 
-type AnalyticsWindow = Window & {
-  getCkyConsent?: () => { categories?: { analytics?: boolean } } | undefined;
-  gtag?: (command: 'event', name: DonationEvent['event'], parameters: Record<string, string | boolean>) => void;
-};
-
 export function setupDonationTracking(debug = false) {
   if (trackedDocuments.has(document)) return;
   trackedDocuments.add(document);
 
   function emitDonationEvent(adVariant: string, { event, ...details }: DonationEvent, timing?: string) {
-    try {
-      const { getCkyConsent, gtag } = window as AnalyticsWindow;
-      if (!gtag || getCkyConsent?.()?.categories?.analytics !== true) return false;
-
-      gtag('event', event, {
-        ...details,
-        ad_variant: adVariant,
-        page_path: window.location.pathname,
-        send_to: GA4_DESTINATION,
-        ...(timing ? { ad_timing: timing } : {}),
-        ...(debug ? { debug_mode: true } : {}),
-      });
-      return true;
-    } catch {
-      // Analytics must never interfere with the ad or its links.
-      return false;
-    }
+    return emitAnalyticsEvent(window, event, {
+      ...details,
+      ad_variant: adVariant,
+      page_path: window.location.pathname,
+      ...(timing ? { ad_timing: timing } : {}),
+      ...(debug ? { debug_mode: true } : {}),
+    });
   }
 
   function trackClick(event: MouseEvent) {
